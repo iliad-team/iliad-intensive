@@ -1,0 +1,63 @@
+---
+title: Zero-Knowledge Proofs for Compute Verification
+summary: >-
+  We cover why international coordination on frontier AI needs verification,
+  which tools could provide it, and how zero-knowledge proofs work, ending with
+  a zero-knowledge proof of matrix–vector multiplication as a toy model of
+  verified inference.
+contributors:
+  - David Zeidler (Iliad Fellow)
+  - Pierre Peigné (General-Purpose AI Policy Lab)
+slides: https://drive.google.com/drive/folders/1Z-g26msZlpjLVgVxjh4-8DCCM8HYdlB6
+---
+
+## Prerequisites
+
+* Linear algebra, polynomials in several variables over a finite field, and basic probability.
+* Knowing what a cyclic group is helps with the material on commitments, although this is not mandatory.
+* No background in cryptography or AI governance is assumed.
+
+<LearningOutcomes>
+
+* Understand why international coordination on frontier AI rests on the ability to verify claims, and how past arms control treaties were verified.
+* Become familiar with what could be verified about AI training, evaluation and deployment, and with the available tools and their timelines.
+* Know what makes a proof complete, sound and zero-knowledge, and design simple zero-knowledge protocols yourself.
+* Understand how zero-knowledge proofs and network taps combine to verify that a data centre is only running approved inference.
+* Work through the mathematics behind a zero-knowledge proof of matrix–vector multiplication: the Schwartz–Zippel lemma, multilinear extensions, the sum-check protocol and Pedersen commitments.
+* Reason about open problems in compute verification and what progress on them would look like.
+
+</LearningOutcomes>
+
+## Roadmap for today
+
+* The current rendition was done as follows:
+  * Morning talk by Pierre Peigné: an overview of AI verification research agendas.
+  * Break.
+  * Zero-knowledge proof card puzzles.
+  * Lunch break.
+  * Afternoon presentation on a zero-knowledge proof of matrix multiplication, with exercises.
+  * Group discussion of open questions.
+
+## Reading guide
+
+### Fast-track
+
+* For big-picture context, see the slides [Overview of AI Verification Research Agendas](https://docs.google.com/presentation/d/1VBbxfA33062Eg3e_wu_ZX4mFKT1i_EWt/edit?slide=id.p1#slide=id.p1).
+* For a walkthrough of a toy zero-knowledge proof of inference, see [Zero-Knowledge Training Pause](https://davidzeidler1.substack.com/p/zero-knowledge-training-pause).
+
+### Main content
+
+The day is divided into four parts: (a) an overview of verification for international coordination on AI, (b) a warm-up designing zero-knowledge protocols with playing cards, (c) a zero-knowledge proof of matrix multiplication built from scratch, and (d) a group discussion of open problems.
+
+* (A) The morning talk used [these slides](https://docs.google.com/presentation/d/1VBbxfA33062Eg3e_wu_ZX4mFKT1i_EWt/edit?slide=id.p1#slide=id.p1). It covers why coordination needs verification, what could be verified, the verification toolbox by time to deployment, and open problems. It is closely related to [this white paper](https://arxiv.org/abs/2606.05433).
+* (B) The card puzzles are stated on the opening slides of the afternoon deck. [This handout](https://docs.google.com/document/d/1UAdy0dbDAiKm3HMtd4n46ztwmkIiEvVz005NgYy75r0/edit?tab=t.0#heading=h.hu3zbbxjlswp) has the solutions, together with a level created by a participant.
+* (C) The afternoon presentation used [these slides](https://drive.google.com/drive/folders/1Z-g26msZlpjLVgVxjh4-8DCCM8HYdlB6), which include the exercises. It closely follows [this post](https://davidzeidler1.substack.com/p/zero-knowledge-training-pause).
+* (D) The questions for the group discussion are on the closing slides of the afternoon deck, with one starting resource for each question.
+
+## Further reading
+
+* [Research Priorities for AI Compute Verification](https://docs.google.com/document/d/1xnZpe_FwJyT50aQfA9bDDNddJmNUcT0fwyQ_PixXEQg/edit?tab=t.0#heading=h.m6eqfmtgvbm2): open research questions in the field, for anyone looking for a problem to work on.
+* [The Compute Verification Post](https://jasminexli.substack.com/cp/207744145): a broad primer on compute verification.
+* [A system overview for near-term, low-trust AI compute verification](https://www.lesswrong.com/posts/fgvmKqRGvBteKeDoc/a-system-overview-for-near-term-low-trust-ai-compute): a system-level proposal, mostly based on recomputation.
+* [Proposals and challenges for zero-knowledge verification of frontier AI training](https://arxiv.org/abs/2606.05433): the white paper behind the sampling approach, with a list of open problems.
+* [Proofs, Arguments, and Zero-Knowledge](https://people.cs.georgetown.edu/jthaler/ProofsArgsAndZK.pdf): Justin Thaler's book, the main mathematical source for the afternoon presentation.

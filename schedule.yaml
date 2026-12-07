@@ -363,3 +363,10 @@ clusters:
         note: a tutorial notebook exists in the repo; no worksheet source yet
         worksheets:
           - worst-case-interp
+
+      - code: E.4
+        title: Zero-Knowledge Proofs for Compute Verification
+        lead: Pierre Peigné + David Zeidler
+        source: ready
+        worksheets:
+          - verification
