@@ -181,7 +181,8 @@ step checks that `tex/gen_notebooks.py`'s own schedule reader agrees on every pa
 
 - Cluster: `id`, `label`, `urlSlug` required and unique; `urlSlug` never
   `admin` (it would shadow `/admin/status`).
-- Day: `code`, `title`, `lead`, `doc` required, plus `source` (`ready` |
+- Day: `code`, `title`, `lead` required (`doc`, a Mega Doc tab, is optional
+  and `null` when absent), plus `source` (`ready` |
   `partial` | `missing`) unless `port: never`, which forbids `source`,
   `sourceUrl` and any `worksheets`. `lead: none` is the only way to have no
   lead. The code's letter must equal the enclosing cluster id; codes unique.

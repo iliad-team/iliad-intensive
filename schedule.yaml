@@ -44,7 +44,7 @@
 #                        prerequisites page): there is no owner to chase, and
 #                        saying so beats a blank nobody can tell from an
 #                        oversight. /admin/status shows a dash.
-#   doc        required  This day's tab in the big Google Doc (docs/LINKS.md).
+#   doc        optional  A Mega Doc tab, for days that have one (docs/LINKS.md).
 #   port       optional  `never` — this day is deliberately not ported: it runs
 #                        from the Doc (or from hosted PDFs) and no worksheet or
 #                        deck is planned. /admin/status shows it grey instead

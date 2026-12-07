@@ -45,7 +45,8 @@ export type Day = {
   title: string;
   /** Null for a day nobody teaches (day 0 — the prerequisites page). */
   lead: string | null;
-  doc: string;
+  /** The day's Mega Doc tab. Null for a day that has none. */
+  doc: string | null;
   /** `kind` is the current truth: what schedule.yaml declared, or `in-repo`
    *  once the day has a worksheet. */
   source: { kind: SourceKind; url: string | null; note: string | null };
