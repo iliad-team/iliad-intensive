@@ -56,7 +56,7 @@ function worksheetsOnDisk() {
  * @returns {{
  *   clusters: {id: string, label: string, urlSlug: string}[],
  *   days: {code: string, cluster: string, title: string, lead: string|null,
- *          doc: string, source: {kind: string, url: string|null, note: string|null},
+ *          doc: string|null, source: {kind: string, url: string|null, note: string|null},
  *          slidesUrl: string|null, port: "never"|null, worksheets: string[]}[],
  *   bySlug: Map<string, {slug: string, cluster: string, day: string,
  *          position: number, part: number, parts: number}>,
@@ -124,7 +124,7 @@ export function loadSchedule() {
         bad(`${dWhere}: port: "${d.port}" — the only value is \`never\` (omit the key for a day that will be ported)`);
       }
       const neverPort = d?.port === "never";
-      const required = neverPort ? ["code", "title", "lead", "doc"] : ["code", "title", "lead", "doc", "source"];
+      const required = neverPort ? ["code", "title", "lead"] : ["code", "title", "lead", "source"];
       for (const k of required) {
         if (!d?.[k]) bad(`${dWhere} is missing required key \`${k}\``);
       }
@@ -182,7 +182,7 @@ export function loadSchedule() {
         cluster: id,
         title: String(d.title),
         lead: lead === LEAD_NONE ? null : lead,
-        doc: String(d.doc),
+        doc: d.doc ? String(d.doc) : null,   // Mega Doc tab; optional, newer days have none
         source: { kind: neverPort ? "never" : d.source, url: d.sourceUrl ?? null, note: d.note ?? null },
         slidesUrl: d.slides ?? null,   // day-level fallback deck (hosted elsewhere)
         port: neverPort ? "never" : null,

@@ -393,7 +393,7 @@ export default async function StatusPage() {
                       {slides.node}
                     </InFlightTd>
                     <td className={td}>
-                      <Chip href={day.doc} external>tab&nbsp;↗</Chip>
+                      {day.doc && <Chip href={day.doc} external>tab&nbsp;↗</Chip>}
                     </td>
                     <td className={`${td} ${TONE[source.tone].cell}`}>{source.node}</td>
                   </tr>
