@@ -147,7 +147,7 @@ The input-output covariance is $\Sigma_{YX}=\mathbb{E}[yx^{\top}]=M$.
 \begin{equation*}
     \mathcal{L}(\theta) := \frac{1}{2} \lVert M - W_L\cdots W_1\rVert^2_F = \frac{1}{2} \lVert M - W\rVert^2_F
 \end{equation*}
-Initialize $\theta_0 \sim \mathcal{N}(0,d_L^{-\gamma}I)$, where $\gamma$ controls the initialization scale. The gradient flow is
+Initialize $\theta_0 \sim \mathcal{N}(0,n^{-\gamma}I)$, where $n$ is the width of the hidden layers and $\gamma$ controls the initialization scale. The gradient flow is
 \[
 \dot{W}_\ell = - \nabla_{W_{\ell}} \mathcal{L}(\theta).
 \]
@@ -411,7 +411,7 @@ arXiv:1810.02281, 2018
 \end{frame}
 \sectionframe{Initialization, Width, and Depth}
 \begin{frame}{Training losses}
-Initialize weights: $\theta \sim \mathcal{N}(0,d_L^{-\gamma}I)$
+Initialize weights: $\theta \sim \mathcal{N}(0,n^{-\gamma}I)$
 \\
 $\gamma < 1$: large initialization, linear regime (NTK)
 \\
@@ -440,7 +440,7 @@ $\gamma = 1$: intermediate regime
 \end{frame}
 \begin{frame}{Lazy regime (NTK or linear regime)}
   \small
-  For a DLN of depth $L$ with initialization $\theta(0)\sim \mathcal{N}(0,\sigma^2 I)$ and $\sigma^2 = d_L^{-\gamma}$, with $\gamma < 1$:
+  For a DLN of depth $L$ with initialization $\theta(0)\sim \mathcal{N}(0,\sigma^2 I)$ and $\sigma^2 = n^{-\gamma}$, with $\gamma < 1$:
   \[
     \dot{W} \approx K_0(M-W).
   \]
