@@ -76,7 +76,7 @@ An MDP \textbf{environment} is specified by a pair $(T, R)$:
 \begin{itemize}\itemsep=2pt
     \item $T : \cS \times \cA \to \Delta \cS$ is the \textbf{transition kernel}: given state $s$ and action $a$, the next state is drawn $s' \sim T(\cdot \mid s, a)$.
     \item $R : \cS \times \cA \times \cS \to \mathbb{R}$ is the \textbf{reward function}: on a transition from $s$ to $s'$ under action $a$, the agent receives reward $R(s, a, s')$.
-    \footnote{Noting that $\cS \times \cA \times \cS$ is a finite set, this implies that the rewards are bounded above by $R_\text{max} = \max_{s,a,s'} R(s,a,s')$.}
+    \footnote{Noting that $\cS \times \cA \times \cS$ is a finite set, this implies that the rewards are bounded in absolute value by $R_\text{max} = \max_{s,a,s'} |R(s,a,s')|$.}
 \end{itemize}
 \end{definition}
 
