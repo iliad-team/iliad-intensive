@@ -32,8 +32,8 @@
 \begin{document}
 
 
-\title[{[2.2] Vanilla Policy Gradient}]
-{{[2.2] Vanilla Policy Gradient}}
+\title[{[2.2.2] Vanilla Policy Gradient}]
+{{[2.2.2] Vanilla Policy Gradient}}
 
  
 \author[David Quarel] % (optional, for multiple authors)
@@ -317,7 +317,7 @@ VPG generates a trajectory, learns, then discards it, generates another.
 \begin{itemize}
     \item In REINFORCE, each $\log \pi_\bth(a_t|s_t)$ is multiplied by the full return $G(\tau)$.
     \item But $a_t$ cannot influence rewards that happened \textbf{before} it.
-    \item \href{https://spinningup.openai.com/en/latest/spinningup/extra\_pg\_proof2.html}{Can be shown that}
+    \item \href{https://spinningup.openai.com/en/latest/spinningup/extra\_pg\_proof1.html}{Can be shown that}
     we can replace $G(\tau)$ with the \textbf{reward-to-go}:
     $$
     G_t := \sum_{t'=t+1}^{\eplen} r_{t'} = r_{t+1} + \ldots + r_{\eplen}
