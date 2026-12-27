@@ -33,11 +33,6 @@
 % tombstone is lets the converter carry it to the web (it reads \renewcommand),
 % and leaves the PDF marker exactly as it was.
 \renewcommand{\qed}{\ensuremath{\square}}
-% A Unicode glyph the exercise sheet uses verbatim: the thermostat holding a room
-% at "20 ∘ C". inputenc has no mapping for U+2218, so it is declared rather than
-% edited out of the author's sentence (same approach as tex/training-dynamics).
-\usepackage{newunicodechar}
-\newunicodechar{∘}{\ensuremath{^\circ}}
 
 \title{Agent Foundations}
 \author{
@@ -65,7 +60,7 @@
 \end{itemize}
 
 \begin{learningoutcomes}
-\textbf{(What.)} By the end of the day, students can explain \emph{embedded agency}: why an agent built into the world it acts on (made of the same stuff, smaller than its environment, with no clean input/output boundary, able to model and modify itself) breaks the standard dualistic picture. For each of the day's core research directions (called 'strands') they can state the central problem and a plain-language description of a main result: the complete class theorem (consequentialist foundations), Löb's theorem and the tiling obstacle (self-modification), the logical-induction criterion (logical uncertainty), optimization as local entropy reduction (optimization and thermodynamics), and selection theorems (descriptive agent foundations). They can describe at last one strand in mathematical detail. They can explain how each strand is an offshoot of the central threads \emph{reflective stability} and \emph{embedded agency}.
+\textbf{(What.)} By the end of the day, students can explain \emph{embedded agency}: why an agent built into the world it acts on (made of the same stuff, smaller than its environment, with no clean input/output boundary, able to model and modify itself) breaks the standard dualistic picture. For each of the day's core research directions (called 'strands') they can state the central problem and a plain-language description of a main result: the complete class theorem (consequentialist foundations), Löb's theorem and the tiling obstacle (self-modification), the logical-induction criterion (logical uncertainty), optimization as local entropy reduction (optimization and thermodynamics), and selection theorems (descriptive agent foundations). They can describe at least one strand in mathematical detail. They can explain how each strand is an offshoot of the central threads \emph{reflective stability} and \emph{embedded agency}.
 
 \textbf{(Why.)} Aligning a superintelligence is a problem we may have to get right on the first critical try, reasoning about a system more capable than anything we have observed, before it exists. That rules out pure trial and error and demands concepts that stay meaningful under extreme optimization pressure and self-modification. Agent foundations supplies (or tries to supply) those concepts, and this day gives students a map of some main research directions and how they fit together.
 
@@ -266,7 +261,7 @@ distinct, consider the two different ways $L$ might prove that
 $\texttt{ProofSeeker}(P)$ halts. The first is to actually trace through its execution:
 if it halts after, say, a million steps, $L$ can verify this step by step, and the proof
 that $\texttt{ProofSeeker}(P)$ found along the way is itself a direct $L$-proof of $P$.
-In this case, $L \vdash \Box P$ and $L \vdash P$ seems to come hand in hand. But there is a
+In this case, $L \vdash \Box P$ and $L \vdash P$ seem to come hand in hand. But there is a
 second way: $L$ might reason \emph{abstractly} about the program's behaviour without
 ever simulating it. (This is analogous to how you might argue that a sorting algorithm
 must eventually finish without tracing through every swap it makes.) Such a proof
@@ -295,7 +290,7 @@ must be justified by a specific rule.\\
 From the outside, we can see that if $\texttt{ProofSeeker}(P)$ halts then a proof of $P$
 exists, so $P$ is provable. But can $L$ carry out this reasoning internally, always concluding
 $P$ from $\Box P$? L\"ob's theorem (\cref{ex:lob}) shows that the answer is no: any
-consistent $L$ that derives $P$ from $\Box P$ for all $P$ is in fact inconsistent.
+$L$ that derives $P$ from $\Box P$ for all $P$ is in fact inconsistent.
 
 \begin{exercise}[Gödel's second incompleteness theorem]
 \label{ex:godel}
@@ -409,7 +404,7 @@ $L \vdash \Box P \to P$ for all $P$.
 
 \medskip
 \noindent
-\Cref{ex:godel-c} shows this is impossible: any consistent system that asserts
+\Cref{ex:godel-c} shows this is impossible: any system that asserts
 $\Box P \to P$ for all $P$ is already inconsistent. A consistent system cannot vouch
 for its own proofs in the abstract --- it can only trust a proof once it has
 \emph{witnessed} it directly. This is the \textbf{L\"obian obstacle}: the barrier
@@ -603,7 +598,7 @@ serious obstacle, but one might hope that consistency is a special case --- perh
 $L$ can still trust its proofs in less sweeping ways. L\"ob's theorem crushes this
 hope completely. It says that for \emph{any} statement $C$, if $L$ can prove ``my
 provability of $C$ implies $C$ is true'' (i.e.\ $L \vdash \Box C \to C$), then $C$
-was already provable. There are \emph{no} statements, not for which $L$ can assert ``well, if I \emph{could} prove this, it would be
+was already provable. There are \emph{no} statements for which $L$ can assert ``well, if I \emph{could} prove this, it would be
 true'' without already being able to prove them. $L$ does not trust its own proofs
 until it has witnessed them directly.
 
@@ -923,11 +918,7 @@ Since this holds for every $\delta'$, each rule with $\rd\in\mathcal F$ maximize
 \noindent
 \textbf{Motivation: optimization as steering.} A useful way to think about what it
 means for an agent to be \emph{optimizing} is that it reliably steers the world into
-a narrow set of outcomes --- outcomes that would be extremely unlikely to arise out of any random process . A thermostat keeps a room at 
-20
-∘
-C
- despite varying weather; a
+a narrow set of outcomes --- outcomes that would be extremely unlikely to arise out of any random process. A thermostat keeps a room at $20^\circ$C despite varying weather; a
 chess player steers toward checkmate despite the opponent's moves. In each case, the
 actual outcome is concentrated in a small region of possibility space, whereas without
 the agent's intervention, outcomes would be spread broadly.
@@ -1020,7 +1011,7 @@ degree of steering is bounded by the information the demon uses}.
 \begin{hint}
 
 Compute $D_{\mathrm{KL}}(P[X, A, O] \,\|\, P[X, A, O \mid do(A)])$
-by expanding the log ratio using the factorizations above
+by expanding the log ratio using the factorizations above.
 \end{hint}
 
 \begin{remark}[Maxwell's demon and the thermodynamics of optimization]
