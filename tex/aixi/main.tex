@@ -346,6 +346,7 @@ Note: for a deterministic policy, \cref{prob:det_interaction} simplifies this fu
 
 %===================================
 \section*{The Bayesian Mixture and Value Function}
+\setcounter{theorem}{4} % go on after Definition 0.4 of the Setup
 
 \begin{definition}[Model class, prior, and Bayesian mixture $\xi$]\label{def:mixture}
 Let $\cM = \{\nu_1, \nu_2, \ldots\}$ be a countable class of environments with prior weights $w_\nu > 0$ satisfying $\sum_{\nu \in \cM} w_\nu \leq 1$.
@@ -1453,7 +1454,7 @@ $V_\nu^*(\aes_{<t}) - V_\nu^{\tilde\pi}(\aes_{<t}) \to 0$ as $t \to \infty$, $\n
 The percepts $e_{1:\infty}$ are sampled from $\nu$; the historic actions $a_{<t}$ come from $\pi$, which may differ from $\tilde\pi$.
 \end{definition}
 
-\begin{theorem}[Self-optimizing; {\cite[Theorem 7.5.2]{Hutter:24uaibook2}}]\label{thm:selfopt}
+\begin{theorem}[Self-optimizing; {\cite[Theorem 7.3.7]{Hutter:24uaibook2}}]\label{thm:selfopt}
 Let $\cM$ be finite and fix a historic policy $\pi$.
 If there exists a $\tilde\pi$ self-optimizing for $\cM$ with respect to $\pi$, then $\pi_\xi^*$ is also self-optimizing for $\cM$ with respect to $\pi$: for any $\mu \in \cM$,
 $V_\mu^*(\aes_{<t}) - V_\mu^{\pi_\xi^*}(\aes_{<t}) \to 0$ $\mu^\pi$-almost surely.
@@ -1811,14 +1812,14 @@ This completes the proof of \cref{thm:selfopt}. \qedhere
 
 \begin{remark}
 We do not need to know which policy $\tilde\pi$ is self-optimizing, or whether it is computable. Mere existence suffices.
-For countable $\cM$, this final step is harder: a countable sum of $\mu^\pi$-a.s.-convergent sequences need not converge $\mu^\pi$-a.s.\ The general proof uses a ``convergence of mixture tails'' argument \cite[Lem.~5.28]{Hutter:04uaibook}.
+For countable $\cM$, this final step is harder: a countable sum of $\mu^\pi$-a.s.-convergent sequences need not converge $\mu^\pi$-a.s.\ The general proof uses a ``convergence of mixture tails'' argument \cite[Lem.~7.3.4]{Hutter:24uaibook2}.
 \end{remark}
 
 %===================================
 \section*{Further reading}
 
 \begin{itemize}
-    \item Hutter, \href{https://www.hutter1.net/publ/uaibook2.pdf}{\emph{An
+    \item Hutter, Quarel \& Catt, \href{https://www.hutter1.net/publ/uaibook2.pdf}{\emph{An
     Introduction to Universal Artificial Intelligence}} (2024): Chapter~2.7
     (Kolmogorov complexity), Chapters~3.7--3.8 (the model class and universal
     prior), and Chapter~7.4 (AIXI).
