@@ -36,7 +36,7 @@ Differentiation method & Backpropagation & Unrolling \\
 
 % TODO: add reference to curse of unrolling paper later
 
-This invites the following question: Can we backprop through the \emph{training trajectory}? The gradients with respect to the $\beta_i$ then indicate which data points would need to be up- or downweighted to change the final observable $\phi(w_T)$. And in principle, we can! We can differentiate through the training computation, step by step, treating the final parameters as an explicit function of every gradient update along the way. The result is a chain-rule expression that decomposes data attribution into per-step contributions and naturally incorporates the optimizer, learning rate schedule, mini-batch ordering, and training duration. We will derive the unrolling formula similarly to the backprop formula for a forward pass, and then discuss two approaches to making it practical: one that materializes Jacobians and one that computes Jacobian-vector products implicitly. In the setup of \Cref{eq:holy-maps} we take $\pi(\beta)=w_T(\beta)$, the final checkpoint of the training run.
+This invites the following question: Can we backprop through the \emph{training trajectory}? The gradients with respect to the $\beta_i$ then indicate which data points would need to be up- or downweighted to change the final observable $\phi(w_T)$. And in principle, we can! We can differentiate through the training computation, step by step, treating the final parameters as an explicit function of every gradient update along the way. The result is a chain-rule expression that decomposes data attribution into per-step contributions and naturally incorporates the optimizer, learning rate schedule, mini-batch ordering, and training duration. We will derive the unrolling formula similarly to the backprop formula for a forward pass, and then discuss two approaches to making it practical: one that materializes Jacobians and one that computes vector-Jacobian products implicitly. In the setup of \Cref{eq:holy-maps} we take $\pi(\beta)=w_T(\beta)$, the final checkpoint of the training run.
 
 
 \subsection{The training-dynamics approach to attribution}\label{subsec:unroll-motivation}
@@ -111,7 +111,7 @@ The Jacobian products $J_{(t+1):T}$ in \eqref{eq:unroll-formula} are both the mo
 where $\mathcal{C}$ is a set of checkpoints (typically one per epoch).
 \end{remark}
 
-There are two ways to make \eqref{eq:unroll-formula} practical. The first is to compute the Jacobian products $J_{(t+1):T}$ explicitly, or rather an approximation thereof. The second is to avoid materializing Jacobians altogether and instead compute Jacobian-vector products implicitly by reverse-mode automatic differentiation through the training loop. We will discuss both approaches in turn.
+There are two ways to make \eqref{eq:unroll-formula} practical. The first is to compute the Jacobian products $J_{(t+1):T}$ explicitly, or rather an approximation thereof. The second is to avoid materializing Jacobians altogether and instead compute vector-Jacobian products implicitly by reverse-mode automatic differentiation through the training loop. We will discuss both approaches in turn.
 
 \subsubsection{Materializing the Jacobian}\label{subsec:explicit-unroll}
 
@@ -162,9 +162,9 @@ where the product is ordered with $\ell' = L$ on the left. With a single segment
 The crossover $\sigma_* = 1/(\bar\eta K)$ in the filter $F_r$ plays exactly the role of the damping parameter $\lambda$ in the PBRF formula $(H + \lambda I)^{-1}$ from \Cref{subsec:if-nn}, but it is not a free parameter. It is the reciprocal of $\bar\eta K$, the total \emph{training effort} (learning rate $\times$ number of steps) in the segment. Directions that the optimizer has not had time to converge along are automatically down-weighted, because the Jacobian products have not had enough steps to amplify them. The practical consequence: the damping $\lambda$ that influence-function methods require careful tuning of has a natural value determined by the training process, and unrolling recovers it without any tuning.
 \end{remark}
 
-\subsubsection{Implicit JVPs and the REPLAY algorithm}\label{subsec:implicit-jvp}
+\subsubsection{Implicit VJPs and the REPLAY algorithm}\label{subsec:implicit-jvp}
 
-The second approach to evaluating \eqref{eq:unroll-formula} avoids materializing Jacobians altogether. Instead, it uses \emph{reverse-mode automatic differentiation} through the training loop, computing Jacobian-vector products (JVPs) implicitly. This is the strategy of the MAGIC method \citep{ilyas2025magic}, building on the metagradient framework of \citet{engstrom2025optimizing}. 
+The second approach to evaluating \eqref{eq:unroll-formula} avoids materializing Jacobians altogether. Instead, it uses \emph{reverse-mode automatic differentiation} through the training loop, computing vector-Jacobian products (VJPs) implicitly. This is the strategy of the MAGIC method \citep{ilyas2025magic}, building on the metagradient framework of \citet{engstrom2025optimizing}. 
 
 \paragraph{Setup.} Model the entire training process as a composition of $T$ differentiable update functions:
 \begin{equation}\label{eq:iterative-training}
@@ -192,7 +192,7 @@ The result is exact (to floating-point precision) differentiation through all $T
 
 \paragraph{Comparison with explicit unrolling.} The implicit approach has two main advantages:
 \begin{itemize}
-  \item \emph{Exactness.} No stationarity or matrix-exponential approximations are needed; the Jacobian-vector products are computed exactly by autodiff.
+  \item \emph{Exactness.} No stationarity or matrix-exponential approximations are needed; the vector-Jacobian products are computed exactly by autodiff.
   \item \emph{Generality.} Any differentiable optimizer (Adam, LAMB, etc.) and any training pipeline (multi-stage, curriculum learning) are handled transparently, since $h_t$ is just a function.
 \end{itemize}
 The price is computational: REPLAY requires $O(T\log T)$ training-equivalent steps and careful engineering of the checkpointing schedule, whereas the explicit approach requires only a handful of checkpoints and an EK-FAC-style Hessian approximation at each. The choice depends on the scale: for moderate-size models where replaying training is feasible, MAGIC gives exact answers; for large-scale models where even one extra training pass is expensive, the SOURCE approximation with $L = 3$--$6$ segments may be the only practical option.
