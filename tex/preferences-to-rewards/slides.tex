@@ -191,9 +191,9 @@ By choosing the ``wrong type of preference'', an agent can run into three kinds 
         \node[circle, draw=black!65, thick, fill=blue!8, minimum size=1.1cm] (h1) at (0,2.2) {$h_1$};
         \node[circle, draw=black!65, thick, fill=blue!8, minimum size=1.1cm] (h2) at (-2,0) {$h_2$};
         \node[circle, draw=black!65, thick, fill=blue!8, minimum size=1.1cm] (h3) at (2,0) {$h_3$};
-        \draw[arrow, red!75!black] (h1) -- node[left, font=\scriptsize] {pay $\epsilon$} (h2);
-        \draw[arrow, red!75!black] (h2) -- node[below, font=\scriptsize] {pay $\epsilon$} (h3);
-        \draw[arrow, red!75!black] (h3) -- node[right, font=\scriptsize] {pay $\epsilon$} (h1);
+        \draw[arrow, red!75!black] (h2) -- node[left, font=\scriptsize] {pay $\epsilon$} (h1);
+        \draw[arrow, red!75!black] (h3) -- node[below, font=\scriptsize] {pay $\epsilon$} (h2);
+        \draw[arrow, red!75!black] (h1) -- node[right, font=\scriptsize] {pay $\epsilon$} (h3);
     \end{tikzpicture}
     
     \vspace{0.35cm}
