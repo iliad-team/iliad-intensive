@@ -457,7 +457,7 @@ On average, how many hidden dimensions does the network use per feature?
 \end{frame}
 
 \begin{frame}{Feature Dimensionality}
-\[ D_i = \frac{1}{\sum_j \frac{(W_i \cdot W_j)^2}{\|W_i\|^2 \|W_j\|^2}} \]
+\[ D_i = \frac{\|W_i\|^2}{\sum_j \frac{(W_i \cdot W_j)^2}{\|W_i\|^2}} \]
 
 \vspace{0.5em}
 How many dimensions does the network allocate to encoding feature $i$?
