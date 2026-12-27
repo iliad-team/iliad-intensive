@@ -953,7 +953,7 @@ These are exactly the usual local constraints from the Cook--Levin tableau const
 We define the following protocol.
 
 \begin{enumerate}
-    \item Alice outputs a string \(a\), intended to be the linearized tableau of an accepting computation branch of \(N\) on input \(x\).
+    \item Alice outputs a string \(a\), intended to be the linearized tableau of an accepting computation branch of \(N\) on input \(x\). Since \(a\) is exponentially long, she outputs it only implicitly: a copy of Alice that is asked for a position of \(a\) replies with the symbol there.
     \item Bob outputs a challenge
     \[
     t=(\mathrm{type},\tau,j),
