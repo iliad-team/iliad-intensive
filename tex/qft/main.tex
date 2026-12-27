@@ -2803,7 +2803,7 @@ It is worth pausing on the word ``orthogonal.'' Least squares minimizes the Eucl
     \theta_*^g = (X^TgX)^{-1}X^TgY\,, \label{app-wls}
 \end{equation}
 %
-which is the $g$-orthogonal projection of $Y$ onto $\mathrm{col}(X)$ (``weighted least squares''). Unless $Y$ already lies in $\mathrm{col}(X)$, different metrics give genuinely different fitted functions; see \cref{ex:app-lsq-weighted}. Note that $g_{\mu\nu}$ is a metric on the space of function values \emph{indexed by} the data points, not a metric on the input space $\R^d$.
+and $X\theta_*^g$ is the $g$-orthogonal projection of $Y$ onto $\mathrm{col}(X)$ (``weighted least squares''). Unless $Y$ already lies in $\mathrm{col}(X)$, different metrics generally give different fitted functions; see \cref{ex:app-lsq-weighted}. Note that $g_{\mu\nu}$ is a metric on the space of function values \emph{indexed by} the data points, not a metric on the input space $\R^d$.
 
 \paragraph{More parameters than data, $P>n$.} If $d>n$, or more generally if the columns of $X$ are linearly dependent, then $X^TX$ is singular. The normal equations still have solutions (\cref{ex:app-lsq-posdef}), but now infinitely many: an affine subspace of $\R^P$ of dimension $P-\mathrm{rank}(X)$. If moreover $X$ has full row rank $n$, then $Y\in\mathrm{col}(X)$ and \emph{every} solution interpolates the data exactly, $X\theta = Y$, with zero loss. The loss has no way to prefer one of them. Something else must make the choice; that is the subject of \cref{app:kernel}, and it is where kernels come from. Far from being an edge case, $P>n$ is the normal situation for neural networks.
 
