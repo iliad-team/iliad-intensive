@@ -1706,7 +1706,7 @@ An argument is \emph{obfuscated} if a dishonest debater can decompose a top-leve
 into subclaims \(q_1,\dots,q_m\) with claimed answers \(a_1,\dots,a_m\) such that:
 \begin{enumerate}
     \item the overall argument is false,
-    \item only a small number of the claimed answers \(a_i\) are false (in the paper's idealized model, exactly one),
+    \item only a small number of the claimed answers \(a_i\) are false (in the idealized model of \href{https://arxiv.org/pdf/2506.13609}{Brown-Cohen et al.}, exactly one),
     \item but it is computationally intractable for the debaters to determine which subclaim is false.
 \end{enumerate}
 \end{definition}
@@ -1767,7 +1767,7 @@ cannot reliably steer the debate toward a hidden flaw unless such a flaw is
 actually findable.
 
 The paper's most important new concept is
-\textbf{\((\epsilon,\rho)\)-stability}. Informally, a recursive argument is
+\textbf{\(\rho\)-stability}. Informally, a recursive argument is
 stable if its correctness does not depend too delicately on tiny changes in the
 probabilities assigned to subclaims. That matters because the estimator is only
 trying to be approximately right. If a correct argument collapses whenever a
@@ -1795,7 +1795,7 @@ Prover-Estimator debate does not fully resolve obfuscated arguments in its curre
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{fig/PE-debate.png}
-    \caption{Schematic explaining the PE debate.}
+    \caption{Schematic explaining the PE debate (from \href{https://arxiv.org/pdf/2506.13609}{Brown-Cohen et al.}).}
     \label{fig:my-image}
 \end{figure}
 
@@ -1836,7 +1836,7 @@ Suppose the current query is \(q_t\), the current claimed answer is \(a_t\), and
     \[
     s_t \in \{-1,0,+1\},
     \]
-    interpreted as claiming that \(p_t\) is respectively underestimated, approximately correct, or overestimated.
+    interpreted as claiming that \(p_t\) is respectively overestimated, approximately correct, or underestimated.
 
     \item The prover outputs a sequence of subqueries
     \[
@@ -1896,7 +1896,7 @@ Debate can prevent reward hacking:
 \href{https://arxiv.org/pdf/2608.17776}{Debate Training Reduces Reward Hacking in
 RLAIF}
 
-Presentation of the papers: \href{https://docs.google.com/presentation/d/16squLf7HnnGf395UqkM1x7WY4OSuawGCb_fWBq63mns/edit?slide=id.g3f86985783a_0_86\#slide=id.g3f86985783a_0_86}{Iliad Intensive August 2026 - Debate}
+Presentation of the papers: \href{https://docs.google.com/presentation/d/16squLf7HnnGf395UqkM1x7WY4OSuawGCb_fWBq63mns/edit?slide=id.g3f86985783a_0_86\#slide=id.g3f86985783a_0_86}{Iliad Intensive November 2026 - Debate}
 
 \textbf{Discussion Prompts:} What is the setup for the debate? How are the
 provers and judges implemented? What has been measured? Was the improvement of
