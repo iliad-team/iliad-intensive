@@ -181,11 +181,11 @@ Let $w^*$ be a non-degenerate minimum of $L$ with positive-definite Hessian $H =
   \end{itemize}
   Connect this to the SLT perspective: for singular models, the minimum is a variety, and the IF tells you how to move \emph{off} the variety but is silent about movement \emph{along} it.
 
-  \item \textbf{(Linear regression check.)} Specialize to the Bayesian linear regression setting of \Cref{ex:bayesian-ols} with prior $w\sim\mathcal{N}(0,\tau^2I)$. The Boltzmann distribution at inverse temperature $\beta = 1$ is the Bayesian posterior $\mathcal{N}(\mu,V)$, which is already Gaussian, no need to take $\beta\to\infty$. A constant shift $w\mapsto w + \varepsilon r$ sends $\mathcal{N}(\mu,V)$ to $\mathcal{N}(\mu + \varepsilon r,\,V)$. The true perturbed posterior (downweighting $z_k$ by $\varepsilon$) has mean $\mu + \varepsilon\,\mathrm{BIF}(z_k,w) + O(\varepsilon^2)$ and covariance $V + O(\varepsilon)$. Using the KL formula for Gaussians with the same covariance, show that
+  \item \textbf{(Linear regression check.)} Specialize to the Bayesian linear regression setting of \Cref{ex:bayesian-ols} with prior $w\sim\mathcal{N}(0,\tau^2I)$. The Boltzmann distribution at inverse temperature $\beta = 1$ is the Bayesian posterior $\mathcal{N}(\mu,V)$, which is already Gaussian, no need to take $\beta\to\infty$. A constant shift $w\mapsto w + \varepsilon r$ sends $\mathcal{N}(\mu,V)$ to $\mathcal{N}(\mu + \varepsilon r,\,V)$. The true perturbed posterior (downweighting $z_k$ by $\varepsilon$) has mean $\mu - \varepsilon\,\mathrm{BIF}(z_k,w) + O(\varepsilon^2)$ and covariance $V + O(\varepsilon)$. Using the KL formula for Gaussians with the same covariance, show that
   \[
     D_{\mathrm{KL}}\bigl(\mathcal{N}(\mu + \varepsilon r,\,V)\;\big\|\;\mathcal{N}(\mu + \varepsilon b,\,V)\bigr) \;=\; \frac{\varepsilon^2}{2}\,(r-b)^\top V^{-1}(r-b),
   \]
-  which is minimized at $r = b = \mathrm{BIF}(z_k,w) = (A + \lambda I)^{-1}x_k r_k$. Verify that this is consistent with \eqref{eq:ot-quadratic}: the ``Hessian of the energy'' (training loss plus prior) is $V^{-1} = \sigma^{-2}A + \tau^{-2}I$, and $V^{-1}\cdot\mathrm{BIF} = \sigma^{-2}x_k r_k = \nabla_w L(w,z_k)\big|_{w=\mu}$.
+  which is minimized at $r = b = -\mathrm{BIF}(z_k,w) = -(A + \lambda I)^{-1}x_k r_k$. Verify that this is consistent with \eqref{eq:ot-quadratic}: the ``Hessian of the energy'' (training loss plus prior) is $V^{-1} = \sigma^{-2}A + \tau^{-2}I$, and $V^{-1}b = -\sigma^{-2}x_k r_k = \nabla_w L(w,z_k)\big|_{w=\mu}$.
 
   \item \textbf{(Comparison with \Cref{ex:bif-expansion}.)} The Laplace expansion exercise and this exercise both relate the IF to the BIF, but they answer different questions:
   \begin{itemize}
