@@ -44,9 +44,11 @@ export function stripComments(tex) {
 export const slug = (label) =>
   label.replace(/[^a-zA-Z0-9]+/g, "-").replace(/^-|-$/g, "").toLowerCase();
 
-// github-slugger-compatible for plain ASCII heading text (matches rehype-slug)
-export const ghSlug = (text) => text.toLowerCase().trim()
-  .replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
+// The id that rehype-slug gives a heading on the site: spaces and hyphens stay
+// one for one, and a formula leaves nothing, because it is already rendered to
+// a string by then (remark-katex-html).
+export const ghSlug = (text) => text.replace(/\$[^$]*\$/g, "").toLowerCase()
+  .replace(/[^\p{Alphabetic}\p{M}\p{Nd}\p{Pc}\s-]/gu, "").replace(/\s/g, "-");
 
 // One column of deliberate Markdown indentation, emitted as a marker rather
 // than as a space so tidy() below can tell it from LaTeX's cosmetic source
