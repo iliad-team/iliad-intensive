@@ -419,7 +419,7 @@ The \textbf{Bayes-optimal policy} is $\pi_\xi^* \in \argmax_\pi V_\xi^\pi$.
 
 \begin{remark}[AIXI]
 All results in this sheet hold for any countable $\cM$ and prior weights $w_\nu$.
-\textbf{AIXI} is a special case of the Bayes-optimal policy $\pi_\xi^*$ for the particular choice $\cM :=$ the class of all lower-semicomputable chronological semimeasures, and prior $w_\nu := 2^{-K(\nu)}$, where $K(\nu)$ is the Kolmogorov complexity of $\nu$: the length of the shortest program that computes $\nu$.
+\textbf{AIXI} is a special case of the Bayes-optimal policy $\pi_\xi^*$ for the particular choice $\cM :=$ the class of all lower-semicomputable chronological semimeasures\footnote{Semimeasures may sum to less than $1$, while \cref{def:environment} asks for probability distributions. For them some results below need extra care.}, and prior $w_\nu := 2^{-K(\nu)}$, where $K(\nu)$ is the Kolmogorov complexity of $\nu$: the length of the shortest program that computes $\nu$.
 The resulting agent is written $\pi^*_{\xi_U}$, or simply AI$\xi$.
 
 \textbf{Why this $\cM$?}
