@@ -119,8 +119,8 @@
 \note{
 \begin{itemize}
 \item Alternative mechanism: Q-composition
-\item Head 1 (previous token head): attends to the previous token, copies \textbf{positional} information into the residual stream via the OV circuit
-\item Head 2 (induction head): uses this positional info to generate its \textbf{query}. The query now effectively asks ``which token is at position (current $-$ offset)?''
+\item Head 1 (duplicate token head): attends to the previous occurrence of the current token, copies \textbf{positional} information into the residual stream via the OV circuit
+\item Head 2 (induction head): uses this positional info to generate its \textbf{query}. The query now effectively asks ``which token is at position (previous occurrence $+$ 1)?''
 \item This requires ``pointer arithmetic'': moving and manipulating positional information between tokens
 \item Q-composition seems to form less easily than K-composition in practice
 \item In shortformer architectures (positional embeddings only added to Q and K, not the residual stream), Q-composition is impossible because positional info cannot be moved between tokens via the OV circuit
