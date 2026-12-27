@@ -827,7 +827,7 @@ Multiply the assumed inequality by $w_\nu \geq 0$ and sum over $\nu \in \Mc$:
 \begin{equation}\label{eq:kl_weighted_dom}
   \sum_\nu w_\nu\, D_n(\nu \parallel \rho) ~\leq~ \sum_\nu w_\nu\, D_n(\nu \parallel \xi).
 \end{equation}
-The KL Pythagorean identity rewrites the LHS as
+The KL Pythagorean identity (if $\rho(x_{1:n}) = 0 < \xi(x_{1:n})$ for some $x_{1:n}$, both of its sides are $\infty$) rewrites the LHS as
 \[
   D_n(\xi \parallel \rho) \;+\; \sum_\nu w_\nu\, D_n(\nu \parallel \xi),
 \]
