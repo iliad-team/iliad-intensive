@@ -987,11 +987,11 @@ Environment $\nu_i$ always shows outcome $i$, and the agent is rewarded for a co
 \[
     \nu_i(e_t \mid \aes_{<t}\, a_t) ~:~ o_t = i, \quad r_t = \llbracket a_t = i \rrbracket.
 \]
-In $\nu_i$ the optimal policy plays $a_t = i$, achieving $V_{\nu_i}^{*,m} = 1$.
-In $\xi = \tfrac{1}{2}\nu_0 + \tfrac{1}{2}\nu_1$ the outcome is a fair coin flip, so no policy predicts better than chance: $V_\xi^{*,m} = \tfrac{1}{2}$.
+In $\nu_i$ the optimal policy plays $a_t = i$, achieving $V_{\nu_i}^{*,m} = 1-\gamma$.
+In $\xi = \tfrac{1}{2}\nu_0 + \tfrac{1}{2}\nu_1$ the outcome is a fair coin flip, so no policy predicts better than chance: $V_\xi^{*,m} = \tfrac{1}{2}(1-\gamma)$.
 Therefore:
 \[
-    \sum_\nu w_\nu\, V_\nu^{*,m}(\aes_{<t}) ~=~ \tfrac{1}{2} \cdot 1 + \tfrac{1}{2} \cdot 1 ~=~ 1 ~>~ \tfrac{1}{2} ~=~ V_\xi^{*,m}(\aes_{<t}).
+    \sum_\nu w_\nu\, V_\nu^{*,m}(\aes_{<t}) ~=~ \tfrac{1}{2} (1-\gamma) + \tfrac{1}{2} (1-\gamma) ~=~ 1-\gamma ~>~ \tfrac{1}{2} (1-\gamma) ~=~ V_\xi^{*,m}(\aes_{<t}).
 \]
 \end{solution}
 
