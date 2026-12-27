@@ -1,7 +1,7 @@
 % ---------------------------------------------------------
 \section{Unrolling}\label{sec:unrolling}
 
-The influence functions of \Cref{sec:influence} and the Bayesian influence functions of \Cref{sec:bayesian-if} both have something in common: they analyze the \emph{endpoint} of training, not the \emph{dynamics} that led to it. Under the assumptions of the unique global minimum, this is not a problem: the training trajectory is irrelevant, since all roads lead to the same outcome. But in practice the training path will matter a lot. Ultimately, we are studying generalization and this is ultimately a question about the training dynamics. Similarly, the BIF looks at the posterior expectation shifts. To give a concrete failure mode: a training point that appears in the first mini-batch of the first epoch will have a very different effect compared to the same point appearing towards the end of training.
+The influence functions of \Cref{sec:influence} and the Bayesian influence functions of \Cref{sec:bayesian-if} both have something in common: they analyze the \emph{endpoint} of training, not the \emph{dynamics} that led to it. Under the assumption of a unique global minimum, this is not a problem: the training trajectory is irrelevant, since all roads lead to the same outcome. But in practice the training path will matter a lot. Ultimately, we are studying generalization and this is ultimately a question about the training dynamics. Similarly, the BIF looks at the posterior expectation shifts. To give a concrete failure mode: a training point that appears in the first mini-batch of the first epoch will have a very different effect compared to the same point appearing towards the end of training.
 
 If we write down the training trajectory as a composition of $\beta$-dependent maps:
 \[
@@ -22,7 +22,7 @@ where each $f_\ell$ is one layer: $a_{\ell} = f_\ell(a_{\ell-1}; w)$.
 \small
 \begin{tabular}{lll}
 \toprule
-& \textbf{Forward pass } & \textbf{Training trajectory} \\
+& \textbf{Forward pass} & \textbf{Training trajectory} \\
 \midrule
 Inputs & Model weights $w$ & Data weights $\beta$ \\
 Intermediate states & Activations $a_1,\dots,a_L$ & Parameters $w_0,\dots,w_T$ \\
@@ -36,7 +36,7 @@ Differentiation method & Backpropagation & Unrolling \\
 
 % TODO: add reference to curse of unrolling paper later
 
-This invites the following question: Can we backprop through the \emph{training trajectory}? The gradients with respect to the $\beta_i$ then indicate which data points would need to be up- or downweighted to change the final observable $\phi(w_T)$. And in principle, we can! We can differentiate through the training computation, step by step, treating the final parameters as an explicit function of every gradient update along the way. The result is a chain-rule expression that decomposes data attribution into per-step contributions and naturally incorporates the optimizer, learning rate schedule, mini-batch ordering, and training duration. We will derive the unrolling formula similar to the backprop formula for a forward pass, and then discuss two approaches to making it practical: one that materializes Jacobians and one that computes Jacobian-vector products implicitly. In the setup of \Cref{eq:holy-maps} we take $\pi(\beta)=w_T(\beta)$, the final checkpoint of the training run.
+This invites the following question: Can we backprop through the \emph{training trajectory}? The gradients with respect to the $\beta_i$ then indicate which data points would need to be up- or downweighted to change the final observable $\phi(w_T)$. And in principle, we can! We can differentiate through the training computation, step by step, treating the final parameters as an explicit function of every gradient update along the way. The result is a chain-rule expression that decomposes data attribution into per-step contributions and naturally incorporates the optimizer, learning rate schedule, mini-batch ordering, and training duration. We will derive the unrolling formula similarly to the backprop formula for a forward pass, and then discuss two approaches to making it practical: one that materializes Jacobians and one that computes Jacobian-vector products implicitly. In the setup of \Cref{eq:holy-maps} we take $\pi(\beta)=w_T(\beta)$, the final checkpoint of the training run.
 
 
 \subsection{The training-dynamics approach to attribution}\label{subsec:unroll-motivation}

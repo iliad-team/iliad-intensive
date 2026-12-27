@@ -30,7 +30,7 @@ The \emph{parameter influence} of training example $z_i$ at the trained paramete
 \]
 Under the assumptions above, the implicit function theorem gives (\Cref{ex:if-derive})
 \[
-  \boxed{\;\mathcal{I}_{\mathrm{param}}(z_i) \;=\; -\,H^{-1}\,\nabla_w L(w^*,z_i).\;}
+  \boxed{\;\mathcal{I}_{\mathrm{param}}(z_i) \;=\; -\,H^{-1}\,\nabla_w L(w^*,z_i),\;}
 \]
 where $H$ is the Hessian of $L$ at $w^*$.
 For any differentiable observable $\phi:W\to\mathbb{R}$, the chain rule then yields the \emph{influence on $\phi$}:
@@ -121,7 +121,7 @@ While neither holds for a modern neural network, the quantities in \Cref{def:if}
 
 \paragraph{(1) Non-uniqueness and a singular Hessian.} For a neural network the global minimum is usually not unique. The set of minimizers is generically a positive-dimensional zero locus, and the Hessian at any point on it is singular: it has a nontrivial null space corresponding to directions of parameter movement that leave the loss unchanged. This is the degeneracy phenomenon observed in the SLT day, and it means we cannot invert $H$ as in \Cref{def:if}.
 
-The standard remedy is to \emph{dampen} the Hessian: replace $H^{-1}$ with $(H + \lambda I)^{-1}$ for some $\lambda > 0$. This is the same as adding an $L_2$-regularizer $\frac{\lambda}{2}\|w-w^*\|^2$ to the training objective $L(w,\beta)$; this yields a new loss function $L_{\mathrm{reg}}(w,\beta)= L(w,\beta)+\frac{\lambda}{2}\cdot \|w-w^*\|^2$.
+The standard remedy is to \emph{dampen} the Hessian: replace $H^{-1}$ with $(H + \lambda I)^{-1}$ for some $\lambda > 0$. This is the same as adding an $L_2$-regularizer $\frac{\lambda}{2}\|w-w^*\|^2$ to the training objective $L(w;\beta)$; this yields a new loss function $L_{\mathrm{reg}}(w;\beta)= L(w;\beta)+\frac{\lambda}{2}\cdot \|w-w^*\|^2$.
 
 
 %TODO: Add figure illustrating the proximity gap (from Bae et al.).

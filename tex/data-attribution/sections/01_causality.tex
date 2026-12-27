@@ -6,7 +6,7 @@
 At the heart of data attribution, we find a causal question: \textbf{Which training examples caused a model to behave the way it does?}
 If mechanistic interpretability aims for the causal analysis of a forward pass, data attribution aims for the causal analysis of a training run.\footnote{In \Cref{sec:unrolling} we make this analogy explicit.} Our north star is a decomposition of the training data into ``causes'' of the model's behaviour.
 
-Two asymmetries between the two settings are worth keeping in mind from the start. First, both problems inherit the same conceptual difficulties of causal reasoning in general (explained in the next section) and there is no reason to expect data attribution to escape them. Second, a forward pass is cheap, while a training run is not. Where mechanistic interpretability can validate a claim by running many ablations, data attribution cannot in general afford even one retraining. That being said, there are also advantages: Generally speaking, the training process is more robust and the ablations we run may be more human understandable than high-dimensional modification of activations or weights.
+Two points about the two settings are worth keeping in mind from the start. First, both problems inherit the same conceptual difficulties of causal reasoning in general (explained in the next section) and there is no reason to expect data attribution to escape them. Second, a forward pass is cheap, while a training run is not. Where mechanistic interpretability can validate a claim by running many ablations, data attribution cannot in general afford even one retraining. That being said, there are also advantages: Generally speaking, the training process is more robust and the ablations we run may be more human-understandable than high-dimensional modifications of activations or weights.
 
 Now, before developing such data attribution methods, we should be aware of the tension between causality and the ways we will validate a hypothesis. Finding a ``true'' causal relationship in practice can be much more difficult than it may seem at first glance.
 In the following section we take the question seriously, and find that the naive counterfactual answer fails in ways that matter.
@@ -94,12 +94,12 @@ We close the section by fixing notation that will be used throughout.
 \begin{itemize}
 \item A training set is $\mathcal{D} = \{z_i\}_{i=1}^n$ with $z_i = (x_i, y_i)$.
 \item A model is a function $f_w: X \to Y$ parameterised by $w \in W \subset \mathbb{R}^{d_p}$.
-\item The per-example loss is $L_j(w)=L(w, z_i) = \ell(f_w(x_i), y_i)$ for some pointwise loss $\ell$. 
+\item The per-example loss is $L_i(w)=L(w, z_i) = \ell(f_w(x_i), y_i)$ for some pointwise loss $\ell$. 
 \item We introduce a vector of \emph{data weights} $\beta = (\beta_1, \ldots, \beta_n) \in \mathbb{R}^n$ and define the \emph{weighted training loss}
 \[
   L(w; \beta) \;:=\; \frac{1}{n}\sum_{i=1}^n \beta_i\, L(w, z_i),
 \]
-and we write $L(w) := L(w, 1)$ for the unweighted loss.
+and we write $L(w) := L(w; \mathbf{1})$ for the unweighted loss.
 \item The behaviour we want to attribute is a differentiable scalar observable $\phi: W \to \mathbb{R}$. This could be the loss on a held-out point, an average loss on a task, the logit of a specific completion, or any other scalar function of the trained parameters.  
 \end{itemize}  
 
@@ -110,12 +110,12 @@ In general we want to know ``If I change $\beta_i$, how will this affect $\phi$?
 \end{itemize}
 In practice we may think of the influence then as a measure of the composition of these maps
 \begin{align}\label{eq:holy-maps}
-  B &\xrightarrow{\pi} "W"\to \mathbb{R} \\
-  \beta &\mapsto w(\beta) \mapsto \phi(w(\beta)).
+  B &\xrightarrow{\pi} \text{``}W\text{''}\to \mathbb{R} \\
+  \beta &\mapsto w(\beta) \mapsto \phi(w(\beta)),
 \end{align}
 where we are intentionally vague about the first map and where the different approaches, influence functions, Bayesian influence functions, and unrolling, differ in how they interpret it.
 
-That being said, all attribution methods in these lecture notes can be phrased as estimators of partial derivatives or finite differences of this map. The \emph{influence} of an example $i$ is then computed as first-order approximation:
+That being said, all attribution methods in these lecture notes can be phrased as estimators of partial derivatives or finite differences of this map. The \emph{influence} of an example $i$ is then computed as a first-order approximation:
 
 \begin{equation}\label{eq:holy-grail}
   \boxed{\;\frac{\partial\,\phi(\pi(\beta))}{\partial \beta_i}\bigg|_{\beta = \mathbf{1}}\;}
