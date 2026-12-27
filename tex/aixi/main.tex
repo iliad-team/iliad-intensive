@@ -106,7 +106,7 @@ prior $w_\nu = 2^{-K(\nu)}$ --- the assumption ``$\mu \in \cM$'' again becomes
 This exercise sheet builds towards three main results:
 \begin{itemize}\itemsep=2pt
     \item \textbf{On-policy value convergence} (\cref{prob:on_policy}): the Bayesian mixture $\xi$ learns to predict the value of any fixed policy as well as the true environment $\mu$.
-    \item \textbf{AIXI can't be fooled} (\cref{prob:cant_be_fooled}): in deterministic environments, the Bayes-optimal agent is guaranteed non-zero value whenever optimal value is non-zero.
+    \item \textbf{AIXI can't be fooled} (\cref{prob:cant_be_fooled}): in deterministic environments, the Bayes-optimal agent is guaranteed non-zero value whenever the optimal value stays above some $\varepsilon > 0$ along its history.
     \item \textbf{Self-optimizing property} (\cref{prob:selfopt}, advanced stretch goal): the Bayes-optimal policy $\pi_\xi^*$ learns to \emph{act} as well as if it knew $\mu$, provided that any learnable policy can achieve this. This is the central theoretical justification for Bayes-optimal agents. (It doesn't cover AIXI itself: over all computable environments AIXI explores too little and is not asymptotically optimal~\cite{Orseau:13nonlearn}.)
 \end{itemize}
 A good target is to complete \cref{prob:on_policy,prob:cant_be_fooled}. The self-optimizing property (\crefrange{prob:supermartingale}{prob:selfopt}) requires substantial additional machinery (supermartingales, change of measure) and is an advanced stretch goal.
@@ -176,7 +176,7 @@ A good target is to complete \cref{prob:on_policy,prob:cant_be_fooled}. The self
     \item \Crefrange{prob:measures}{prob:linearity} establish the Bayesian RL framework: measure algebra, mixture properties, existence of optimal policies, dominance, and linearity.
     \item \Cref{prob:expectimax} derives the explicit expectimax form of AIXI.
     \item \Crefrange{prob:tv_bound}{prob:on_policy} prove \emph{on-policy value convergence}: $V_\xi^\pi$ and $V_\mu^\pi$ become indistinguishable for any fixed $\pi$.
-    \item \Cref{prob:cant_be_fooled} shows \emph{AIXI can't be fooled}: the Bayes-optimal agent achieves non-zero value whenever optimal value is non-zero (in deterministic environments).
+    \item \Cref{prob:cant_be_fooled} shows \emph{AIXI can't be fooled}: the Bayes-optimal agent achieves non-zero value whenever the optimal value stays above some $\varepsilon > 0$ along its history (in deterministic environments).
     \item \Crefrange{prob:supermartingale}{prob:selfopt} (advanced stretch goal) prove the \emph{self-optimizing property}: if any policy can learn to act optimally, $\pi_\xi^*$ inherits this.
 \end{itemize}
 
