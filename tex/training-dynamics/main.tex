@@ -838,7 +838,7 @@ general model for a depth-2 DLN with balanced initialization at scale
 
 \[\dot{w}_\alpha = 2\sqrt{w_\alpha^2 + \tau^2}\;(s_\alpha - w_\alpha)\]
 
-where \(\tau := \sigma^2 \sqrt{n}\) is a \textbf{threshold} parameter
+where \(\tau := \sigma^2 n\) is a \textbf{threshold} parameter
 that depends on the initialization scale and width.
 
 Verify that this ODE reproduces the two known regimes:
@@ -880,7 +880,7 @@ of \(w_0\)). \(\square\)
 \begin{exercise}[Two-phase dynamics]
 \label{ex:td-5b}
 At initialization, all modes
-start at \(w_\alpha(0) \sim \sigma^2 \ll \tau\) (since
+start at \(w_\alpha(0) \sim \sigma^2\sqrt{n} \ll \tau\) (since
 \(\sqrt{n} \gg 1\)). Observe that:
 
 \begin{itemize}
@@ -899,7 +899,7 @@ and what happens later?
 
 \begin{solution}[ex:td-5b]
 At initialization,
-\(w_\alpha(0) \sim \sigma^2 \ll \tau = \sigma^2\sqrt{n}\) (since
+\(w_\alpha(0) \sim \sigma^2\sqrt{n} \ll \tau = \sigma^2 n\) (since
 \(\sqrt{n} \gg 1\)). So initially all modes satisfy
 \(|w_\alpha| \ll \tau\).
 
