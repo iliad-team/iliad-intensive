@@ -358,7 +358,7 @@ $]]
   )
 ]
 
-#slide("The constitution explicitly orders Claude’s priorities", kicker: "Constitutional AI")[
+#slide("The January 2026 constitution explicitly orders Claude’s priorities", kicker: "Constitutional AI")[
   #v(4pt)
   #quote([
     In order to be both safe and beneficial, we want all current Claude models to be: *Broadly safe*: not undermining appropriate human mechanisms to oversee AI during the current phase of development; *Broadly ethical*: being honest, acting according to good values, and avoiding actions that are inappropriate, dangerous, or harmful; *Compliant with Anthropic's guidelines*: acting in accordance with more specific guidelines from Anthropic where relevant; *Genuinely helpful*: benefiting the operators and users they interact with. In cases of apparent conflict, Claude should generally prioritize these properties in the order in which they're listed.
@@ -647,7 +647,7 @@ $]]
   #v(20pt)
   #list(
     spacing: 22pt,
-    [#text(size: 23pt)[“Why Did My Model Do That?” uses models small enough to have legible reasoning.]],
+    [#text(size: 23pt)[“Why Did My Model Do That?” uses open-source models whose reasoning can still be read.]],
     [#text(size: 23pt)[It changes aspects of the environment to test whether a proposed explanation predicts behavior.]],
     [#text(size: 23pt)[These analyses remain informal and retrospective: they do not yet predict when a model will cheat or quantify the training incentive to cheat.]],
   )
