@@ -1431,7 +1431,7 @@ The environment terms vanish, since they do not depend on $\theta$.
 \[
 \nabla_\theta J(\theta) = \mathbb{E}_{\pi_\theta}\!\left[ \sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t) \cdot A^\pi(s_t, a_t) \right]
 \]
-Same gradient in expectation, far lower variance: weight each action by how much it beat the average for its state, not by the whole episode's return.
+Same gradient in expectation (without discounting), far lower variance: weight each action by how much it beat the average for its state, not by the whole episode's return.
 \end{frame}
 
 \begin{frame}{Reward Model from Human Preferences}
