@@ -286,5 +286,5 @@ When $\Sigma_{xy} = USV^\top$ is not diagonal, the formulas above hold with all 
 \end{remark}
 
 \begin{remark}[The developmental view of attribution]\label{rem:developmental}
-  \citet{lee2025stagewise} show that the same phenomenology (influence sign flips, non-monotonic trajectories) appears in language models, where e.g.\ the influence of delimiter tokens spikes when the model learns pairing structure and then decays. The practical consequence is that data attribution is not a one-shot computation but a time-varying signal, and methods like unrolling that track the training trajectory are better suited to capture this than methods that look only at the final checkpoint.
+  \citet{lee2025stagewise} show that the same phenomenology (influence sign flips, non-monotonic trajectories) appears in language models, where e.g.\ the influence between left and right delimiters changes sign as the model learns pairing structure, and the influence between induction tokens peaks and then falls. The practical consequence is that data attribution is not a one-shot computation but a time-varying signal, and methods like unrolling that track the training trajectory are better suited to capture this than methods that look only at the final checkpoint.
 \end{remark}

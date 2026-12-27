@@ -14,7 +14,7 @@ In the following section we take the question seriously, and find that the naive
 
 \subsection{Counterfactual attribution and its failures}\label{subsec:counterfactual}
 
-The classical notion of causation is due to \citet{lewis1973causation}: $A$ caused $B$ iff, had $A$ not occurred, $B$ would not have occurred. Applied to data attribution, this says that a training example ``causes'' a behaviour when removing it would have altered the behaviour, also known as the \emph{leave-one-out (LOO) counterfactual}. We relax this definition from a binary to a gradual one.
+The classical notion of causal dependence is due to \citet{lewis1973causation}: $B$ causally depends on $A$ iff, had $A$ not occurred, $B$ would not have occurred. Applied to data attribution, this says that a training example ``causes'' a behaviour when removing it would have altered the behaviour, also known as the \emph{leave-one-out (LOO) counterfactual}. We relax this definition from a binary to a gradual one.
 
 \begin{definition}[Counterfactual attribution]\label{def:counterfactual}
   We attribute an action $A$ to a behaviour $B$ iff

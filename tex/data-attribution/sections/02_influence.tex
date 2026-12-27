@@ -150,7 +150,7 @@ When one re-derives the influence function formula starting from $L_{\mathrm{PBO
   \label{eq:if-pbrf}
 \end{equation}
 the same expression that the modern literature uses.
-This is effectively the counterfactual it approximates. As \citet{bae2022if} put it: \emph{if influence functions are the answer, the question is the PBRF, not LOO retraining}. We refer to their paper for a detailed decomposition of the remaining gap between the PBRF and the original LOO counterfactual.
+This is effectively the counterfactual it approximates. To paraphrase \citet{bae2022if}: \emph{if influence functions are the answer, the question is the PBRF, not LOO retraining}. We refer to their paper for a detailed decomposition of the remaining gap between the PBRF and the original LOO counterfactual.
 
 \begin{remark}[Connection to the SLT day]\label{rem:slt-connection}
 A central obstacle to the application of influence functions to modern neural networks is \emph{degeneracy}: the set of minimizers of an overparameterized model is singular and the Hessian has a large null space. In \Cref{sec:bayesian-if} we will see a degeneracy-aware alternative: Bayesian influence functions, which replace inverse-Hessian computations with covariances over a localized posterior.
@@ -165,6 +165,6 @@ Consider the toy two-parameter model from the SLT lecture day in which $w = (a,b
 \begin{enumerate}
   \item Write down the Hessian of the training loss at any minimizer $(a^*,b^*)$ with $a^* b^* = \bar z := \tfrac1n\sum_i z_i$. Show that it has rank one, and identify the one-dimensional null space geometrically.
   \item Compute the influence function $\mathcal{I}(z_i,\phi)$ for the observable $\phi(w) = ab$, treating $H^{-1}$ as a Moore--Penrose pseudoinverse\footnote{Concretely you can take the eigendecomposition of $H$ and only invert the non-zero eigenvalues.}. How does it compare with the exact LOO change in $\phi$?
-  \item Repeat (b) using the damped inverse $(H + \lambda I)^{-1}$ for a small $\lambda > 0$. Discuss how the answer depends on $\lambda$, on the choice of minimizer $(a^*,b^*)$ along the singular set, and on $n$. What does this say about the proximity gap?
+  \item Repeat (b) using the damped inverse $(H + \lambda I)^{-1}$ for a small $\lambda > 0$. Discuss how the answer depends on $\lambda$, on the choice of minimizer $(a^*,b^*)$ along the singular set, and on $n$. What does this say about the \emph{proximity gap}, the discrepancy that the damping term introduces \citep{bae2022if}?
 \end{enumerate}
 \end{exercise}
