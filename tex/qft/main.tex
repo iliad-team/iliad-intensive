@@ -701,7 +701,7 @@ We'll use the following notation for neural networks and training data.
 \noindent For MLP's in particular (also called FCN's = fully connected networks)
 \begin{itemize}
     \item $\{z_i^{(\ell)}\}_{i=1}^{N_\ell}$ pre-activations in layer $\ell\in \{0,...,L+1\}$
-    \item $L=$ number of hidden layers (depth); $N_\ell = $ width of $\ell$'th layer; $N_0=d$ and $N_{L+1}=1$. We will often take constant hidden depth, $N_1=...=N_L=N$.
+    \item $L=$ number of hidden layers (depth); $N_\ell = $ width of $\ell$'th layer; $N_0=d$ and $N_{L+1}=1$. We will often take constant hidden width, $N_1=...=N_L=N$.
     \item $\phi:\R\to \R$ activation function (assumed the same in all layers except the first) 
     \item network recursion $z_i^{(\ell)} = \begin{cases} \frac{1}{\sqrt{N_{\ell-1}}}\sum_{j=1}^{N_{\ell-1}}w^{(\ell)}_{ij}\,\phi(z^{(\ell-1)}_j)+ b^{(\ell)}_i & \ell\geq 2 \\[.2cm]  \frac{1}{\sqrt d}\sum_{j=1}^{d}w^{(1)}_{ij}\,x_j+ b^{(1)}_i & \ell = 1 \end{cases}$ \\
     with $z^{(0)} = x$ and $z^{(L+1)} = f$; parameters are $\theta = \{w^{(\ell)},b^{(\ell)}\}_{\ell=1}^{L+1}$\,. The explicit factors of $1/\sqrt{N_{\ell-1}}$ are a normalization convention, explained in \cref{sec:basicscaling}: with them in place, all weights and biases can be taken of order one.
@@ -800,7 +800,7 @@ Another virtue of the physics formalism is that it neatly connects \emph{higher 
 %
 \begin{equation} \E(X_1\cdots X_p) = \sum_{\text{partition $\Pi$ of $\{1,...,p\}$}} \;\prod_{\text{blocks $\{i_1,...,i_k\}\subset \Pi$}} \kappa_k(X_{i_1},...,X_{i_k})   \end{equation}
 %
-For example, $\kappa_1(X)=\E(X)$, $\kappa_2(X_1,X_2)=\text{Cov}(X_1,X_2) = \E(X_1X_2)-\E(X_1)E(X_2)$. In physics, the $\kappa_p$'s are called connected correlation functions; they measure the part of a joint expectation that's not captured by expectations of subsets of the variables involved. For a Gaussian process,
+For example, $\kappa_1(X)=\E(X)$, $\kappa_2(X_1,X_2)=\text{Cov}(X_1,X_2) = \E(X_1X_2)-\E(X_1)\E(X_2)$. In physics, the $\kappa_p$'s are called connected correlation functions; they measure the part of a joint expectation that's not captured by expectations of subsets of the variables involved. For a Gaussian process,
 %
 \begin{equation} \kappa_2(f(x^1),f(x^2))=K(x^1,x^2)\,;\qquad \kappa_p(f(x^1),...,f(x^p)) = 0\quad\text{for all $p>2$}\,, \end{equation}
 %
@@ -889,7 +889,7 @@ Each subsequent layer is the same. At infinite width, the kernels become determi
 \begin{equation} \bar K^{(\ell)}(x,x') = \sigma_w\, \E_{u(x),u(x') \sim  \CN(0,\bar K^{(\ell-1)})} [ \phi(u(x)) \phi(u(x')) ]\,, \label{Kbar-rec}
 \end{equation}
 %
-with $\bar K^{L+1}(x,x')$ ultimately governing a GP for the network function $f(x)$.
+with $\bar K^{(L+1)}(x,x')$ ultimately governing a GP for the network function $f(x)$.
 
 \smallskip
 \begin{remark}[exact kernels]
@@ -1062,7 +1062,7 @@ Look up the depth $L$ (number of transformer blocks) and the width $N$ (model/em
 
 We briefly remark that the analysis of how to tune initialization variances $\sigma_w,\sigma_b$ (etc.) leading to stable network behavior over a large number of layers  (the first point in \cref{sec:LN}) is sometimes called finding the ``edge of chaos.''
 
-The term dates back to dynamical systems theory from the 80's and 90's, referring to the boundary between ordered and chaotic phases. It was adapted to neural networks around 2016 \cite{poole2016exponential, schoenholz2017deep}. The idea was to treat the progression through layers of a network as a dynamical system, and to ask: given two nearby inputs $x,x'$, for what range of hyperparameters ($\sigma_w,\sigma_b$, etc.) and to what depth do they remain nearby, without either a) collapsing; or (b) blowing up chaotically (with no correlation). The analysis roughly amounts to making sure the kernel recursion of \eqref{K2-rec}, \eqref{Kbar-rec} leads to kernels that neither collapse nor blow up. Doing it carefully, theoretically, can produce elementary trainable networks (with no layer norms!) over 10,000 layers deep \cite{xiao2018dynamical}.
+The term dates back to dynamical systems theory from the 80's and 90's, referring to the boundary between ordered and chaotic phases. It was adapted to neural networks around 2016 \cite{poole2016exponential, schoenholz2017deep}. The idea was to treat the progression through layers of a network as a dynamical system, and to ask: given two nearby inputs $x,x'$, for what range of hyperparameters ($\sigma_w,\sigma_b$, etc.) and to what depth do they remain nearby, without either (a) collapsing; or (b) blowing up chaotically (with no correlation). The analysis roughly amounts to making sure the kernel recursion of \eqref{K2-rec}, \eqref{Kbar-rec} leads to kernels that neither collapse nor blow up. Doing it carefully, theoretically, can produce elementary trainable networks (with no layer norms!) over 10,000 layers deep \cite{xiao2018dynamical}.
 
 \begin{figure}[ht]
   \centering
@@ -1071,7 +1071,7 @@ The term dates back to dynamical systems theory from the 80's and 90's, referrin
   \label{fig:eoc}
 \end{figure}
 
-For MLP's with ReLu activations, the edge of chaos is just the one point $\sigma_w=2,\,\sigma_b=0$. Moving slightly away from this point, one can estimate the ``critical depth'' $L_c$ at which the network either collapses or blows up -- see \cite{schoenholz2017deep}. 
+For MLP's with ReLU activations, the edge of chaos is just the one point $\sigma_w=2,\,\sigma_b=0$. Moving slightly away from this point, one can estimate the ``critical depth'' $L_c$ at which the network either collapses or blows up -- see \cite{schoenholz2017deep}. 
 For MLP's with other activation functions, the edge of chaos is more interesting. For $\phi=\tanh$, the phase diagram is shown in \cref{fig:eoc}.
 
 The quantity `$\chi_1$' that controls the critical depth ($L_c= -1/\log \chi_1$) is the derivative of the layer-to-layer kernel recursion at its fixed point, which measures how fast nearby inputs separate. Importantly, the same quantity $\chi_1$ also controls the size of gradients as they back-prop through a network \emph{during training}. There's a direct link between behavior at initialization and behavior during training. We come to training next.
@@ -1109,7 +1109,7 @@ where
 %
 is the full empirical loss.
 
-Second, we scale down the learning rate $\eta_{GD}=\lambda^{-1}\eta$ and scale up the number of training steps, setting $k = \lfloor \lambda t]$ where $t\geq 0$ is a continuous ``time'' variable. As $\lambda\to\infty$, the gradient descent converges to a gradient flow
+Second, we scale down the learning rate $\eta_{GD}=\lambda^{-1}\eta$ and scale up the number of training steps, setting $k = \lfloor \lambda t\rfloor$ where $t\geq 0$ is a continuous ``time'' variable. As $\lambda\to\infty$, the gradient descent converges to a gradient flow
 %
 \begin{equation}
     \dot\theta := \frac{d}{dt} \theta = - \eta\, \nabla_\theta \CL_\theta\,.
@@ -1211,7 +1211,7 @@ A closely related ``dual'' object that appears in other parts of learning theory
 %
 \begin{equation} \mathcal F := J^TJ = f^*(\delta)\,, \end{equation}
 %
-the pull-back (via the network function) of constant Euclidean metric on the space of function values on the training data.
+the pull-back (via the network function) of the constant Euclidean metric on the space of function values on the training data.
 In coordinates, $\mathcal F_{ij} =\frac{\pd f^\mu}{\pd \theta^i}\delta_{\mu\nu} \frac{\pd f^\mu}{\pd \theta^j}$.
 %
 The Fisher metric has eigenvalues $(s_1^2,...,s_n^2,\overbrace{0,...,0}^{P-n})$, and is automatically degenerate when $P>n$ (more parameters than training data points). This is one of the starting points of singular learning theory.
@@ -1444,7 +1444,7 @@ trained by full-batch gradient descent on $\CL = \frac{1}{2}\sum_\mu(f(x^\mu)-y^
 
 So far, we have considered MLP's at large width, trained via gradient flow (as an approximation to SGD/GD). We found that their NTK remains constant and that their late-time distribution is a Gaussian process given by \eqref{NTK-GP}.
 
-Suppose that we consider the same large-width network, but ``train'' Bayesian inference instead, on the empirical MSE loss $\CL(\theta) = n L_n(\theta) = \frac{1}{2}\sum_{\mu=1}^n |f(x^\mu)-y^\mu|^2 $. (Recall from \cref{sec:Bayes} that, practically speaking, this means training via Langevin dynamics.) Then we expect a Bayesian posterior
+Suppose that we consider the same large-width network, but ``train'' via Bayesian inference instead, on the empirical MSE loss $\CL(\theta) = n L_n(\theta) = \frac{1}{2}\sum_{\mu=1}^n |f(x^\mu)-y^\mu|^2 $. (Recall from \cref{sec:Bayes} that, practically speaking, this means training via Langevin dynamics.) Then we expect a Bayesian posterior
 %
 \begin{equation}
     P(\theta) = \frac{1}{Z}e^{-\beta \CL(\theta)}\, \pi(\theta)\,,\qquad \pi(\theta) \propto e^{\textstyle-\frac{1}{2\sigma_w}|\theta|^2}\,,
@@ -1452,7 +1452,7 @@ Suppose that we consider the same large-width network, but ``train'' Bayesian in
 %
 where the prior $\pi(\theta)$ is the Gaussian of order-one variance from \eqref{init-O1}, and the network carries the fan-in normalization of \cref{sec:basicscaling}.
 
-We'd like to push the distribution forward to the network function $f_\theta(x)$. At large-width, the push-forward of the prior is our familiar Gaussian process from \cref{sec:NNGP}; expressed via a functional integral as in \cref{sec:NNGP-int} it becomes
+We'd like to push the distribution forward to the network function $f_\theta(x)$. At large width, the push-forward of the prior is our familiar Gaussian process from \cref{sec:NNGP}; expressed via a functional integral as in \cref{sec:NNGP-int} it becomes
 %
 \begin{equation} \pi[f] = \frac{1}{Z'} e^{\textstyle -\frac{1}{2}\int dx\,dx'\, f(x)  K^{-1}(x,x')f(x')}
 \end{equation}
@@ -1502,7 +1502,7 @@ Lazy gradient flow at large width solved itself in \cref{sec:NTK-const}: the NTK
 \end{enumerate}
 \end{exercise}
 
-These equations embody what's sometimes known as \emph{kernel regression}, with \emph{ridge parameter} $\beta^{-1}=T$. (\Cref{app:ridge} derives the same formula for a finite linear model, with no Bayesian input.) If the training samples are sufficiently dense, the mean can be an approximated by an integral in terms of the untrained kernel
+These equations embody what's sometimes known as \emph{kernel regression}, with \emph{ridge parameter} $\beta^{-1}=T$. (\Cref{app:ridge} derives the same formula for a finite linear model, with no Bayesian input.) If the training samples are sufficiently dense, the mean can be approximated by an integral in terms of the untrained kernel
 %
 \begin{equation}
     \mu(x) \approx \int dx'\,dx''\, K(x,x')\big(K+(n\beta)^{-1}\text{id}\big)^{-1}(x',x'')\,y(x'')\,.
@@ -1529,7 +1529,7 @@ Recall that in the Bayesian context, the rescaled inverse-temperature $n\beta$ s
 \cref{sec:init,sec:train} analyzed one and the same large-width limit: the fan-in normalization (\cref{sec:basicscaling}) with order-one weights and an order-one learning rate, and width $N\to\infty$ at fixed depth and data. At initialization the network converges to a Gaussian process; during training the NTK freezes, the network linearizes, and (by the definition of \cref{sec:features}) no features are learned. It is tempting to conclude that infinite width \emph{implies} laziness. The lesson of this section is that it does not, and that laziness was a consequence of a choice of \emph{parametrization}, rather than of width. Changing the normalization of the output layer by a single extra factor of $\sqrt N$ produces a different, equally well-defined infinite-width limit in which the network starts at zero, individual weights move an order-one distance, the NTK evolves in time, and features are genuinely learned.
 
 This alternative limit is called the \emph{mean-field limit}. The name comes by analogy to a classic setup in statistical physics: an interacting particle system with weak all-to-all couplings, whose $N\to\infty$ behavior is governed by a self-consistent ``mean field.''
-We'll first explain what physicists mean by a mean-field theory (\cref{sec:MFT-physics}), then run the analogy in detail for one-hidden-layer networks (\cref{sec:MFT-1hl}), see how the NTK story of \cref{sec:train} changes (\cref{sec:MFT-NTK}).
+We'll first explain what physicists mean by a mean-field theory (\cref{sec:MFT-physics}), then run the analogy in detail for one-hidden-layer networks (\cref{sec:MFT-1hl}), and see how the NTK story of \cref{sec:train} changes (\cref{sec:MFT-NTK}).
 Finally we'll discuss some practical applications, including interpolating scalings, $\mu$P, and what this framework is actually used for (\crefrange{sec:MFT-dial}{sec:MFT-practice}).
 
 The mean-field limit of one-hidden-layer networks was constructed independently, and essentially simultaneously, by four groups \cite{mei2018mean,chizat2018global,rotskoff2022trainability,sirignano2020mean}; our treatment draws on all of them. Pedagogical accounts may be found in \cite[Ch. 20]{spiliopoulos2025foundations} and \cite[Lecture 4]{hanin2026mdl}.
@@ -1586,7 +1586,7 @@ Nothing in the story above needed binary spins. More abstractly, one can take $N
 \end{equation}
 %
 with a single-particle potential $V$ and a symmetric pair interaction $U$, again with the characteristic $1/N$ coupling. 
-The force felt by particle $\theta_i$ is $-\nabla_{\theta_i} E_N$. More so, for particles dominated by drag (highly viscous motion), the dynamics at zero temperature are governed by familiar gradient-descent equations 
+The force felt by particle $\theta_i$ is $-\nabla_{\theta_i} E_N$. Moreover, for particles dominated by drag (highly viscous motion), the dynamics at zero temperature are governed by familiar gradient-descent equations 
 %
 \begin{equation} \label{mf-flow}
     \dot\theta_i = -\nabla_{\theta_i} E_N = -\nabla V(\theta_i) - \frac{1}{N} \sum_{j=1}^N \nabla_1 U(\theta_i,\theta_j)\,,
@@ -1881,7 +1881,7 @@ It's quite instructive to look at an entire one-parameter family of scalings, wh
     f_\theta(x) = \frac{1}{N^{\gamma}} \sum_{i=1}^N c_i\,\phi(a_i\cdot x)\,,\qquad \gamma\in[\tfrac{1}{2},1]\,,
 \end{equation}
 %
-where $c_i, a_{ij}\sim \CN(0,1)$. For each $\gamma$, as $N\to\infty$, the learning rate must be simultaneously be scaled as $\eta = N^{2\gamma-1}\tilde\eta$ so that the function-space dynamics stays $O(1)$ (one can derive that from $\Theta\sim N^{1-2\gamma}$). Repeating the estimates above gives (see \cref{ex:gamma}):
+where $c_i, a_{ij}\sim \CN(0,1)$. For each $\gamma$, as $N\to\infty$, the learning rate must simultaneously be scaled as $\eta = N^{2\gamma-1}\tilde\eta$ so that the function-space dynamics stays $O(1)$ (one can derive that from $\Theta\sim N^{1-2\gamma}$). Repeating the estimates above gives (see \cref{ex:gamma}):
 %
 \begin{center}
 \small
@@ -1930,7 +1930,7 @@ The mean-field limit here holds data fixed while sending $N\to\infty$, which unf
 \subsection{Grokking as a lazy-to-rich transition: a reading exercise}
 \label{sec:grok-lazy}
 
-We finish this section with two guided readings that apply various concepts introduced above to one of the most interesting and fundamental phenomenons in learning: grokking \cite{power2022grokking}. Grokking refers to the following behavior.  One trains a small network on an algorithmic dataset --- the canonical example is addition mod $P$, presented as pairs $(n,m)$ with label $(n+m)\bmod P$, with only a fraction of all $P^2$ facts shown. The network reaches perfect \emph{training} accuracy quickly, while \emph{test} accuracy sits at chance: it has simply memorized. Then, orders of magnitude later in training and long after the train loss has flattened, test accuracy jumps abruptly to near $100\%$. Such delayed, abrupt generalization, with emergent capabilities, demands a mechanism.
+We finish this section with two guided readings that apply various concepts introduced above to one of the most interesting and fundamental phenomena in learning: grokking \cite{power2022grokking}. Grokking refers to the following behavior.  One trains a small network on an algorithmic dataset --- the canonical example is addition mod $P$, presented as pairs $(n,m)$ with label $(n+m)\bmod P$, with only a fraction of all $P^2$ facts shown. The network reaches perfect \emph{training} accuracy quickly, while \emph{test} accuracy sits at chance: it has simply memorized. Then, orders of magnitude later in training and long after the train loss has flattened, test accuracy jumps abruptly to near $100\%$. Such delayed, abrupt generalization, with emergent capabilities, demands a mechanism.
 
 Theory has produced (at least) two quantitative explanations, and this subsection and the next walk through one each: the \emph{dynamical} lens of Kumar--Bordelon--Gershman--Pehlevan \cite{kumar2024grokking} (this subsection) --- grokking as a delayed transition from lazy to rich dynamics --- and the \emph{equilibrium} lens of Rubin--Seroussi--Ringel \cite{rubin2024grokking} (\cref{sec:grok}) --- grokking as a first-order phase transition with metastable lag. The two walkthroughs are parallel in structure and use largely disjoint toolkits from these notes. The dynamical one presumes comfort with \cref{sec:train,sec:MFT-dial}; the Bayesian one is a denser read, and combines scaling analysis with a mean-field approximation. 
 %Then compare answers with someone who chose the other --- \cref{ex:grok-lazy}(f) is designed to seed that comparison.
@@ -2039,12 +2039,12 @@ We now give the derivation, quickly but completely.  The standard first step is 
 \begin{equation}
     x_i = x_{i-1} + \Delta t \Big(f(x_{i-1}) + \xi_{i-1}\Big)\,,
 \end{equation} 
-where $\Delta t$ is the temporal spacing. We can rearrange this so that the RHS is zero and write the transition probability between steps as delta function, and the product of these representing a trajectory solution.  Defining a solution of the stochastic differential equation as $x[\xi]$, an expectation value of an observable $\mathcal{A}[x]$ is formally,
+where $\Delta t$ is the temporal spacing. We can rearrange this so that the RHS is zero and write the transition probability between steps as a delta function, and the product of these representing a trajectory solution.  Defining a solution of the stochastic differential equation as $x[\xi]$, an expectation value of an observable $\mathcal{A}[x]$ is formally,
 \begin{equation}
     \expval{\mathcal{A} [x]}_{\xi} = \int \mathcal{D}x \mathcal{A}[x] \expval{\delta(x- x[\xi])}_\xi
  = \int \mathcal{D} x \mathcal{A}[x] \abs{\frac{\delta X}{\delta x}} \delta(X)\,.
  \end{equation}
-We used the shorthand $X_i \equiv  x_i - x_{i-1} - \Delta t \big[ f(x_{i-1}) + \xi_{i-1}\big]$ for the constraint imposed at each step. The measure here, is a typical functional path integral measure $\mathcal{D}x = \prod_i d x_i$ with $\delta(x- x[\xi])$ similarly factorized across steps.  In particular we also picked a first order finite difference and the convention that the noise is evaluated at the previous time-step, which is called It\^{o} discretization or convention.  Many common processes are manifestly It\^{o}, like SGD for example, where the noise drawn at a batch doesn't affect the weights at that iteration. There are other conventions, the most common alternative is Stratonovich (which is more like a midpoint rule), however, It\^{o} has a unit (volume-preserving) functional determinant and other schemes require careful treatment to avoid anomalous terms from the determinant.  In our case the matrix is triangular with a unit diagonal.  Substituting in the definition of $X$,
+We used the shorthand $X_i \equiv  x_i - x_{i-1} - \Delta t \big[ f(x_{i-1}) + \xi_{i-1}\big]$ for the constraint imposed at each step. The measure here is a typical functional path integral measure $\mathcal{D}x = \prod_i d x_i$ with $\delta(x- x[\xi])$ similarly factorized across steps.  In particular we also picked a first order finite difference and the convention that the noise is evaluated at the previous time-step, which is called It\^{o} discretization or convention.  Many common processes are manifestly It\^{o}, like SGD for example, where the noise drawn at a batch doesn't affect the weights at that iteration. There are other conventions, the most common alternative is Stratonovich (which is more like a midpoint rule), however, It\^{o} has a unit (volume-preserving) functional determinant and other schemes require careful treatment to avoid anomalous terms from the determinant.  In our case the matrix is triangular with a unit diagonal.  Substituting in the definition of $X$,
 \begin{equation}
     \expval{\mathcal{A}[x]}_\xi = \int \mathcal{D} x\, \mathcal{A}[x]\, \expval{\delta \big(\partial_t x - f(x) - \xi\big)}_\xi\, .
  \end{equation}
@@ -2133,7 +2133,7 @@ Z_{\mathrm{dyn}} = \int \mathcal{D} \hat{\boldsymbol{w}}(t)\, \prod_{i=1}^d \del
 \end{aligned}
 \label{partition}
 \end{equation}
-We want to highlight the general structure of this equation as a path integral over an action with sources coupled to both the "physical" parameter fields and the response fields, 
+We want to highlight the general structure of this equation as a path integral over an action with sources coupled to both the ``physical'' parameter fields and the response fields, 
 \begin{equation}
 \begin{aligned}
 Z_{\operatorname{d y n}}[\mathbf{j}, \tilde{\mathbf{j}}]=\Big\langle\int \mathcal{D}  \hat{\boldsymbol{w}}(t) \mathcal{D} {\tilde{\boldsymbol{w}}}(t) \exp\Big(S_{\operatorname{d y n}} &+\sum_{i=1}^P \int \tilde{j}_i(t) \hat{w}_i(t) d t \\
@@ -2200,7 +2200,7 @@ For $\nu<1$ it simplifies to $D(1-\nu)$, while again, for $\nu>1$, the system is
 %
 %
 To characterize the critical behavior of the model near $\nu \approx 1$, they calculate the critical exponents $(\sigma,\phi)$ and propose a scaling function.  The first part is relatively straightforward, where from Eqs. \eqref{alpha<1ge} and \eqref{alpha>1ge}, one finds
-$\varepsilon_g(t\to\infty)$ diverges from both sides $\nu\to 1^{\pm}$.  This suggests the scaling $\varepsilon_g(t\to\infty)\sim |1-\nu|^{-\sigma}$ with an exponent $\sigma = 1$ in DMFT.  We remind the reader that these are asymptotic long-time steady-state results and both training and generalization error are time-dependent. Since the saturation time is $\nu$-dependent, a general feature of phase transitions is a dynamic scaling data collapse should be present near the transition \cite{goldenfeldLecturesPhaseTransitions2018a}.  They make this argument and propose a scaling ansatz of form:
+$\varepsilon_g(t\to\infty)$ diverges from both sides $\nu\to 1^{\pm}$.  This suggests the scaling $\varepsilon_g(t\to\infty)\sim |1-\nu|^{-\sigma}$ with an exponent $\sigma = 1$ in DMFT.  We remind the reader that these are asymptotic long-time steady-state results and both training and generalization error are time-dependent. Since the saturation time is $\nu$-dependent, a general feature of phase transitions is that a dynamic scaling data collapse should be present near the transition \cite{goldenfeldLecturesPhaseTransitions2018a}.  They make this argument and propose a scaling ansatz of form:
 \begin{equation}
 \varepsilon_g
 \approx \frac{D}{|1-\nu|^\sigma}\,
@@ -2208,7 +2208,7 @@ F\!\left(\frac{|1-\nu|^\phi (\gamma t)}{4}\right)\,,
 \label{udc}
 \end{equation}
 where they introduce a new critical exponent $\phi$ and write the universal scaling function $F(z)$, and $\gamma$ is still the probability of samples being included. They make two observations about the form of $F$ near and at the critical point.  First, near the point, $\nu \to 1^{\pm}$ corresponds to $z\to 0$, they argue the singularity in front must be absorbed into $F$ and it takes the asymptotic form $F(z) \sim z^{\sigma/\phi}$.
-Second, at $\nu = 1$, since the generalization error grows in time instead of saturating, $\epsilon_g (t) \sim (\gamma t ) ^{\sigma / \phi}$.  The exponent $\phi$ therefore characterizes this growth in training time.
+Second, at $\nu = 1$, since the generalization error grows in time instead of saturating, $\varepsilon_g (t) \sim (\gamma t ) ^{\sigma / \phi}$.  The exponent $\phi$ therefore characterizes this growth in training time.
 Notably, the form of Eq.~\eqref{udc} implies a characteristic time scale, which they denote $\tau(\nu) = (\gamma |1-\nu|^\phi)^{-1}$ to describe convergence in the scaling of the error.  Since the error grows, we would expect this to diverge as $\nu \to 1$, which it does, and is an iconic signature of a phase transition, called \textbf{critical slowing down}.  In MC calculations for lattice systems for example, this shows up in the autocorrelation time increasing, and requiring more time to get uncorrelated samples as we approach the critical point. A great deal of energy goes into designing methods to circumvent this slowing down when attempting to measure precise values of critical exponents using MC techniques, and motivates the choice of entirely different paradigms like RG flow or conformal bootstrap where applicable \cite{goldenfeldLecturesPhaseTransitions2018a}. 
 
 \begin{exercise}[Double descent in the lab]
@@ -2235,7 +2235,7 @@ The term \emph{self-consistency} describes the demand that the predictions of a 
 \begin{equation}
     \dv{\,}{t}\delta x(t) = f'(x_0) \delta x(t) + \xi(t) + \mathcal{O}(\delta ^2 x(t))\,,
 \end{equation}
-where $\xi$ is also centered gaussian white noise.  The mean and variance of these fluctuations can be computed straightforwardly via Fourier transform, and in the temporal basis the variance is $\expval{\delta x^2} = \frac{D}{- 2 f'(x_0)}$, however using these results with the Taylor expansion of $f(x)$ to second order gives a correction to the mean
+where $\xi$ is also centered Gaussian white noise.  The mean and variance of these fluctuations can be computed straightforwardly via Fourier transform, and in the temporal basis the variance is $\expval{\delta x^2} = \frac{D}{- 2 f'(x_0)}$, however using these results with the Taylor expansion of $f(x)$ to second order gives a correction to the mean
 \begin{equation}
     \expval{x} \approx x_0 + \frac{1}{2} \frac{f''(x_0)}{f'(x_0)} \frac{D}{2 f'(x_0)} 
 \end{equation}
@@ -2250,7 +2250,7 @@ which is \emph{inconsistent} with the value $x_0$ assumed for the mean when cons
 \end{enumerate}
 \end{exercise}
 
-A framework for resolving this, and also attempting to enforce that the small parameter we expand about is actually the expansion parameter involves using \textit{n-particle irreducible effective actions} (nPI).  A full discussion of this is well beyond the scope of this document, but is covered very well in a pedagogical introduction \cite{bergesIntroductionNonequilibriumQuantum2004}, where the main idea is enforcing self-consistency via increasingly multi-local sources that generate n-point correlation functions.  The first section emphasizes that performing standard perturbation theory with an anharmonic oscillator yields so-called \textit{secular} terms which are powers of time $t$ that appear next to the actual expansion parameter $\epsilon$, and using the nPI framework effectively resums these terms properly at each order in $\epsilon$.  The 1PI approach is directly related to a local approximation with mean field theory, while in the 2PI approach, the object determined self consistently is the 2-point function, which in the local approximation is related to the local propagator and is the basis of dynamical mean field theory. 
+A framework for resolving this, and also attempting to enforce that the small parameter we expand about is actually the expansion parameter, involves using \textit{n-particle irreducible effective actions} (nPI).  A full discussion of this is well beyond the scope of this document, but is covered very well in a pedagogical introduction \cite{bergesIntroductionNonequilibriumQuantum2004}, where the main idea is enforcing self-consistency via increasingly multi-local sources that generate n-point correlation functions.  The first section emphasizes that performing standard perturbation theory with an anharmonic oscillator yields so-called \textit{secular} terms which are powers of time $t$ that appear next to the actual expansion parameter $\epsilon$, and using the nPI framework effectively resums these terms properly at each order in $\epsilon$.  The 1PI approach is directly related to a local approximation with mean field theory, while in the 2PI approach, the object determined self-consistently is the 2-point function, which in the local approximation is related to the local propagator and is the basis of dynamical mean field theory. 
 
 \subsubsection{Recent applications in deep learning}
 
@@ -2575,7 +2575,7 @@ Frontier models are no longer just pretrained. They are fine-tuned on curated de
 
 \emph{Reward-model optimization} introduces a new scaling axis: not data or parameters, but the distance moved from the base policy, $d = \sqrt{\mathrm{KL}(\pi \,\|\, \pi_0)}$. Gao, Schulman, and Hilton \cite{gao2023reward} found that the true (``gold'') reward follows simple laws in $d$, namely $d\,(a - b\log d)$ for best-of-$n$ sampling and $d\,(a - b\,d)$ for RL, with coefficients that scale smoothly with the size of the reward model. Note the shape: not a power law but a rise and a \emph{fall}. Optimizing a learned proxy eventually degrades the true objective. This is a Goodhart peak, quantified.
 
-\emph{RL on verifiable rewards}, the training recipe of the reasoning models, scales by \emph{saturating sigmoids} rather than power laws. In the largest systematic study to date, performance as a function of RL compute is predictable, but by a fit with an asymptote, an efficiency, and a midpoint, and most recipe choices move the efficiency without changing the asymptote \cite{khatri2025art}. A physics gloss suggests why the form differs, though it is a hypothesis rather than a result. Pretraining mines an effectively unbounded Zipf tail of new structure, hence power laws. RL post-training mostly elicits and reweights capabilities the base model already contains, on a bounded task distribution. In quanta language, pretraining acquires quanta, while RL sharpens the policy over quanta it already has, and one runs out. \emph{Test-time compute} is the other new axis: the coverage achieved by repeated sampling grows roughly as a power law in the number of samples \cite{brown2024monkeys}, and train-time and test-time compute can be traded against each other along a compute-optimal frontier \cite{snell2024test}.
+\emph{RL with verifiable rewards}, the training recipe of the reasoning models, scales by \emph{saturating sigmoids} rather than power laws. In the largest systematic study to date, performance as a function of RL compute is predictable, but by a fit with an asymptote, an efficiency, and a midpoint, and most recipe choices move the efficiency without changing the asymptote \cite{khatri2025art}. A physics gloss suggests why the form differs, though it is a hypothesis rather than a result. Pretraining mines an effectively unbounded Zipf tail of new structure, hence power laws. RL post-training mostly elicits and reweights capabilities the base model already contains, on a bounded task distribution. In quanta language, pretraining acquires quanta, while RL sharpens the policy over quanta it already has, and one runs out. \emph{Test-time compute} is the other new axis: the coverage achieved by repeated sampling grows roughly as a power law in the number of samples \cite{brown2024monkeys}, and train-time and test-time compute can be traded against each other along a compute-optimal frontier \cite{snell2024test}.
 
 What does not yet exist is a joint law over all four budgets (pretraining, SFT, RL, inference), and any \emph{theory} at all, even at the level of the quantization model, that derives the sigmoid or the Goodhart peak from a model of the data and skill distribution. The empirical forms are waiting for a statistical-mechanics treatment.
 
@@ -3293,7 +3293,7 @@ Adding a perturbation $h$ to the drift shifts the solution by $\int_{-\infty}^t 
 $0 = f(x_0) + f'(x_0)\langle\delta x\rangle + \tfrac{1}{2} f''(x_0)\langle \delta x^2\rangle$, and using $f(x_0)=0$,
 $\langle x\rangle = x_0 - \frac{f''(x_0)}{2f'(x_0)}\,\langle\delta x^2\rangle = x_0 + \frac{1}{2}\frac{f''(x_0)}{f'(x_0)}\cdot\frac{D}{2 f'(x_0)}$,
 the quoted shift --- nonzero, contradicting the assumption $\langle x\rangle = x_0$.
-  \item Demand instead that the expansion point $x_*$ satisfy the \emph{effective} stationarity condition $f(x_*) + \tfrac{1}{2} f''(x_*)\,\langle\delta x^2\rangle_* = 0$ together with $\langle\delta x^2\rangle_* = D/(-2f'(x_*))$. These are two equations determining $(x_*, \langle\delta x^2\rangle_*)$ jointly: the fluctuations shape the effective potential, and the effective potential shapes the fluctuations. Structurally this is $m = \tanh(\beta(m+h))$ again --- and DMFT is the same fixed-point demand imposed on entire two-time functions $C(t,t')$, $R(t,t')$ instead of scalars.
+  \item Demand instead that the expansion point $x_*$ satisfy the \emph{effective} stationarity condition $f(x_*) + \tfrac{1}{2} f''(x_*)\,\langle\delta x^2\rangle_* = 0$ together with $\langle\delta x^2\rangle_* = D/(-2f'(x_*))$. These are two equations determining $(x_*, \langle\delta x^2\rangle_*)$ jointly: the fluctuations shape the effective potential, and the effective potential shapes the fluctuations. Structurally this is $m = \tanh(\beta(m+B))$ again --- and DMFT is the same fixed-point demand imposed on entire two-time functions $C(t,t')$, $R(t,t')$ instead of scalars.
 \end{enumerate}
 \end{solution}
 
