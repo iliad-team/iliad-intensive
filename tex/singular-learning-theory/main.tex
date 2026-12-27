@@ -2193,7 +2193,7 @@ To understand what this expansion tells us about Bayesian learning, note that th
 $$F_n \;\approx\;
     \underbrace{n L_n\vphantom{\lambda}}_{\text{data fit}}
     \;+\;
-    \underbrace{\lambda \log n}_{\text{complexity}}$$ Let $w_1, w_2 \in \W$ be minimisers of the population loss with $L(w_1) = L(w_2)$ and $\lambda(w_1) \leq \lambda(w_2)$. Then for fixed large $n$, the free energy of a neighbourhood of $w_1$ is smaller than that of $w_2$, so the posterior concentrates around the simpler solution $w_1$.
+    \underbrace{\lambda \log n}_{\text{complexity}}$$ Let $w_1, w_2 \in \W$ be minimisers of the population loss with $L(w_1) = L(w_2)$ and $\lambda(w_1) < \lambda(w_2)$. Then for fixed large $n$, the free energy of a neighbourhood of $w_1$ is smaller than that of $w_2$, so the posterior concentrates around the simpler solution $w_1$.
 
 This is an example of \textbf{internal model selection} where there are two equally good solutions that minimise the population loss. However, our learning algorithm (Bayesian updating) prefers one solution over the other, in particular the one with lower complexity.
 
