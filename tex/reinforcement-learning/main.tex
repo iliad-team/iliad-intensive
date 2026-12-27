@@ -969,7 +969,7 @@ So $C = 8\max(R_{\max}^2, \gamma^2)$ works. For $(s,a) \neq (s_t, a_t)$, we have
 \begin{exercise}
 \label{prob:q_learning_converge} Conclude: state the conditions on the learning rate schedule and the exploration policy under which Q-learning converges, i.e.\ $Q_t \to Q^*$ with probability $1$.
 \begin{remark}
-The ARENA implementation uses a constant learning rate $\alpha$, which does not satisfy $\sum_t \alpha_t(s,a)^2 < \infty$. In practice, constant-rate Q-learning does not converge exactly but oscillates in a neighbourhood of $Q^*$ whose size shrinks with $\alpha$.
+The ARENA implementation uses a constant learning rate $\alpha$, which does not satisfy $\sum_t \alpha_t(s,a)^2 < \infty$. In practice, if the transitions are random, constant-rate Q-learning does not converge exactly but oscillates in a neighbourhood of $Q^*$ whose size shrinks with $\alpha$.
 \end{remark}
 \end{exercise}
 
