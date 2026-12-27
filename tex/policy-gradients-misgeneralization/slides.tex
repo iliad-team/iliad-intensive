@@ -349,8 +349,18 @@ VPG generates a trajectory, learns, then discards it, generates another.
 
 \begin{figure}
     \centering
-    \includegraphics[width=1\linewidth]{fig/vpg}
-        % generated from algo.tex
+    {\Large\renewcommand{\arraystretch}{1.25}%
+    \begin{tabular}{@{}r@{\quad}l@{}}
+        \hline
+        \multicolumn{2}{@{}l@{}}{\textbf{Algorithm 1} Vanilla Policy Gradient ($\gamma = 1$)} \\ \hline
+        \multicolumn{2}{@{}l@{}}{\textbf{Input:} Environment $\env$, Number of episodes $M$} \\
+        \small 1: & \textbf{for} episode $= 1$ to $M$ \textbf{do} \\
+        \small 2: & \quad Generate episode $s_0, a_0, r_1, s_1, \ldots, s_{\eplen-1}, a_{\eplen-1}, r_\eplen, s_\eplen$ \\
+        \small 3: & \quad Define $G_t = \sum_{i=t+1}^{\eplen} r_i$ for $0 \leq t \leq \eplen-1$ \\
+        \small 4: & \quad Define gain $J(\bth) = \sum_{t=0}^{\eplen-1} G_t \log \pi_\bth(a_t|s_t)$ \\
+        \small 5: & \quad Gradient \textbf{ascent} step $\bth \leftarrow \bth + \eta \nabla_\bth J(\bth)$ \\
+        \small 6: & \textbf{end for} \\ \hline
+    \end{tabular}}
     \label{fig:vpg}
 \end{figure}
 %	\bs
