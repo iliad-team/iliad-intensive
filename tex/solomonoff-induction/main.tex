@@ -60,7 +60,7 @@ and the earlier \cite{Hutter:04uaibook}; both books provide fuller explanations,
 
 \medskip
 \noindent
-\textbf{Difficulty ratings.} Each problem is tagged with a rating in square brackets following Knuth's exercise rating scheme~\cite{Knuth:73a}: roughly, \textbf{[00]}~trivial, \textbf{[10]}~15--minute pencil-and-paper, \textbf{[20]}~1--2~hours, \textbf{[30]}~several hours to a day, \textbf{[40]}~a significant research result. Intermediate values are possible.
+\textbf{Difficulty ratings.} Each problem is tagged with a rating in square brackets following Knuth's exercise rating scheme~\cite{Knuth:73a}: roughly, \textbf{[00]}~trivial, \textbf{[10]}~15-minute pencil-and-paper, \textbf{[20]}~1--2~hours, \textbf{[30]}~several hours to a day, \textbf{[40]}~a significant research result. Intermediate values are possible.
 
 %===================================
 
@@ -115,7 +115,7 @@ For more background, see \href{https://www.lesswrong.com/posts/HSDumToH57nSRdLST
 \begin{itemize}\itemsep=2pt
   \item $\mathbb{B} = \{\texttt{0}, \texttt{1}\}$: the binary alphabet; $\mathbb{B}^*$ all finite binary strings; $\mathbb{B}^n$ length-$n$ strings.
   \item $\epsilon$: the empty string. 
-  \item $xy$: string concatenation. if $x := x_{1:n}$ and $y := y_{1:m}$ then
+  \item $xy$: string concatenation. If $x := x_{1:n}$ and $y := y_{1:m}$ then
   $xy = x_1 \ldots x_n y_1 \ldots y_m$. 
   \item $x_{i:j} := x_i x_{i+1} \ldots x_j$.
   \item $x_{<t} := x_1 x_2 \cdots x_{t-1}$.
@@ -383,7 +383,7 @@ using $\nu(x_1 \mid x_{<1}) := \nu(x_1)$ and likewise for $\rho$.
   ~&=~ \sum_{x_{1:n}} \nu(x_n \mid x_{<n}) \nu(x_{<n}) \,\ln \frac{\nu(x_n \mid x_{<n})\,\nu(x_{<n})}
   {\rho(x_n \mid x_{<n})\,\rho(x_{<n})} \\
   ~&=~ \sum_{x_{1:n}} \nu(x_n \mid x_{<n}) \nu(x_{<n}) 
-  \left[\ln \frac{\nu(x_n \mid x_{<n})}{\rho(x_n \mid x_{<n})} ~+~ \ln \frac{\nu(x_{<n})}{\rho(x_{<n})}\right]. \\
+  \left[\ln \frac{\nu(x_n \mid x_{<n})}{\rho(x_n \mid x_{<n})} ~+~ \ln \frac{\nu(x_{<n})}{\rho(x_{<n})}\right] \\
   ~&=~ \underbrace{\sum_{x_{<n}} \nu(x_{<n}) \sum_{x_n} \nu(x_n \mid x_{<n})  \ln \frac{\nu(x_n \mid x_{<n})}{\rho(x_n \mid x_{<n})} }_{d_n(\nu \parallel \rho)} \\
   &\qquad ~+~
   \sum_{x_{1:n}} \nu(x_n \mid x_{<n}) \nu(x_{<n}) \ln \frac{\nu(x_{<n})}{\rho(x_{<n})} \\
@@ -848,7 +848,7 @@ Throughout this section, we no longer assume $\mu \in \Mc$.
 We will state the bound in terms of an arbitrary
 $\hat\mu \in \Mc$, so taking the infimum over $\hat\mu$ on the
 right-hand side gives the tightest version by using the ``closest''
-approximation of $\hat{\mu} \in \Mc$ to $\mu$.
+approximation $\hat{\mu} \in \Mc$ to $\mu$.
 \begin{exercise}[Misspecified KL bound]
 \label{prob:misspec_ex}
 \difficulty{10}
@@ -1190,7 +1190,7 @@ We dodge all of this: $\Mc$ is just \emph{some} countable set of proper measures
 
 %===================================
 
-\section{Best choice of $\hat{\mu} \in \Mc$.}\label{app:best_choice_mu}
+\section{Best choice of $\hat{\mu} \in \Mc$}\label{app:best_choice_mu}
 
 The bound is valid for every $\hat\mu \in \Mc$. A tempting question: which
 $\hat\mu$ gives the tightest bound? The answer is genuinely setting-dependent.
