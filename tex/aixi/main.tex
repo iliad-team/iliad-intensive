@@ -386,7 +386,7 @@ The \textbf{discounted return} at time step $t$, up to horizon $m$, is
 \[
     G^\gamma_{t:m}
     ~:=~ \sum_{k=t+1}^{m} \gamma^{k-(t+1)}\, r_k
-    ~=~ r_{t+1} + \gamma\, r_{t+2} + \cdots + \gamma^{m-t}\, r_m.
+    ~=~ r_{t+1} + \gamma\, r_{t+2} + \cdots + \gamma^{m-t-1}\, r_m.
 \]
 Since $\gamma$ is fixed we drop it and write $G_{t:m} \equiv G^\gamma_{t:m}$.
 It satisfies the recursion $G_{t:m} = r_{t+1} + \gamma\, G_{t+1:m}$, with $G_{m-1:m} = r_m$ and $G_{n:m} = 0$ for $n \geq m$.
