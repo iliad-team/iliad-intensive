@@ -2313,7 +2313,7 @@ Consider the case when one region is more accurate but more complex than the oth
     \qquad\text{and}\qquad
     \lambda_{\U} < \lambda_{\V}.
 \end{equation*}
-Then $\Delta L_n < 0$ and $\Delta\lambda > 0$, so the two terms in \eqref{eq:log-odds} have opposite signs. For smaller $n$, the $\Delta\lambda \cdot \log n$ term dominates so the log posterior odds is negative meaning the posterior prefers $\U$ (the simpler, less accurate region). As $n$ increases, the linear term $n\,\Delta L_n$ eventually dominates the logarithmic term, and the posterior shifts to prefer $\V$ (the more complex, more accurate region). Setting the leading terms equal, this change occurs at a critical sample size $n^*$ satisfying
+Then $\Delta L_n < 0$ and $\Delta\lambda > 0$, so the two terms in \eqref{eq:log-odds} have opposite signs. For smaller $n$, the $\Delta\lambda \cdot \log n$ term dominates so the log posterior odds is positive meaning the posterior prefers $\U$ (the simpler, less accurate region). As $n$ increases, the linear term $n\,\Delta L_n$ eventually dominates the logarithmic term, and the posterior shifts to prefer $\V$ (the more complex, more accurate region). Setting the leading terms equal, this change occurs at a critical sample size $n^*$ satisfying
 \begin{equation}
 \label{eq:critical-n}
     \frac{n^*}{\log n^*} \approx \frac{\Delta\lambda}{\lvert\Delta L_n\rvert}.
