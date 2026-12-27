@@ -906,7 +906,7 @@ extra Bayes-rule step.
 
 
 
-Fix any $t \in \{1, \dots, n\}$ and any history $x_{<t} \in \mathbb{B}^{t-1}$:
+Fix any $t \in \{1, \dots, n\}$ and any history $x_{<t} \in \mathbb{B}^{t-1}$ with $\xi(x_{<t}) > 0$:
 \emph{the history is arbitrary, not sampled from any environment}. For any
 $x_t \in \mathbb{B}$ and any predictor $\rho$, show
 \begin{align*}
@@ -1016,7 +1016,7 @@ $w(\nu \mid x_{<t})\,\xi(x_{<t}) = w_\nu \,\nu(x_{<t})$:
   \;+\; \sum_\nu w_\nu \,\nu(x_{<t})\,(\nu - \xi)^2
   ~=~ \sum_\nu w_\nu \,\nu(x_{<t})\,(\nu - \rho)^2.
 \]
-Sum over $t = 1, \dots, n$ and all histories $x_{<t} \in \mathbb{B}^{t-1}$ and
+Sum over $t = 1, \dots, n$ and all histories $x_{<t} \in \mathbb{B}^{t-1}$ (those with $\xi(x_{<t}) = 0$ add $0$ to every term) and
 symbols $x_t \in \mathbb{B}$. The two $\sum_\nu w_\nu \,\nu(x_{<t})(\cdots)$
 terms become exactly $\sum_\nu w_\nu \,\Sn{\nu}{\xi}$ and $\sum_\nu w_\nu \,
 \Sn{\nu}{\rho}$ respectively, so
