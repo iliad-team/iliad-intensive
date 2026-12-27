@@ -2556,7 +2556,7 @@ Three notable results:
 \begin{itemize}
     \item \emph{Where exponents come from:} the loss inherits the \emph{data's} spectral exponent, $L \sim \min(P,n)^{-\zeta}$ up to logarithms. Remarkably, generic nonlinear feature maps \emph{extend} the data's power-law spectrum rather than reshaping it. This explains why exponents are roughly architecture-independent and can only be improved by changing the data (or the task).
     \item \emph{Duality and Chinchilla:} the loss is (to leading order) \emph{symmetric} under $P\leftrightarrow n$. This predicts $\alpha_P \approx \alpha_n$, consistent with observation, and opposite in spirit to the quanta model's asymmetric prediction (\cref{ex:quanta-falsify}). It makes \emph{equiparameterization} $P\propto n$ compute-optimal, a first-principles Chinchilla rule.
-    \item \emph{Where laws break:} scaling stops when $\min(P,n)$ exceeds the latent dimensionality of the data model, and the loss plateaus. Power laws are a statement about the resolvable structure in the data, and they end when the structure is exhausted.
+    \item \emph{Where laws break:} scaling stops when $\min(P,n)$ exceeds the latent dimensionality of the data model: the loss then drops to zero or, with label noise, falls like $1/n$. Power laws are a statement about the resolvable structure in the data, and they end when the structure is exhausted.
 \end{itemize}
 
 \subsection{All the knobs at once: a dynamical theory}
