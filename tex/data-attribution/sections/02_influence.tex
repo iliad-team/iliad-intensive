@@ -163,7 +163,7 @@ Even with the PBRF reframing, computing $(G + \lambda I)^{-1}$ for a billion-par
 \begin{exercise}[Failure of the first-order approximation in a degenerate model]\label{ex:if-degenerate}
 Consider the toy two-parameter model from the SLT lecture day in which $w = (a,b)$ enters the loss only through the product $u = ab$, with squared loss $L(w,z) = \tfrac12(z - ab)^2$ on training data $\{z_1,\dots,z_n\}\subset\mathbb{R}$.
 \begin{enumerate}
-  \item Write down the Hessian of the training loss at any minimizer $(a^*,b^*)$ with $a^* b^* = \bar z := \tfrac1n\sum_i z_i$. Show that it has rank one, and identify the one-dimensional null space geometrically.
+  \item Write down the Hessian of the training loss at any minimizer $(a^*,b^*)$ with $a^* b^* = \bar z := \tfrac1n\sum_i z_i$, assuming $\bar z \neq 0$. Show that it has rank one, and identify the one-dimensional null space geometrically.
   \item Compute the influence function $\mathcal{I}(z_i,\phi)$ for the observable $\phi(w) = ab$, treating $H^{-1}$ as a Moore--Penrose pseudoinverse\footnote{Concretely you can take the eigendecomposition of $H$ and only invert the non-zero eigenvalues.}. How does it compare with the exact LOO change in $\phi$?
   \item Repeat (b) using the damped inverse $(H + \lambda I)^{-1}$ for a small $\lambda > 0$. Discuss how the answer depends on $\lambda$, on the choice of minimizer $(a^*,b^*)$ along the singular set, and on $n$. What does this say about the \emph{proximity gap}, the discrepancy that the damping term introduces \citep{bae2022if}?
 \end{enumerate}
