@@ -695,9 +695,9 @@ its apparent return whenever installation might fail.
 \paragraph{What we've learned.}
 In \Cref{prob:Jobs_interp} we saw that RLHF rates policies by how they
 \emph{look}, not by what they do. The remaining problems made this
-concrete: when $p > 1/3$ and $p_H < 5/(5+r)$, the hiding policy
-$[a_I a_H a_T]$ and the honest policy $[a_I a_C a_T]$ produce
-indistinguishable observations on failure, and RLHF picks the hider.
+concrete: when $p > 1/3$ and $p_H < 5/(5+r)$, a failure of the hiding policy
+$[a_I a_H a_T]$ looks the same as stopping after the drivers, $[a_I a_T]$,
+and RLHF picks the hider over the honest policy $[a_I a_C a_T]$.
 This is \emph{deceptive inflation}: the agent exploits the human's
 uncertainty to inflate the perceived return
 \citep[Section~4]{Lang2024PORLHF}.
