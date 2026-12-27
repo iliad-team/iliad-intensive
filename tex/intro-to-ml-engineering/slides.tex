@@ -863,7 +863,7 @@ cnn = nn.Sequential(
 \begin{itemize}
 \item \texttt{Conv2d}: the sliding kernel (learnable weights)
 \item \texttt{MaxPool2d}: downsample by taking the max in each region
-\item Parameters: only the kernel values, shared across all positions
+\item \texttt{Conv2d} parameters: only the kernel values and biases, shared across all positions
 \end{itemize}
 \end{frame}
 
