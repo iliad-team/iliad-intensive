@@ -28,7 +28,7 @@
 \item Positive example: a model trained on mod 113 addition, got close to perfect score
 \item They completely reverse engineered the algorithm
 \item The embedding layer writes $\cos(\omega a)$ in different directions for different $\omega$
-\item The attention mechanism multiplies sines and cosines using trig identities to get $\cos$ and $\sin$ of the sum
+\item The attention and MLP layers multiply sines and cosines using trig identities to get $\cos$ and $\sin$ of the sum
 \item The logits are a linear combination of $\cos(\omega c)$ and $\sin(\omega c)$ for every $c$ in the output vocab
 \item The cosines cancel out when $a+b-c \neq 0$, and only constructively interfere when they are equal
 \item Hopeful concept: ML in a transformer leads to algorithms we can understand
