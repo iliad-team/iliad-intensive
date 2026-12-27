@@ -442,7 +442,7 @@
     \begin{enumerate}
         \item \emph{Optimality}: We assume that $\pi$ maximises expected cumulative discounted reward \citep{ng2000}.
         \item \emph{Boltzmann Rationality}: We assume that $\mathbb{P}(\pi(s) = a) \propto e^{\beta Q^\star(s,a)}$ \citep{ramachandran2007}. 
-        \item \emph{Maximal Causal Entropy}: We assume that $\pi$ maximises the causal entropy objective; $\mathbb{E}[\sum_{t=0}^{\infty} \gamma^t (R(s_t, a_t, s_{t+1}) + \alpha H(\pi(s_{t+1})))]$, where $H$ is the Shannon entropy function \citep{ziebart2010thesis}.
+        \item \emph{Maximal Causal Entropy}: We assume that $\pi$ maximises the causal entropy objective; $\mathbb{E}[\sum_{t=0}^{\infty} \gamma^t (R(s_t, a_t, s_{t+1}) + \alpha H(\pi(s_t)))]$, where $H$ is the Shannon entropy function \citep{ziebart2010thesis}.
     \end{enumerate}
     \vspace{0.2cm}
     Here $\gamma$, $\beta$, and $\alpha$ are parameters of the behavioural model.
