@@ -1212,7 +1212,7 @@ A closely related ``dual'' object that appears in other parts of learning theory
 \begin{equation} \mathcal F := J^TJ = f^*(\delta)\,, \end{equation}
 %
 the pull-back (via the network function) of the constant Euclidean metric on the space of function values on the training data.
-In coordinates, $\mathcal F_{ij} =\frac{\pd f^\mu}{\pd \theta^i}\delta_{\mu\nu} \frac{\pd f^\mu}{\pd \theta^j}$.
+In coordinates, $\mathcal F_{ij} =\frac{\pd f^\mu}{\pd \theta^i}\delta_{\mu\nu} \frac{\pd f^\nu}{\pd \theta^j}$.
 %
 The Fisher metric has eigenvalues $(s_1^2,...,s_n^2,\overbrace{0,...,0}^{P-n})$, and is automatically degenerate when $P>n$ (more parameters than training data points). This is one of the starting points of singular learning theory.
 \end{remark}
