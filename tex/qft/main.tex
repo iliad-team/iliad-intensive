@@ -1132,7 +1132,7 @@ In neural networks, $X=\R^P$ is the space of parameters $\theta$ and $h = \CL$ i
     \dot\theta^i  = -\eta\, \delta^{ij}\, \partial_j \CL_\theta\,.
 \end{equation}
 
-Now return to the general setting of Riemannian manifolds. Suppose we have a smooth map $f : X \to Y$ between two manifolds, and moreover that $h:X\to \R$ is the pull-back of a function $h^Y:Y\to \R$, meaning $h(x) = h^Y(f(x))$. Let $\{f^\alpha\}_{\alpha=1}^{\text{dim}\, Y}$ be the components of the map $f$, in local coordinates $y^\alpha$ on $Y$. Then the inverse-metric on $X$ induces an inverse-metric on $Y$ (called its push-forward):
+Now return to the general setting of Riemannian manifolds. Suppose we have a smooth map $f : X \to Y$ between two manifolds, and moreover that $h:X\to \R$ is the pull-back of a function $h^Y:Y\to \R$, meaning $h(x) = h^Y(f(x))$. Let $\{f^\alpha\}_{\alpha=1}^{\text{dim}\, Y}$ be the components of the map $f$, in local coordinates $y^\alpha$ on $Y$. Then the inverse-metric on $X$ induces, for each $x\in X$, an inverse-metric on $Y$ at the point $f(x)$ (called its push-forward):
 %
 \begin{equation}
     f_*(g^{-1}) = f_*\bigg[g^{ab} \frac{\partial}{\partial x^a}\frac\partial{\partial x^b}\bigg] = \underbrace{g^{ab} \frac{\partial f^\alpha}{\partial x^a} \frac{\partial f^\beta}{\partial x^b}}_{g^{\alpha \beta}} \frac{\partial}{\partial y^\alpha} \frac{\partial}{\partial y^\beta}\,.
