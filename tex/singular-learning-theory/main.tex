@@ -3736,13 +3736,12 @@ The dimensionality of the space of degenerate directions is therefore
         Since $w^*$ is a local minimum of $L$, we have $\nabla L(w^*) = 0$. By Taylor's theorem with Lagrange remainder, for any $w \in B(w^*)$ there exists $\tilde{w}$ on the line segment between $w^*$ and $w$ such that
         \begin{align*}
             L(w) - L(w^*) 
-            &= \nabla L(w^*)^\top (w - w^*) + \frac{1}{2}(\tilde w - w^*)^\top \nabla^2 L(\tilde{w})(\tilde w - w^*)
-            \\&= \frac{1}{2}(\tilde w - w^*)^\top \nabla^2 L(\tilde{w})(\tilde w - w^*).
+            &= \nabla L(w^*)^\top (w - w^*) + \frac{1}{2}(w - w^*)^\top \nabla^2 L(\tilde{w})(w - w^*)
+            \\&= \frac{1}{2}(w - w^*)^\top \nabla^2 L(\tilde{w})(w - w^*).
         \end{align*}
         Since $\tilde{w} \in B(w^*)$, the eigenvalues of $\nabla^2 L(\tilde{w})$ are bounded above by $\Lambda$, so
         \begin{equation*}
-            (\tilde w - w^*)^\top \nabla^2 L(\tilde{w})(\tilde w - w^*)
-            \leq \Lambda \|\tilde w - w^*\|^2
+            (w - w^*)^\top \nabla^2 L(\tilde{w})(w - w^*)
             \leq \Lambda \|w - w^*\|^2.
         \end{equation*}
         Combining, $L(w) - L(w^*) \leq \frac{1}{2}\Lambda \|w - w^*\|^2$.
