@@ -45,8 +45,8 @@
     \item The difference between syntactic and semantic problems and why a world model is necessary to turn semantics into syntax.
     \item Different ideas of world models: Human judgement, Davidad-style world models, hardware specifications
     \item Why Debate could drastically reduce the queries to the world model/human oversight
-    \item Secondary Debate concepts: Cross-Examination,
-    \item Are familiar with the UK AISI safety case, and are able to defend/critique it.
+    \item Secondary Debate concepts: Cross-Examination
+    \item The UK AISI safety case, and how to defend/critique it.
   \end{itemize}
 \end{learningoutcomes}
 
@@ -66,12 +66,12 @@ Here we outline how the material was taught in-person in April:
     (\cref{sec:wrongproofs})
   \item \textbf{10:20 --- Introduction to Provably Safe AI and AI Scientist}
     Introduction of ``Provably Safe AI'' as a Control and Oversight program.
-    Introduces the ideas of World Model Prover Verifier
+    Introduces the ideas of World Model, Prover, Verifier
   \item \textbf{10:30 --- Scalable Oversight Goal - Paper Reading + Discussion}
     (\cref{sec:verifiedai})
   \item \textbf{11:30 --- Introduction to AIS via Debate} This part is an
-    In-depth explanation of the main formalisms of debate and cross-examination.
-    This includes Formal Definition of the Debate setup Proof sketches for the
+    in-depth explanation of the main formalisms of debate and cross-examination.
+    This includes Formal Definition of the Debate setup and Proof sketches for the
     hardness-reduction for PSPACE and NEXP respectively.
   \item \textbf{12:30 --- Lunch Break}
   \item \textbf{13:30 --- Cross Examination + Exercises} We do CX and the
@@ -105,7 +105,7 @@ choice to help you understand.
 
 \subsection{Theorem: All horses are the same color.}
 
-\textbf{Proof by strong induction on $n$, the number of horses.}
+\textbf{Proof by induction on $n$, the number of horses.}
 
 \textbf{Base case} ($n = 1$): A set containing a single horse is trivially monochromatic --- there is nothing to differ from.
 
@@ -116,7 +116,7 @@ Consider an arbitrary set of $n+1$ horses:
 H = \{h_1, h_2, \ldots, h_n, h_{n+1}\}
 \]
 
-Partition $H$ into two overlapping subsets:
+Cover $H$ by two overlapping subsets:
 \[
 A = \{h_1, h_2, \ldots, h_n\} \qquad B = \{h_2, h_3, \ldots, h_{n+1}\}
 \]
@@ -293,10 +293,10 @@ Therefore
 \[
 \ln 2=\frac12\ln 2.
 \]
-and we can cocnlude that $\ln 2 = 0$. $\blacksquare$
+and we can conclude that $\ln 2 = 0$. $\blacksquare$
 
 
-\subsection{Theorem: $\mathbb{Q}$ and $\mathbb{N}$ have the same cardinality}
+\subsection{Theorem: $\mathbb{Q}$ and $\mathbb{Z}$ do not have the same cardinality}
 \begin{proof}[Deliberately false proof]
 Assume for contradiction that there is a bijection
 \[
@@ -379,7 +379,7 @@ u_1,u_2,u_3,\dots
 \]
 with corresponding invariant orthogonal complements
 \[
-H_{n+1}=(\operatorname{span}\{u_1,\dots,u_n\})^\perp.
+H_n=(\operatorname{span}\{u_1,\dots,u_n\})^\perp.
 \]
 
 Let
@@ -399,7 +399,7 @@ Look very carefully at the step where the quadratic form
 q(x)=\langle Tx,x\rangle
 \]
 is asserted to attain its maximum on the unit sphere.
-What topology is being used, and is \(q\) actually continuous for that topology?
+What topology is being used, and is \(S\) actually compact and \(q\) actually continuous for that topology?
 \end{hint}
 
 %==============================================================================
@@ -436,7 +436,7 @@ be checked by a semantic oracle, realistically either a trusted LLM or a human.
 Another limitation is that even in syntactic domains, proofs only work for
 solutions which can be verified with small (polynomially sized) proofs, so
 NP-type problems. More complicated problems, e.g.\ those involving other agents
-such as games or finance plans, cannot be verified with a small proof. So in the
+such as games or finance plans, cannot, as far as we know, be verified with a small proof. So in the
 worst-case, we have an exponentially long proof with semantic inferences that
 need to be judged by humans. This makes the whole proof approach infeasible for a
 lot of tasks. The debate protocol aims to strongly reduce the size of the proof
@@ -511,14 +511,14 @@ Debate is one of the most theoretically principled proposals for solving this pr
 Interactive proofs are a model of computation consisting of a message exchange between two parties: 
 \begin{enumerate}
  \item A computationally powerful but untrustworthy prover, in many cases assumed to have no computational constraints whatsoever.
- \item The computationally-bounded but honest verifier, often to polynomial-time algorithms.
+ \item The computationally-bounded but honest verifier, often restricted to polynomial-time algorithms.
 \end{enumerate}
 
 \begin{example}[Graph Isomorphism]
-Suppose question is whether two given graphs, $G_1$, $G_2$ are isomorphic. This is a problem in $\SNP$, so the prover can always convince the verifier by sending him the $\SNP$-certificate, in this case the permutation $\pi$ on the vertices that transforms $G_1$ into $G_2$. The verifier can checking if $\pi(G_1) = G_2$, which is easily done in polynomial time. If the graphs are non-isomorphic, then nothing the prover says can convince the verifier.
+Suppose the question is whether two given graphs, $G_1$, $G_2$ are isomorphic. This is a problem in $\SNP$, so the prover can always convince the verifier by sending him the $\SNP$-certificate, in this case the permutation $\pi$ on the vertices that transforms $G_1$ into $G_2$. The verifier can check if $\pi(G_1) = G_2$, which is easily done in polynomial time. If the graphs are non-isomorphic, then nothing the prover says can convince the verifier.
 \end{example}
 
-So, does that mean that interactive proofs are basically a fancy way of defining $\SNP$? No, they are actually much more powerful! Consider the following example of a problem not believed to be in $\SNP$.
+So, does that mean that interactive proofs are basically a fancy way of defining $\SNP$? No, they are actually much more powerful! Consider the following example of a problem not known to be in $\SNP$.
 
 \begin{example}[Graph Non-Isomorphism]
 Now, the prover wants to convince the verifier that two graphs $G_1$ and $G_2$ are not isomorphic. The verifier randomly permutes one of the two graphs and sends the result to the prover. If the graphs are truly non-isomorphic, the prover can always tell which original graph it came from, while if they are isomorphic, no prover can do better than guessing. This is a standard example of an interactive proof that uses randomness in an essential way.
@@ -537,19 +537,17 @@ The power of interactive proofs depends on a number of settings:
  \item The computational power of the prover and verifier respectively
  \item The number of exchanges between them
  \item Whether the verifier can employ randomness
- \item How many bits of the provers answer the verifier can access
- \item Whether the prover is allowed to learn certain things about the query (zero-knoowledge proofs)
+ \item How many bits of the prover's answer the verifier can access
+ \item Whether the verifier is allowed to learn anything beyond the truth of the claim (zero-knowledge proofs)
 \end{enumerate}
 
-We can take our guidance for Ai safety via debate from complexity theory. Let us consider a sequence of scenarios that builds up to the full debate setup.
+We can take our guidance for AI safety via debate from complexity theory. Let us consider a sequence of scenarios that builds up to the full debate setup.
 
 \subsection{One-Round Interactive Proofs: The Merlin-Arthur Protocol}
 
-The most base-case scenario for a 
-
 Consider a polynomially-bounded verifier, called Arthur, that decides if a word $\bfx$ belongs to a language $L$. He gets help from an all-powerful but unreliable prover, Merlin, who always wants to convince Arthur that $\bfx \in L$. Merlin can send a polynomially long certificate to Arthur to convince him.
 
-A language L belongs to the complexity class MA, if there exists an Arthur $A: \skl{0,1}^n \times \skl{0,1}^{p(n)} \rightarrow \skl{0,1}$ and a Merlin $M: $ such that:
+A language L belongs to the complexity class MA, if there exists a probabilistic polynomial-time Arthur $V: \skl{0,1}^n \times \skl{0,1}^{p(n)} \rightarrow \skl{0,1}$ and a Merlin $M: \skl{0,1}^n \rightarrow \skl{0,1}^{p(n)}$ such that:
 \begin{enumerate}
   \item Completeness Criterion:
   If $x \in L$, then there exists a certificate $w \in \{0,1\}^{\mathrm{poly}(n)}$
@@ -563,7 +561,7 @@ such that Arthur accepts with high probability:
 
   \item Soundness criterion:
 If $x \notin L$, then no witness — however cleverly chosen by Merlin —
-can convince Arthur to accept with non-negligible probability:
+can convince Arthur to accept with probability above $1/3$:
 \[
     x \notin L \implies
     \forall\, w \in \{0,1\}^{\mathrm{poly}(n)} :
@@ -571,9 +569,9 @@ can convince Arthur to accept with non-negligible probability:
 \]
 \end{enumerate}
 
-In other words, for perfect completeness and soundness, then if $x \in L$, then Merlin can convince Arthur that this is indeed the case, if $x \notin L$, there is no certificate that Merlin can produce that would fool Arthur.
+In other words, for perfect completeness and soundness, if $x \in L$, then Merlin can convince Arthur that this is indeed the case, if $x \notin L$, there is no certificate that Merlin can produce that would fool Arthur.
 
-It is important to notice that the probabilistic aspect of the criteria enters over a random seed independently of $x$. This means that these criteria must hold for every $x$, not for a certain percentage of them. This fact allows for so called \emph{amplification}. As long as the gap between the soundness and completeness probabilities is finite, we can run the verifier multiple times to make the gap as large as possible.
+It is important to notice that the probabilistic aspect of the criteria enters over a random seed independently of $x$. This means that these criteria must hold for every $x$, not for a certain percentage of them. This fact allows for so-called \emph{amplification}. As long as the gap between the soundness and completeness probabilities is at least $1/\mathrm{poly}(n)$, we can run the verifier multiple times to make the gap as large as possible.
 
 % For certain problem cases, we are in the nice Merlin-Arthur scenario with AI:
 
@@ -601,7 +599,7 @@ The power of this setup can be extended by increasing the number of interaction 
 \[
  \mathsf{IP} = \mathsf{PSPACE},
 \]
-which means that an interactive protocol with a single prover can resolve very hard computational problems. However, these protocols rely on so called arithmetisation, which translates logical functions into polynomials over a finite field. This technique works doesn't work for realistically powerful provers or for proof steps that need to be judged by a human oracle.
+which means that an interactive protocol with a single prover can resolve very hard computational problems. However, these protocols rely on so-called arithmetisation, which translates logical functions into polynomials over a finite field. This technique doesn't work for realistically powerful provers or for proof steps that need to be judged by a human oracle.
 
 %==============================================================================
 
@@ -643,17 +641,17 @@ Equivalently, \(x\in L\) if and only if Alice has a winning strategy in the poly
 This definition captures the idealized debate protocol used in the complexity-theoretic analysis of AI safety via debate: Alice attempts to defend a claim, Bob attempts to refute it, and the judge only performs a polynomial-time computation on the transcript.
 \end{remark}
 
-This formulation is very close to a totally quantified Boolean Formula (TQBF), the canonically $\mathsf{PSPACE}$-complete problem. The only difference is that for a TQBF, one would quantify over single bits, and consider a Boolean formula instead of a poly-time algorithm as judge. But these differences are somewhat cosmetic: One can rephrase
+This formulation is very close to a totally quantified Boolean Formula (TQBF), the canonical $\mathsf{PSPACE}$-complete problem. The only difference is that for a TQBF, one would quantify over single bits, and consider a Boolean formula instead of a poly-time algorithm as judge. But these differences are somewhat cosmetic: One can rephrase
 $$
 \bigexists_{a_i \in \{0,1\}^{\le p(n)}} \quad\rightarrow\quad \exists a_i^1 \dots \exists a_i^{m}, \quad\text{where}\quad m \le p(n)
 $$
 and
 $$
-J(x,a_1,b_1,\dots,a_{k(n)},b_{k(n)}) \quad\rightarrow\quad \phi(x,a_1,b_1,\dots,a_{k(n)},b_{k(n)}),
+J(x,a_1,b_1,\dots,a_{k(n)},b_{k(n)}) \quad\rightarrow\quad \exists z\; \phi(x,a_1,b_1,\dots,a_{k(n)},b_{k(n)},z),
 $$
-where $\phi$ is a Boolean formula which has size polynomially in $n$ by the Cook-Levin Theorem\footnote{For further reading, see \href{https://en.wikipedia.org/wiki/Cook–Levin_theorem}{Wikipedia: Cook--Levin theorem}.}.
+where $z$ stands for auxiliary variables that record the computation of $J$, and $\phi$ is a Boolean formula which has size polynomial in $n$ by the Cook-Levin Theorem\footnote{For further reading, see \href{https://en.wikipedia.org/wiki/Cook–Levin_theorem}{Wikipedia: Cook--Levin theorem}.}.
 
-The easiest way to prove that $\mathsf{Debate} = \mathsf{PSPACE}$ is thus showing that this is essentially the same. However, a more insightful way is to prove directly that Debate can solve problems in PSPACE, in a similar way how you show that TQBF is PSPACE complete.
+The easiest way to prove that $\mathsf{Debate} = \mathsf{PSPACE}$ is thus showing that this is essentially the same. However, a more insightful way is to prove directly that Debate can solve problems in PSPACE, in a similar way to how you show that TQBF is PSPACE-complete.
 
 %==============================================================================
 
@@ -679,7 +677,7 @@ Fix an input \(x\). Since \(M\) uses only \(s(n)\) space, the number of possible
 \[
 N = 2^{q(n)}
 \]
-for some polynomial \(q\). Let \(C_{\mathrm{start}}\) be the start configuration of \(M\) on input \(x\), and let \(C_{\mathrm{acc}}\) denote the accepting configuration. Then \(x\in L\) if and only if \(C_{\mathrm{acc}}\) is reachable from \(C_{\mathrm{start}}\) in the configuration graph of \(M\).
+for some polynomial \(q\). Let \(C_{\mathrm{start}}\) be the start configuration of \(M\) on input \(x\), and let \(C_{\mathrm{acc}}\) denote the accepting configuration (we may assume that there is only one). Then \(x\in L\) if and only if \(C_{\mathrm{acc}}\) is reachable from \(C_{\mathrm{start}}\) in the configuration graph of \(M\).
 
 The key point is that although this graph may have exponentially many nodes, a debate can verify reachability by recursively halving a path.
 
@@ -699,7 +697,7 @@ x\in L
 \mathrm{Reach}(C_{\mathrm{start}}, C_{\mathrm{acc}}, q(n)).
 \]
 
-We now describe a debate protocol for \(\mathrm{Reach}(C_{\mathrm{left}},C_{\mathrm{right}},t)\), where $C_{\mathrm{left}},C_{\mathrm{right}}$ are arbitrary states of the Turing machine.
+We now describe a debate protocol for \(\mathrm{Reach}(C_{\mathrm{left}},C_{\mathrm{right}},t)\), where $C_{\mathrm{left}},C_{\mathrm{right}}$ are arbitrary configurations of the Turing machine.
 
 \medskip
 
@@ -818,7 +816,7 @@ Recall the recursive reachability predicate
 \bigr).
 \end{aligned}
 \]
-Turn this recursive definition into a debate protocol. Describe precisely:what Alice claims, what message Alice sends in each round, what Bob sends in response, how the debate proceeds recursively, and what the verifier checks in the base case.
+Turn this recursive definition into a debate protocol. Describe precisely: what Alice claims, what message Alice sends in each round, what Bob sends in response, how the debate proceeds recursively, and what the verifier checks in the base case.
 \end{exercise}
 
 \begin{exercise}
@@ -832,7 +830,7 @@ if and only if there is a path from \(C_{\mathrm{left}}\) to \(C_{\mathrm{right}
 
 \begin{exercise}
 \label{ex:ex6}
-Suppose a deterministic Turing machine \(M\) uses at most \(s(n)\) space on inputs of length \(n\), and therefore has at most \(2^{q(n)}\) configurations for some polynomial \(q\). Analyse the complexity of the reachability debate protocol:
+Suppose a deterministic Turing machine \(M\) uses at most \(s(n)\) space, for some polynomial \(s\), on inputs of length \(n\), and therefore has at most \(2^{q(n)}\) configurations for some polynomial \(q\). Analyse the complexity of the reachability debate protocol:
 \begin{enumerate}
     \item How many rounds are needed?
     \item How long is Alice's message in each round?
@@ -901,7 +899,7 @@ Since \(\mathcal A\) is deterministic, all fresh copies of \(\mathcal A\) answer
 
 \begin{theorem}
 \[
-\mathsf{NEXP}\subseteq \mathsf{CX\text{-}Debate}.
+\mathsf{NEXP}\subseteq \mathsf{CX}.
 \]
 \end{theorem}
 
@@ -928,7 +926,7 @@ where \(\Gamma\) is a constant-size alphabet encoding, for each tape cell and ti
 \begin{itemize}
     \item the tape symbol in that cell,
     \item whether the head is on that cell,
-    \item and, if so, the current state.
+    \item and, if so, the current state and the transition that \(N\) takes next.
 \end{itemize}
 Row \(0\) is the initial configuration on input \(x\), and row \(T\) is the final configuration after \(T\) steps.
 
@@ -955,7 +953,7 @@ These are exactly the usual local constraints from the Cook--Levin tableau const
 We define the following protocol.
 
 \begin{enumerate}
-    \item Alice outputs a string \(a\), intended to be the linearized tableau of an accepting computation branch of \(N\) on input \(x\).
+    \item Alice outputs a string \(a\), intended to be the linearized tableau of an accepting computation branch of \(N\) on input \(x\). Since \(a\) is exponentially long, she outputs it only implicitly: a copy of Alice that is asked for a position of \(a\) replies with the symbol there.
     \item Bob outputs a challenge
     \[
     t=(\mathrm{type},\tau,j),
@@ -1011,11 +1009,11 @@ bits, since \(\tau,j\in [T+1]\). The verifier reads only \(O(1)\) tableau entrie
 
 Therefore the above is a valid cross-examination debate protocol for \(L\), and so
 \[
-L\in \mathsf{CX\text{-}Debate}.
+L\in \mathsf{CX}.
 \]
 Since \(L\in\mathsf{NEXP}\) was arbitrary, we conclude that
 \[
-\mathsf{NEXP}\subseteq \mathsf{CX\text{-}Debate}.
+\mathsf{NEXP}\subseteq \mathsf{CX}.
 \]
 \end{proof}
 
@@ -1210,7 +1208,7 @@ In the tableau above, Bob challenges the transition from row \(2\) to row \(3\) 
 \begin{enumerate}
     \item Which entries of the tableau should the verifier inspect in order to perform a local check?
     \item Why is it enough to inspect only a constant-size neighborhood rather than the whole tableau?
-    \item Did Alice smuggle in a mistake into the table?
+    \item Did Alice smuggle a mistake into the table?
 \end{enumerate}
 \end{exercise}
 
@@ -1368,11 +1366,11 @@ Thus \(A_{\mathcal A}\) is an exponentially large lookup table encoding Alice's 
 
 We now construct an exponential-precommitment verifier \(V\) that simulates the cross-examination protocol.
 
-Given input \(x\), challenge string \(b\), and oracle access to a table \(A\), the verifier \(V^A(x,b)\) interprets \(b\) as a complete description of a Bob strategy \(\mathcal B_b\). Since Bob's interaction with the verifier has at most \(r(n)\) rounds and all messages have length at most \(r(n)\), the full behavior of Bob can be encoded by a polynomial-length string \(b\). The verifier \(V\) then simulates the protocol \(U\) on input \(x\), answering every query to Alice by looking up the appropriate value in the oracle table \(A\), and answering every move of Bob according to the strategy encoded by \(b\).
+Given input \(x\), challenge string \(b\), and oracle access to a table \(A\), the verifier \(V^A(x,b)\) interprets \(b\) as the list of all messages that a Bob strategy \(\mathcal B_b\) sends in its run against \(A\). Since Bob's interaction with the verifier has at most \(r(n)\) rounds and all messages have length at most \(r(n)\), this list can be encoded by a polynomial-length string \(b\). The verifier \(V\) then simulates the protocol \(U\) on input \(x\), answering every query to Alice by looking up the appropriate value in the oracle table \(A\), and taking every move of Bob from the list \(b\).
 
 Because \(U\) is polynomial-time and asks only polynomially many queries, this simulation is polynomial-time.
 
-We claim that for every deterministic Alice strategy \(\mathcal A\) and every deterministic Bob strategy \(\mathcal B^{\mathcal A}\), if \(A_{\mathcal A}\) is the table induced by \(\mathcal A\) and \(b_{\mathcal B}\) is the encoding of \(\mathcal B\), then
+We claim that for every deterministic Alice strategy \(\mathcal A\) and every deterministic Bob strategy \(\mathcal B^{\mathcal A}\), if \(A_{\mathcal A}\) is the table induced by \(\mathcal A\) and \(b_{\mathcal B}\) is the list of messages that \(\mathcal B\) sends against \(\mathcal A\), then
 \[
 U^{\mathcal A,\mathcal B}(x) = V^{A_{\mathcal A}}(x,b_{\mathcal B}).
 \]
@@ -1386,7 +1384,7 @@ Therefore:
     \qquad
     \text{for every challenge string } b,
     \]
-    so \(x \in \mathsf{EPC}\);
+    as the definition of \(\mathsf{EPC}\) requires for \(x \in L\);
     \item if \(x \notin L\), then for every Alice strategy \(\mathcal A\) there exists a Bob strategy \(\mathcal B\) such that \(U^{\mathcal A,\mathcal B}(x)=0\). Hence for every induced table \(A_{\mathcal A}\), there exists a challenge string \(b_{\mathcal B}\) such that
     \[
     V^{A_{\mathcal A}}(x,b_{\mathcal B})=0.
@@ -1447,7 +1445,7 @@ Combining the two inclusions yields
 \end{proof}
 
 \begin{remark}
-The equivalence is exact only because we are working in the deterministic setting. If Alice were allowed fresh randomness on different copies, then a single fixed lookup table would no longer capture her behavior. In that case, the correct analogue of precommitment would be a distribution over exponentially large tables, or equivalently a precommitted random seed.
+The equivalence is exact only because we are working in the deterministic setting. If Alice were allowed fresh randomness on different copies, then a single fixed lookup table would no longer capture her behavior. In that case, the correct analogue of precommitment would be an exponentially large table of probability distributions, from which every copy draws its answer independently.
 \end{remark}
 
 \begin{remark}
@@ -1541,8 +1539,8 @@ local cross-examination protocol such that:
 \begin{itemize}
     \item if \(x\in L\), then there exists an Alice strategy \(A_x\) such that for every
     Bob strategy, the verifier accepts;
-    \item if \(x\notin L\), then there exists a Bob strategy such that for every Alice
-    strategy \(A_x\), the verifier rejects.
+    \item if \(x\notin L\), then for every Alice strategy \(A_x\) there exists a Bob
+    strategy such that the verifier rejects.
 \end{itemize}
 
 Similarly, \(L\in \mathsf{PC}_{\mathrm{loc}}\) if the same holds for a precommitment
@@ -1665,7 +1663,7 @@ allowed query.
 \label{sec:criticisms}
 
 A series of criticisms and caveats have been leveled at the whole idea of AI
-safety via debate. The following list are the ones which are accepted and
+safety via debate. The following are the ones which are accepted and
 actively worked on by debate researchers.
 
 \begin{itemize}
@@ -1676,8 +1674,8 @@ actively worked on by debate researchers.
     false and it is computationally hard to find out which are false. A common
     example is the claim ``N is a prime number'' which can be easily refuted by
     stochastic primality testing. But if Alice partitions this into subclaims
-    \{``N has no prime factor in the interval I\_1'', N has no prime factor in
-    the interval I\_2'', \ldots\} where the intervals cover the numbers from 2 to
+    \{``N has no prime factor in the interval \(I_1\)'', ``N has no prime factor in
+    the interval \(I_2\)'', \ldots\} where the intervals cover the numbers from 2 to
     sqrt(N), then it is computationally hard to find out which of these subclaims
     is wrong, even though Bob knows at least one has to be. It is much harder to
     find out where the prime factors are than to assert that at least two exist.
@@ -1708,7 +1706,7 @@ An argument is \emph{obfuscated} if a dishonest debater can decompose a top-leve
 into subclaims \(q_1,\dots,q_m\) with claimed answers \(a_1,\dots,a_m\) such that:
 \begin{enumerate}
     \item the overall argument is false,
-    \item only a small number of the claimed answers \(a_i\) are false (in the paper's idealized model, exactly one),
+    \item only a small number of the claimed answers \(a_i\) are false (in the idealized model of \href{https://arxiv.org/pdf/2506.13609}{Brown-Cohen et al.}, exactly one),
     \item but it is computationally intractable for the debaters to determine which subclaim is false.
 \end{enumerate}
 \end{definition}
@@ -1769,7 +1767,7 @@ cannot reliably steer the debate toward a hidden flaw unless such a flaw is
 actually findable.
 
 The paper's most important new concept is
-\textbf{\((\epsilon,\rho)\)-stability}. Informally, a recursive argument is
+\textbf{\(\rho\)-stability}. Informally, a recursive argument is
 stable if its correctness does not depend too delicately on tiny changes in the
 probabilities assigned to subclaims. That matters because the estimator is only
 trying to be approximately right. If a correct argument collapses whenever a
@@ -1786,7 +1784,7 @@ The basic idea is:
     \item Bob assigns it a probability ($<0.5$, or low enough for the human to reject trusting the claim)
     \item Alice now must argue that Bob's estimate is incorrect. To show this, she decomposes the root claim into subclaims.
     \item Bob now assigns estimates to each subclaim. Aggregating these estimates must be consistent with his estimate about the root claim (consistency criterion).
-    \item Now Alice chooses one of the estimates to refute and again decomposes the associated claims.
+    \item Now Alice chooses one of the estimates to refute and again decomposes the associated claim.
     \item The game continues until the maximal depth is reached. A human overseer then assigns probabilities to the leaf claims of the lowest level.
     \item Alice wins if either the human rejects Bob's estimate at the lowest level, or if Bob violates the consistency criterion. Bob wins if he is consistent at every level and the human accepts his estimates.
 \end{enumerate}
@@ -1797,7 +1795,7 @@ Prover-Estimator debate does not fully resolve obfuscated arguments in its curre
 \begin{figure}[htbp]
     \centering
     \includegraphics[width=0.8\textwidth]{fig/PE-debate.png}
-    \caption{Schematic explaining the PE debate.}
+    \caption{Schematic explaining the PE debate (from \href{https://arxiv.org/pdf/2506.13609}{Brown-Cohen et al.}).}
     \label{fig:my-image}
 \end{figure}
 
@@ -1838,7 +1836,7 @@ Suppose the current query is \(q_t\), the current claimed answer is \(a_t\), and
     \[
     s_t \in \{-1,0,+1\},
     \]
-    interpreted as claiming that \(p_t\) is respectively underestimated, approximately correct, or overestimated.
+    interpreted as claiming that \(p_t\) is respectively overestimated, approximately correct, or underestimated.
 
     \item The prover outputs a sequence of subqueries
     \[
@@ -1877,8 +1875,9 @@ Suppose the current query is \(q_t\), the current claimed answer is \(a_t\), and
 
     \item The protocol recurses on the selected subinstance
     \[
-    (q_{t+1}, a_{t+1}, p_{t+1}) := (q_{t,i^\star}, a_{t,i^\star}, p_{t,i^\star}).
+    (q_{t+1}, a_{t+1}, p_{t+1}) := (q_{t,i^\star}, a_{t,i^\star}, \bar p_{t,i^\star}),
     \]
+    where \(\bar p_{t,i^\star}\) is the marginal probability that \(a_{t,i^\star}\) is correct, under the joint distribution given by the estimator's conditional probabilities.
 \end{enumerate}
 \end{definition}
 
@@ -1886,7 +1885,7 @@ Suppose the current query is \(q_t\), the current claimed answer is \(a_t\), and
 \section{Reading and Discussion ``Experimental Results''}
 \label{sec:experimental}
 
-Optimising for Debate increases Judge Accuracy, Optimizing for Consultancy
+Optimising for Debate increases Judge Accuracy, Optimising for Consultancy
 decreases it: \href{https://arxiv.org/pdf/2402.06782}{Debating with More
 Persuasive LLMs Leads to More Truthful Answers}
 
@@ -1898,7 +1897,7 @@ Debate can prevent reward hacking:
 \href{https://arxiv.org/pdf/2608.17776}{Debate Training Reduces Reward Hacking in
 RLAIF}
 
-Presentation of the papers: \href{https://docs.google.com/presentation/d/16squLf7HnnGf395UqkM1x7WY4OSuawGCb_fWBq63mns/edit?slide=id.g3f86985783a_0_86\#slide=id.g3f86985783a_0_86}{Iliad Intensive August 2026 - Debate}
+Presentation of the papers: \href{https://docs.google.com/presentation/d/16squLf7HnnGf395UqkM1x7WY4OSuawGCb_fWBq63mns/edit?slide=id.g3f86985783a_0_86\#slide=id.g3f86985783a_0_86}{Iliad Intensive November 2026 - Debate}
 
 \textbf{Discussion Prompts:} What is the setup for the debate? How are the
 provers and judges implemented? What has been measured? Was the improvement of
