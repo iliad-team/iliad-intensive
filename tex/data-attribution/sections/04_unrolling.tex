@@ -156,7 +156,7 @@ Note the similarity to the classical influence function formula, which applies $
 \begin{equation}\label{eq:source-formula}
   \tau_{\mathrm{SOURCE}}(\phi,z_i) \;=\; \nabla_w\phi(w_T)^\top\,\sum_{\ell=1}^{L}\Bigl(\prod_{\ell'=\ell+1}^{L}\bar{S}_{\ell'}\Bigr)\,\bar{r}_{i,\ell},
 \end{equation}
-where the product is ordered with $\ell' = L$ on the left. With a single segment ($L=1$), the formula reduces to $\nabla_w\phi^\top\,\bar{r}_{i,1}$, which is the classical IF with $H^{-1}$ replaced by the filter $F_r$.
+where the product is ordered with $\ell' = L$ on the left. With a single segment ($L=1$), the formula reduces to $\nabla_w\phi^\top\,\bar{r}_{i,1}$, which is, up to sign ($\tau_{\mathrm{SOURCE}}$ measures the effect of removing $z_i$), the classical IF with $H^{-1}$ replaced by the filter $F_r$.
 
 \begin{remark}[Unrolling provides a principled damping]\label{rem:unroll-damping}
 The crossover $\sigma_* = 1/(\bar\eta K)$ in the filter $F_r$ plays exactly the role of the damping parameter $\lambda$ in the PBRF formula $(H + \lambda I)^{-1}$ from \Cref{subsec:if-nn}, but it is not a free parameter. It is the reciprocal of $\bar\eta K$, the total \emph{training effort} (learning rate $\times$ number of steps) in the segment. Directions that the optimizer has not had time to converge along are automatically down-weighted, because the Jacobian products have not had enough steps to amplify them. The practical consequence: the damping $\lambda$ that influence-function methods require careful tuning of has a natural value determined by the training process, and unrolling recovers it without any tuning.
