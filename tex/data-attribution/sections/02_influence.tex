@@ -55,7 +55,7 @@ In this section, we will focus on $\mathcal{I}_{\mathrm{param}}(z_i)$. The influ
   w^*(\mathbf{1} - e_i) \;-\; w^* \;\approx\; -\,\mathcal{I}_{\mathrm{param}}(z_i) \;=\; H^{-1}\,\nabla_w L(w^*,z_i),
   \label{eq:loo-approx}
 \end{equation}
-i.e.\ the parameter influence is, to first order, the change in $w^*$ that would result from removing $z_i$ from the training set entirely. 
+i.e.\ the parameter influence is, to first order, minus the change in $w^*$ that would result from removing $z_i$ from the training set entirely. 
 
 \begin{exercise}[Derivation of the influence function]\label{ex:if-derive}
 Let $w^*(\beta) = \argmin_{w\in W}\,L(w;\beta)$ as above and assume the Hessian $H = \nabla_w^2 L(w^*)$ is invertible. Recall that the \emph{implicit function theorem} states: if $F:W\times B\to\mathbb{R}^{\dim W}$ is $C^1$, $F(w^*,\mathbf{1})=0$, and the Jacobian $\partial F/\partial w$ at $(w^*,\mathbf{1})$ is invertible, then there is a unique $C^1$ map $\beta\mapsto w^*(\beta)$ on a neighborhood of $\mathbf{1}$ with $F(w^*(\beta),\beta)\equiv 0$, whose derivative is obtained by implicit differentiation of $F$.
