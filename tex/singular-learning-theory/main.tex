@@ -3623,7 +3623,7 @@ The dimensionality of the space of degenerate directions is therefore
     Using the hint, the volume of a $d$-dimensional ellipsoid defined by a matrix $A$ is proportional to $(\det A)^{-1/2}$. Here, our matrix is $A = \frac{1}{2\epsilon}H$. 
     
     Therefore,
-    $$\det\left( \frac{1}{2\epsilon} H \right)^{-1/2} = \left( \left(\frac{1}{2\epsilon}\right)^d \det H \right)^{-1/2} = \epsilon^{d/2} \underbrace{\left( \frac{\det H}{2^d} \right)^{-1/2}}_{:=c} $$
+    $$\det\left( \frac{1}{2\epsilon} H \right)^{-1/2} = \left( \left(\frac{1}{2\epsilon}\right)^d \det H \right)^{-1/2} = \epsilon^{d/2} \underbrace{\left( \frac{\det H}{2^d} \right)^{-1/2}}_{\propto\, c} $$
     
     Because the true loss function deviates from this pure quadratic form only by an error of $o(\|w - w^*\|^2)$, the volume of the true sublevel set deviates from the ellipsoid's volume only by a correspondingly higher-order error term. Thus, we conclude:
     $$V(\epsilon) = c \epsilon^{d/2} + o(\epsilon^{d/2}) \quad \text{as } \epsilon \to 0.$$
