@@ -213,7 +213,7 @@ so $\varepsilon = 0$ is the original training run and $\varepsilon = 1$ correspo
 \begin{enumerate}
   \item \textbf{(The response recursion.)} By differentiating \eqref{eq:interpolated-sgd} with respect to $\varepsilon$ at $\varepsilon = 0$, derive \eqref{eq:response-markov}, where $J_t = I - \frac{\eta_t}{b}\sum_{i\in B_t}\nabla_w^2 L(w_t,z_i)$ is the step Jacobian from \eqref{eq:step-jacobian}. The top row is ordinary SGD; verify that the bottom row is the same recursion as \cref{ex:unroll-derive-a}, but now with stochastic batches. Since the driving terms depend only on $(w_t, r_t)$ and the i.i.d.\ batch selection $B_t$, the joint process is a Markov chain. Why is this observation useful?
 
-  \item \textbf{(Deterministic warm-up: full-batch GD.)} As a warm-up, consider full-batch gradient descent with constant learning rate $\eta$ (i.e.\ $B_t = \{1,\dots,n\}$ for all $t$). Assume training has converged: $w_t \approx w^*$ and $\nabla_w^2 L(w_t) \approx H$ for all $t$ in a window of length $K$. Show that the response over this window satisfies
+  \item \textbf{(Deterministic warm-up: full-batch GD.)} As a warm-up, consider full-batch gradient descent with constant step size $\eta_t/b = \eta$ (i.e.\ $B_t = \{1,\dots,n\}$ for all $t$). Assume training has converged: $w_t \approx w^*$ and $\nabla_w^2 L(w_t) \approx H$ for all $t$ in a window of length $K$. Show that the response over this window satisfies
   \[
     r_T \;\approx\; -\bigl[I - (I-\eta H)^K\bigr]\,H^{-1}\,\nabla_w L(w^*,z_k).
   \]
