@@ -707,7 +707,7 @@ current value of \(w\).
 
 \begin{exercise}[Linearizing the NTK]
 \label{ex:td-4a}
-Now initialize at a \textbf{large} value \(w_0 \gg s > 0\). Assume that in
+Now initialize at a \textbf{large} value \(w_0 \gg s > 0\). Show that in
 the early phase of training, while \(w\) has not changed much from
 \(w_0\), the ODE becomes approximately:
 
@@ -1119,7 +1119,7 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
   \item The strong default suggestion for everyone is: Saxe et al. \href{https://arxiv.org/abs/1312.6120}{Exact solutions to the nonlinear dynamics of learning in deep linear neural networks}
   \item If you already feel comfortable with the content of Saxe's paper you can read about the alignment phase \href{https://arxiv.org/abs/2111.00034}{Neural Networks as Kernel Learners: The Silent Alignment Effect}
   \item For a more general perspective on the rich regime you can then read \href{https://arxiv.org/abs/2506.06489}{Alternating Gradient Flows: A Theory of Feature Learning in Two-layer Neural Networks}
-  \item For people with a strong algebraic geometry and representation geometry background read: \href{https://arxiv.org/abs/2411.19920}{Geometry of fibers of the multiplication map of deep linear neural networks} Simon Pepin Lehalleur et al. --- Stratifies global minima into orbits using quiver representation theory
+  \item For people with a strong algebraic geometry and representation theory background read: \href{https://arxiv.org/abs/2411.19920}{Geometry of fibers of the multiplication map of deep linear neural networks} Simon Pepin Lehalleur et al. --- Stratifies global minima into orbits using quiver representation theory
   \item For people with a strong dynamical system and differential geometry background read: \href{https://arxiv.org/abs/2411.09004}{The geometry of the deep linear network} Govind Menon --- Beautiful mathematical treatment of gradient flow in DLNs and a surprising mathematical result relating gradient flow and free-energy minimization. Makes implicit regularization explicit (under balanced assumptions)
   \item For people who are much more empirically minded: \href{https://arxiv.org/abs/2602.07852}{Emergent Misalignment is Easy, Narrow Misalignment is Hard} --- When fine-tuned on data with harmful inputs, the model generalizes in harmful ways on other unrelated datasets. By regularizing, we can mitigate emergent misalignment
   \item Literature Review: \href{https://arxiv.org/abs/2604.21691}{There Will Be a Scientific Theory of Deep Learning}

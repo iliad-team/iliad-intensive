@@ -56,7 +56,7 @@
 \end{frame}
 \begin{frame}{Safety motivations}
     \begin{itemize}
-        \item A central question in AI safety is how can we shape the training process to select an aligned instead of a harmful model (scheming, spiteful...)
+        \item A central question in AI safety is how we can shape the training process to select an aligned instead of a harmful model (scheming, spiteful...)
         \item Develop stronger interpretability methods by decomposing models throughout training
         \item Our approach is to develop better models of training to find control levers in the training process that make us confident training will select a safe model
     \end{itemize}
@@ -371,7 +371,7 @@ For depth $L=2$:
 \begin{frame}{Learning rate: Edge of stability}
 Descent lemma: for an $L_{\mathrm{smooth}}$-smooth convex loss, the loss decreases if $0<\eta<2/L_{\mathrm{smooth}}$.
 \\
-The loss is nonconvex, but the Hessian oscillates near and slightly above $\frac{2}{\eta}$; this regularizes away sharp minima.
+The loss is nonconvex, but the largest Hessian eigenvalue oscillates near and slightly above $\frac{2}{\eta}$; this regularizes away sharp minima.
 
   \centering
   \includegraphics[width=\textwidth,height=0.57\textheight,keepaspectratio]{edge_of_stability.png}
