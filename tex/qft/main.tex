@@ -2042,7 +2042,7 @@ We now give the derivation, quickly but completely.  The standard first step is 
 where $\Delta t$ is the temporal spacing. We can rearrange this so that the RHS is zero and write the transition probability between steps as a delta function, and the product of these representing a trajectory solution.  Defining a solution of the stochastic differential equation as $x[\xi]$, an expectation value of an observable $\mathcal{A}[x]$ is formally,
 \begin{equation}
     \expval{\mathcal{A} [x]}_{\xi} = \int \mathcal{D}x \mathcal{A}[x] \expval{\delta(x- x[\xi])}_\xi
- = \int \mathcal{D} x \mathcal{A}[x] \abs{\frac{\delta X}{\delta x}} \delta(X)\,.
+ = \int \mathcal{D} x \mathcal{A}[x] \expval{\abs{\frac{\delta X}{\delta x}} \delta(X)}_\xi\,.
  \end{equation}
 We used the shorthand $X_i \equiv  x_i - x_{i-1} - \Delta t \big[ f(x_{i-1}) + \xi_{i-1}\big]$ for the constraint imposed at each step. The measure here is a typical functional path integral measure $\mathcal{D}x = \prod_i d x_i$ with $\delta(x- x[\xi])$ similarly factorized across steps.  In particular we also picked a first order finite difference and the convention that the noise is evaluated at the previous time-step, which is called It\^{o} discretization or convention.  Many common processes are manifestly It\^{o}, like SGD for example, where the noise drawn at a batch doesn't affect the weights at that iteration. There are other conventions, the most common alternative is Stratonovich (which is more like a midpoint rule), however, It\^{o} has a unit (volume-preserving) functional determinant and other schemes require careful treatment to avoid anomalous terms from the determinant.  In our case the matrix is triangular with a unit diagonal.  Substituting in the definition of $X$,
 \begin{equation}
@@ -2050,7 +2050,7 @@ We used the shorthand $X_i \equiv  x_i - x_{i-1} - \Delta t \big[ f(x_{i-1}) + \
  \end{equation}
 Finally, we can use the Fourier representation of the delta, introducing an auxiliary variable $\tilde{x}$, which in the continuum is 
 \begin{equation}
-        \expval{\mathcal{A}[x]}_\xi = \int \mathcal{D} x\, \mathcal{D} \tilde{x}\; \mathcal{A}[x]\; e^{\textstyle\, i \int dt\, \tilde{x}\, (\partial_t x - f(x) - \xi)}\,.
+        \expval{\mathcal{A}[x]}_\xi = \int \mathcal{D} x\, \mathcal{D} \tilde{x}\; \mathcal{A}[x]\; \expval{e^{\textstyle\, i \int dt\, \tilde{x}\, (\partial_t x - f(x) - \xi)}}_\xi\,.
 \end{equation}
 %
 The final step is the payoff: the noise now appears \emph{linearly} in the exponent, so the Gaussian average over $\xi$ can be done exactly, $\big\langle e^{-i\int dt\, \tilde x\, \xi}\big\rangle_\xi = e^{-\frac{D}{2}\int dt\, \tilde x^2}$, leaving the \textbf{MSRJD functional integral}
