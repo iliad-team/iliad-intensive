@@ -215,6 +215,6 @@ f_{G_2} &= e_s+\gamma\,e_{G_1}+\tfrac{\gamma^2}{1-\gamma}\,e_{G_2}
 - **(D)** says training is, a priori, as likely to prize *stay modest* $(B)$ as *get resources* $(G_1)$.
 - That exchangeability is what **alignment research might want to break** — by reliably encoding "stay modest" / "accept shutdown" / "seek no power" as part of the goal.
 
-\\
+<br>
 
 > **Recap of the headline result.** Under many **suitable decision rules**, and for the **majority of reward functions**, *keeping more options open* is the likelier outcome than keeping fewer.
