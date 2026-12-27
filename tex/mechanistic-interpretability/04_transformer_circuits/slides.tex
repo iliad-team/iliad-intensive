@@ -444,7 +444,7 @@
 \item Early and late layers have simple token-oriented features; most interesting computation happens in middle layers
 \item Information gathering by attention heads mostly happens in early layers
 \item There are often default pathways, like saying you do not know a person, that then get overwritten
-\item Circuits often have multiple ways to reach the answer: e.g.\ ``capital of Texas'' has one path from Texas+capital to Dallas, but Texas alone already upweights Dallas
+\item Circuits often have multiple ways to reach the answer: e.g.\ ``capital of Texas'' has one path from Texas+capital to Austin, but Texas alone already upweights Austin
 \item Some information gathering or decision points are at special tokens like full stops or newlines after assistant tags
 \item Often there are outputs writing against the correct tokens, possibly for hedging (as in IOI)
 \item Lots of active features are not part of the core computation: e.g.\ in the math example, many generic math features just contribute small amounts to all numbers
