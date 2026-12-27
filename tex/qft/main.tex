@@ -1074,7 +1074,7 @@ The term dates back to dynamical systems theory from the 80's and 90's, referrin
 For MLP's with ReLU activations, the edge of chaos is just the one point $\sigma_w=2,\,\sigma_b=0$. Moving slightly away from this point, one can estimate the ``critical depth'' $L_c$ at which the network either collapses or blows up. 
 For MLP's with other activation functions, the edge of chaos is more interesting -- see \cite{schoenholz2017deep}. For $\phi=\tanh$, the phase diagram is shown in \cref{fig:eoc}.
 
-The quantity `$\chi_1$' that controls the critical depth ($L_c= -1/\log \chi_1$) is the derivative of the layer-to-layer kernel recursion at its fixed point, which measures how fast nearby inputs separate. Importantly, the same quantity $\chi_1$ also controls the size of gradients as they back-prop through a network \emph{during training}. There's a direct link between behavior at initialization and behavior during training. We come to training next.
+The quantity `$\chi_1$' that controls the critical depth ($L_c= 1/|\log \chi_1|$) is the derivative of the layer-to-layer kernel recursion at its fixed point, which measures how fast nearby inputs separate. Importantly, the same quantity $\chi_1$ also controls the size of gradients as they back-prop through a network \emph{during training}. There's a direct link between behavior at initialization and behavior during training. We come to training next.
 
 
 
