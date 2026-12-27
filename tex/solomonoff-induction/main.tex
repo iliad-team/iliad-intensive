@@ -1207,7 +1207,7 @@ per-step approximator wins. Both regimes are correct.
 \textit{Asymptotic rate.} A horizon-free analogue minimizes the per-step KL
 rate $$\lim_{n \to \infty} \frac{1}{n} \sum_{t \leq n} d_t(\mu \parallel \nu).$$ This is the right notion when one cares about the linear-growth slope of the bound. But it has two drawbacks: the limit need not exist for non-stationary $\mu$ (one can substitute $\liminf$ but at the cost of clarity), and it discards the prior $w_\nu$ entirely, so the minimizer is not the same as $\hat\mu_n$ at any finite $n$, since only the slope is minimized.
 
-\textit{Stationary $\mu$.} The per-step KLs $d_t(\mu \parallel \nu)$ are constant in $t$, so all three notions essentially agree: $\hat\mu = \arg\min_{\nu \in \Mc} D_{\text{KL}}(\mu \,\|\, \nu)$, where the KL is taken under the (common) one-step conditional law. This is the case where ``$\hat\mu$ = projection of $\mu$ onto $\Mc$ in KL'' has unambiguous meaning.
+\textit{I.i.d.\ $\mu$ and $\nu \in \Mc$.} The per-step KLs $d_t(\mu \parallel \nu)$ are constant in $t$, so all three notions essentially agree: $\hat\mu = \arg\min_{\nu \in \Mc} D_{\text{KL}}(\mu \,\|\, \nu)$, where the KL is taken under the (common) one-step conditional law. This is the case where ``$\hat\mu$ = projection of $\mu$ onto $\Mc$ in KL'' has unambiguous meaning.
 
 \textit{Upshot.} The bound holds for all $\hat\mu \in \Mc$, and one is free
 to take the infimum on the RHS over $\hat\mu$. Which $\hat\mu$ actually
