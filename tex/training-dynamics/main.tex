@@ -693,7 +693,7 @@ direction that activates the next mode. \(\square\)
 \section{Lazy regime}
 \label{sec:td-lazy}
 
-We now show that large initialization freezes the NTK and eliminates the
+We now show that a frozen NTK eliminates the
 timescale separation found in \cref{sec:td-rich}. For clarity, we work with the
 \textbf{diagonal scalar} model from \cref{ex:td-1a}, so each mode
 \(\alpha\) is independent. This avoids matrix algebra and isolates the
@@ -768,10 +768,12 @@ structure of the task.
 \(|w(t) - w_0| \leq |s - w_0| \approx w_0\) (since \(w_0 \gg s\)). The
 relative change in the NTK is
 \(\Delta(2w)/(2w_0) = (w_0 - s)/w_0 = 1 - s/w_0 \approx 1\), so the NTK
-does change significantly in absolute terms. However, the key point is
-that the dynamics remain well approximated by the linear ODE because the
-convergence rate is dominated by \(2w_0\), which is large and
-approximately constant throughout training. In the rich regime, by
+does change significantly in absolute terms. Hence, in this scalar
+model, the linear ODE describes only the first phase, \(t \ll 1/(2w_0)\). Later
+the rate \(2w\) falls with \(w\), and the final approach to \(s\) has rate
+\(2s\). In \cref{sec:td-mixed}, a threshold \(\tau\) much larger than \(s\) and
+\(w_0\) keeps the NTK close to \(2\tau\) throughout training, and the results of
+this section hold with the rate \(2\tau\) in place of \(2w_0\). In the rich regime, by
 contrast, the NTK changes from \(2w_0 \approx 0\) to \(2s\) --- a change
 of order \(s/w_0 \to \infty\) relative to the initial value --- making
 the linearization completely invalid. \(\square\)
@@ -836,7 +838,7 @@ key ideas using the diagonal scalar model.
 \label{ex:td-5a}
 In \cref{sec:td-rich,sec:td-lazy}, we
 studied the same ODE \(\dot{w}_\alpha = 2w_\alpha(s_\alpha - w_\alpha)\)
-in two limits: small \(w_0\) (rich) and large \(w_0\) (lazy). A more
+in two cases: small \(w_0\) (rich) and NTK frozen at \(2w_0\) (lazy). A more
 general model for a depth-2 DLN with random Gaussian initialization at scale
 \(\sigma\) and width \(n\) replaces the scalar NTK \(2w_\alpha\) by:
 
