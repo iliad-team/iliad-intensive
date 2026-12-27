@@ -359,7 +359,7 @@
 			\item Open-source game: actions $A=A_1\times A_2$, utilities $u_i:A\to\mathbb{R}$, programs $p_i:P_{-i}\to A_i$, joint action $a=\big(p_1(p_2),\,p_2(p_1)\big)$.
 			\item \textbf{Renegotiation function} $rn_i:RN_{-i}\times A\to\mathcal{C}(A)$: conditional on the opponent's renegotiation function, it proposes a \emph{set} of Pareto-improvements on the default outcome $a$. A rule $\mathrm{sel}$ picks one point of the agreed intersection.
 			\item \textbf{Entanglement-free renegotiation program} $en_i:P_{-i}\to RN_i$ reads the opponent's \emph{default} program, outputs a renegotiation function.
-			\item The intersection $I = rn_1(rn_2,a)\cap rn_2(rn_1,a)$ holds the Pareto-improvements \emph{both} agents will make; $\mathrm{sel}(I)$ is the final outcome. (Choosing $\mathrm{sel}$ adds no coordination problem, under mild conditions -- DiGiovanni.)
+			\item The intersection $I = rn_1(rn_2,a)\cap rn_2(rn_1,a)$ holds the Pareto-improvements \emph{both} agents will make; $\mathrm{sel}(I)$ is the final outcome (the default $a$ if $I=\emptyset$). (Choosing $\mathrm{sel}$ adds no coordination problem, under mild conditions -- DiGiovanni.)
 		\end{itemize}
 		}
 	\end{block}
