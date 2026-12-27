@@ -1,7 +1,7 @@
 % ---------------------------------------------------------
 \section{Influence Functions}\label{sec:influence}
 
-In this section we develop \emph{influence functions}: a closed-form, first-order approximation to the leave-one-out (LOO) counterfactual. The classical theory \citep{hampel1974,cook1977} predates machine learning by decades. It was developed in robust statistics, where the question was which observations a parameter estimate is most sensitive to. For simple statistical models the answer is short: a single application of the implicit function theorem yields an inverse-Hessian-times-gradient formula whose factors have a clean operational interpretation.
+In this section we develop \emph{influence functions}: a closed-form, first-order approximation to the leave-one-out (LOO) counterfactual. The classical theory \citep{hampel1974,cook1977} predates deep learning by decades. It was developed in robust statistics, where the question was which observations a parameter estimate is most sensitive to. For simple statistical models the answer is short: a single application of the implicit function theorem yields an inverse-Hessian-times-gradient formula whose factors have a clean operational interpretation.
 
 The formula we arrive at then \emph{can} be translated to the setup of neural networks, but its interpretation becomes unclear: The classical derivation assumes a unique global minimum and an invertible Hessian, neither of which holds for a neural network which is typically \textbf{not} trained to full convergence. We will see a partial fix for this issue in \Cref{subsec:if-nn}.
 
