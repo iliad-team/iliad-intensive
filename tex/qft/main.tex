@@ -1319,7 +1319,7 @@ It's reasonable to expect that this bound continues to hold during training, and
     |\dot\theta|^2 = \eta^2\Big|\sum_{\mu=1}^n\Delta^\mu\nabla_\theta f^\mu\Big|^2 \leq \eta^2\,|\Delta|^2\,|\nabla_\theta f|^2 \leq \eta^2\,n\,|\Delta|^2\,\|\Theta\| = O(1)\,,
 \end{equation}
 %
-where $|\nabla_\theta f|^2 = \sum_\mu\Theta^{\mu\mu} = \mathrm{tr}\,\Theta$. So by the mean value theorem, $\theta(t)-\theta_0 = t\,\dot\theta(\bar t)$ for some $\bar t\in[0,t]$, and
+where $|\nabla_\theta f|^2 = \sum_\mu\Theta^{\mu\mu} = \mathrm{tr}\,\Theta$. So by the mean value theorem, $|\theta(t)-\theta_0| \leq t\,|\dot\theta(\bar t)|$ for some $\bar t\in[0,t]$, and
 %
 \begin{equation} \label{theta-bound}
     |\theta(t)-\theta_0| = O(1)\qquad\text{for any fixed }t\,.
