@@ -46,7 +46,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { injectAutoLabelsTree } from "./tex2mdx/autolabel.mjs";
 import { transformInputTree } from "./tex2mdx/texinput.mjs";
-import { frontMatterOrderIssues } from "./tex2mdx/util.mjs";
+import { frontMatterOrderIssues, ghSlug } from "./tex2mdx/util.mjs";
 import { lintFile as houseLintFile, trackedFiles } from "./house-lint.mjs";
 import { buildStatus } from "./build-status.mjs";
 import { loadSchedule, ScheduleError } from "./schedule.mjs";
@@ -1061,7 +1061,6 @@ await Promise.all(Array.from({ length: Math.min(JOBS, slugs.length) }, worker));
 let moduleCount = null;
 // ---------------------------- index.json -----------------------------------
 if (!failed) {
-  const ghSlug = (t) => t.toLowerCase().trim().replace(/[^\w\s-]/g, "").replace(/\s+/g, "-").replace(/-+/g, "-").replace(/^-|-$/g, "");
   const entries = [];
   // index reflects every built module, not just the ones this run touched
   const allSlugs = readdirSync(MODULES).filter((f) => f.endsWith(".mdx")).map((f) => f.replace(/\.mdx$/, ""));
@@ -1078,7 +1077,7 @@ if (!failed) {
     if (!sc) continue;
     const headings = [];
     for (const hm of m[2].matchAll(/^(#{2,3}) (.+)$/gm)) {
-      const text = hm[2].replace(/\*\*|\*/g, "").trim();
+      const text = hm[2].replace(/\*\*|\*/g, "").replace(/\[([^\]]*)\]\([^)]*\)/g, "$1").trim(); // a link keeps only its words
       headings.push({ level: hm[1].length, text, slug: ghSlug(text) });
     }
     entries.push({
