@@ -91,7 +91,7 @@ Equation~\eqref{eq:unroll-formula} looks like a sum over training steps and, for
   \]
   with initial condition $\tfrac{\partial w_0}{\partial \beta_i} = 0$. Compute the Jacobian $J_t$ explicitly in terms of the mini-batch Hessian $\widehat{H}_t$ which leads to \eqref{eq:step-jacobian}.
   \item Solve the recursion by ``unrolling'' it (i.e.\ by substituting repeatedly and using \eqref{eq:chained-jacobian}) to obtain \eqref{eq:unroll-formula}.
-  \item \textbf{(Preconditioned SGD.)} Suppose instead that the optimizer uses a preconditioner $P_t \succ 0$:
+  \item \textbf{(Preconditioned SGD.)} Suppose instead that the optimizer uses a preconditioner $P_t \succ 0$, which we treat as fixed (independent of $w_t$ and $\beta$):
   \begin{equation}\label{eq:precond-update}
     w_{t+1}(\beta) \;=\; w_t(\beta) \;-\; \frac{\eta_t}{b}\,P_t\sum_{i\in B_t}\beta_i\,\nabla_w L(w_t(\beta),z_i).
   \end{equation}
