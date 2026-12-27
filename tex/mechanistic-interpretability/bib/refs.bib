@@ -180,6 +180,18 @@
   file = {/Users/julianschulz/Zotero/storage/54V84FT4/Candes et al. - 2004 - Robust Uncertainty Principles Exact Signal Reconstruction from Highly Incomplete Frequency Informat.pdf;/Users/julianschulz/Zotero/storage/L3VYAD83/0409186.html}
 }
 
+@misc{candes2005,
+  title = {Decoding by {{Linear Programming}}},
+  author = {Candes, Emmanuel and Tao, Terence},
+  year = 2005,
+  month = feb,
+  number = {arXiv:math/0502327},
+  eprint = {math/0502327},
+  publisher = {arXiv},
+  url = {http://arxiv.org/abs/math/0502327},
+  archiveprefix = {arXiv}
+}
+
 @article{chan2023,
   title = {Natural {{Abstractions}}: {{Key Claims}}, {{Theorems}}, and {{Critiques}} --- {{AI Alignment Forum}}},
   shorttitle = {Natural {{Abstractions}}},
@@ -285,6 +297,8 @@
   title = {{{NOT ALL LANGUAGE MODEL FEATURES ARE ONE-DIMENSIONALLY LINEAR}}},
   author = {Engels, Joshua and Michaud, Eric J and Liao, Isaac and Gurnee, Wes and Tegmark, Max},
   year = 2025,
+  journal = {International Conference on Learning Representations (ICLR)},
+  url = {https://arxiv.org/abs/2405.14860},
   abstract = {Recent work has proposed that language models perform computation by manipulating one-dimensional representations of concepts (``features'') in activation space. In contrast, we explore whether some language model representations may be inherently multi-dimensional. We begin by developing a rigorous definition of irreducible multi-dimensional features based on whether they can be decomposed into either independent or non-co-occurring lower-dimensional features. Motivated by these definitions, we design a scalable method that uses sparse autoencoders to automatically find multi-dimensional features in GPT-2 and Mistral 7B. These auto-discovered features include strikingly interpretable examples, e.g. circular features representing days of the week and months of the year. We identify tasks where these exact circles are used to solve computational problems involving modular arithmetic in days of the week and months of the year. Next, we provide evidence that these circular features are indeed the fundamental unit of computation in these tasks with intervention experiments on Mistral 7B and Llama 3 8B, and we examine the continuity of the days of the week feature in Mistral 7B. Overall, our work argues that understanding multi-dimensional features is necessary to mechanistically decompose some model behaviors.},
   langid = {english},
   file = {/Users/julianschulz/Zotero/storage/IYSTKBSQ/Engels et al. - 2025 - NOT ALL LANGUAGE MODEL FEATURES ARE ONE-DIMENSIONALLY LINEAR.pdf}
@@ -338,7 +352,9 @@
   title = {Extensions of {{Lipschitz}} Mappings into a {{Hilbert}} Space},
   author = {Johnson, William B. and Lindenstrauss, Joram},
   year = 1984,
-  publisher = {Contemporary Mathematics},
+  journal = {Contemporary Mathematics},
+  volume = {26},
+  url = {https://doi.org/10.1090/conm/026/737400},
   file = {/Users/julianschulz/Zotero/storage/VBPH6FQH/johnson1984.html}
 }
 
@@ -556,6 +572,8 @@
   title = {The {{Linear Representation Hypothesis}} and the {{Geometry}} of {{Large Language Models}}},
   author = {Park, Kiho and Choe, Yo Joong and Veitch, Victor},
   year = 2024,
+  journal = {Proceedings of the 41st International Conference on Machine Learning},
+  url = {https://arxiv.org/abs/2311.03658},
   month = jul,
   abstract = {Informally, the ``linear representation hypothesis'' is the idea that high-level concepts are represented linearly as directions in some representation space. In this paper, we address two closely related questions: What does ``linear representation'' actually mean? And, how do we make sense of geometric notions (e.g., cosine similarity and projection) in the representation space? To answer these, we use the language of counterfactuals to give two formalizations of linear representation, one in the output (word) representation space, and one in the input (context) space. We then prove that these connect to linear probing and model steering, respectively. To make sense of geometric notions, we use the formalization to identify a particular (non-Euclidean) inner product that respects language structure in a sense we make precise. Using this causal inner product, we show how to unify all notions of linear representation. In particular, this allows the construction of probes and steering vectors using counterfactual pairs. Experiments with LLaMA2 demonstrate the existence of linear representations of concepts, the connection to interpretation and control, and the fundamental role of the choice of inner product. Code is available at github.com/KihoPark/linear rep geometry.},
   langid = {english},
@@ -567,6 +585,8 @@
   author = {Rajamanoharan, Senthooran and Conmy, Arthur and Smith, Lewis and Lieberum, Tom and Varma, Vikrant and Kram{\'a}r, J{\'a}nos and Shah, Rohin and Nanda, Neel},
   year = 2024,
   month = apr,
+  journal = {arXiv:2404.16014},
+  url = {https://arxiv.org/abs/2404.16014},
   langid = {english},
   file = {/Users/julianschulz/Zotero/storage/QMNKXCTX/Rajamanoharan et al. - 2024 - Improving Dictionary Learning with Gated Sparse Autoencoders.pdf}
 }
@@ -616,7 +636,7 @@
 
 @misc{templeton2024,
   title = {Scaling {{Monosemanticity}}: {{Extracting Interpretable Features}} from {{Claude}} 3 {{Sonnet}}},
-  author = {Templeton, Adly and Conerly, Tom and Marcus, Jonathan and Clark, Jack and Shlegeris, Yan and Bricken, Trenton and O'Gara, Aidan and Ameisen, Emmanuel and Jermyn, Adam and Zhang, Baobao and Olah, Chris and McCandlish, Sam},
+  author = {Templeton, Adly and Conerly, Tom and Marcus, Jonathan and Lindsey, Jack and Bricken, Trenton and Chen, Brian and Pearce, Adam and Citro, Craig and Ameisen, Emmanuel and Jones, Andy and Cunningham, Hoagy and Turner, Nicholas L. and McDougall, Callum and MacDiarmid, Monte and Tamkin, Alex and Durmus, Esin and Hume, Tristan and Mosconi, Francesco and Freeman, C. Daniel and Sumers, Theodore R. and Rees, Edward and Batson, Joshua and Jermyn, Adam and Carter, Shan and Olah, Chris and Henighan, Tom},
   year = 2024,
   month = may,
   journal = {Transformer Circuits Thread},
