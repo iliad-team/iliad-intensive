@@ -708,7 +708,7 @@ so the bound of \cref{prob:concrete_bound} is attained with equality. No bound i
 % The dependence on $\delta$ is \emph{only} through $\log(1/\delta)$: halving $\delta$ (doubling precision) costs a constant $\frac{\log 2}{1-\gamma} \approx \frac{0.7}{1-\gamma}$ extra iterations, regardless of how small $\delta$ already is. This is geometric convergence: each iteration buys a fixed multiplicative improvement in the error. The expensive part of the bound is the $\frac{1}{1-\gamma}$ prefactor --- the \textbf{effective horizon} --- which blows up as $\gamma \to 1$. So the true cost driver is $\gamma$ near $1$, not $\delta$ near $0$.
 
 \begin{remark}
-Combining \cref{prob:a_posteriori_bound,prob:a_priori_bound,prob:concrete_bound} gives a chain of progressively weaker but increasingly upfront-computable bounds:
+Combining \cref{prob:a_posteriori_bound,prob:a_priori_bound,prob:a_posteriori_tighter,prob:concrete_bound} gives a chain of progressively weaker but increasingly upfront-computable bounds:
 \end{remark}
 
 \begin{callout}[note]
