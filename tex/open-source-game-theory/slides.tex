@@ -170,7 +170,7 @@
 			\item \textbf{$\varepsilon$-grounded FairBot:} with small probability $\varepsilon$, cooperate \emph{unconditionally} (``ground out''); with probability $1-\varepsilon$, \emph{run the opponent's program} on your own code and \emph{copy} its action.
 			\item \textbf{Why it terminates:} each level of mutual simulation grounds out with probability $\varepsilon$, so the recursion halts with probability $1$ -- no infinite regress (contrast the naive ``run each other'' that hangs).
 			\item Two $\varepsilon$-grounded FairBots (almost always) cooperate, and this is a \textbf{Nash equilibrium} of the program game. It is \textbf{robust}: programs that \emph{behave} the same are treated the same (unlike syntactic proof-based bots).
-			\item (The $\varepsilon$-grounded $\pi$Bot and its generalisations, arXiv:2412.14570, prove folk theorems for such simulation-based equilibria.)
+			\item (Generalisations of the $\varepsilon$-grounded $\pi$Bot, arXiv:2412.14570, give a folk theorem for such simulation-based equilibria if the programs share a source of randomness.)
 		\end{itemize}
 		}
 	\end{block}
