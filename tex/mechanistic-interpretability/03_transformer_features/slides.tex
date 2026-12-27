@@ -752,11 +752,11 @@ $\ell_1$ minimization finds the sparse solution; $\ell_2$ minimization does not.
 Hard threshold $\theta$: features are either fully on or off.
 Sparsity penalty approximates L0 --- no shrinkage on active features.
 
-\source{rajamanoharan2024}
+\source{rajamanoharan2024a,ameisen2025}
 
 \note{
 \begin{itemize}
-\item A third approach to feature shrinkage, also from the gated SAE paper
+\item A third approach to feature shrinkage, from a follow-up to the gated SAE paper
 \item Hard threshold $\theta$: if pre-activation is above $\theta$, it passes through at true value; if below, hard-zeroed
 \item The sparsity penalty $\tanh(c \cdot \|w\| \cdot a)$ approximates counting active features (L0 proxy) for large $c$
 \item Once a feature is clearly active, $\tanh$ saturates to 1 and gradient vanishes --- no pressure to shrink magnitude
