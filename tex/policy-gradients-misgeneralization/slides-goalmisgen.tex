@@ -107,7 +107,7 @@ Removing the reward from picking up shards makes the task very hard to learn.
   R^\Phi(s,a,s') = R(s,a,s') + \gamma\,\Phi(s') - \Phi(s).
 \]
 \pause
-Over a trajectory the $\Phi$ terms \textbf{telescope}: total return changes only by a constant $-\Phi(s_0)$, so the ordering over policies (and the optimum) is unchanged. It is the \emph{only} shaping with this guarantee.
+Over an infinite trajectory the $\Phi$ terms \textbf{telescope}: total return changes only by a constant $-\Phi(s_0)$, so the ordering over policies (and the optimum) is unchanged. It is the \emph{only} shaping with this guarantee.
 \pause
 \vfill
 Here $\Phi(s) = 0.5$ while holding shards. A pickup advances $+\gamma\Phi$; a floor-drop gives it back. A \textbf{pickup-then-drop cycle nets exactly zero}: the loophole is closed, while also encouraging the agent
