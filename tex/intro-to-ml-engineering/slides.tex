@@ -1395,7 +1395,7 @@ J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\!\left[ R(\tau) \right] = \int p_\
 \[
 p_\theta(\tau) = p(s_0) \prod_{t=0}^{T-1} \pi_\theta(a_t \mid s_t)\, p(s_{t+1} \mid s_t, a_t)
 \]
-The middle term, the environment dynamics, is unknown and non-differentiable.
+The last term, the environment dynamics, is unknown and non-differentiable.
 \end{frame}
 
 \begin{frame}{Policy Gradient: The Log-Derivative Trick}
