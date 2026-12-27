@@ -1504,7 +1504,7 @@ The following exercise shows that singularity of the Fisher information matrix i
     Let $\Psi : \W \to \D$ be a parameter--distribution map with densities
     $p(y \mid x, w)$. Assume that $p(y \mid x, w) > 0$ for all
     $y \in \Y$, $x \in \X$, $w \in \W$, that $w \mapsto p(y \mid x, w)$
-    is differentiable, and that $q(x) > 0$ for all $x \in \X$.
+    is differentiable, with a gradient that is continuous in $(x, y)$, and that $q(x) > 0$ for all $x \in \X$.
 \begin{enumerate}
     \item \label{ex:fim-degeneracy:a}
         Show that for any unit vector $v \in \R^d$,
@@ -3284,7 +3284,7 @@ The dimensionality of the space of degenerate directions is therefore
         such that $\hat{v}^\top I(w)\, \hat{v} = 0$. By part~(a) (taking
         $\hat{v}$ to be a unit vector without loss of generality),
         $\E[s_{\hat{v}}^2] = 0$. Since $s_{\hat{v}}^2 \geq 0$ and
-        $q(x) > 0$ and $p(y \mid x, w) > 0$, this implies
+        $q(x) > 0$ and $p(y \mid x, w) > 0$, this implies, by continuity,
         $s_{\hat{v}}(x,y,w) = 0$ for all $x \in \X$ and $y \in \Y$.
         By \cref{ex:score-properties:c}, $D_{\hat{v}} \Psi(w) = 0$.
 
