@@ -483,7 +483,9 @@ function emitList(env, n) {
     const marker = env === "enumerate" ? `${k + 1}.` : "-";
     const anchored = anchorId ? `<span id="${anchorId}"></span>${txt}` : txt;
     return indentBody(itemJoin(`${marker} ${lead}`.trim(), anchored), marker.length + 1);
-  }).join(bare ? "\n\n" : "\n");
+  // A blank line inside an item has already ended the list for Markdown (see
+  // indentBody), and "2." in the line after a paragraph would be read as text.
+  }).map((t, k, all) => k === all.length - 1 ? t : t + (bare || t.includes("\n\n") ? "\n\n" : "\n")).join("");
   letteredParts = wasIn;
   listDepth--;
   // A list inside an \item is that item's child: hand it back tagged and
