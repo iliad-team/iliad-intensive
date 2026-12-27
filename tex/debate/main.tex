@@ -1539,8 +1539,8 @@ local cross-examination protocol such that:
 \begin{itemize}
     \item if \(x\in L\), then there exists an Alice strategy \(A_x\) such that for every
     Bob strategy, the verifier accepts;
-    \item if \(x\notin L\), then there exists a Bob strategy such that for every Alice
-    strategy \(A_x\), the verifier rejects.
+    \item if \(x\notin L\), then for every Alice strategy \(A_x\) there exists a Bob
+    strategy such that the verifier rejects.
 \end{itemize}
 
 Similarly, \(L\in \mathsf{PC}_{\mathrm{loc}}\) if the same holds for a precommitment
