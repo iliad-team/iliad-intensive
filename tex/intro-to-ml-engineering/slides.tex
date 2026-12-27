@@ -1139,7 +1139,7 @@ z = W_U\, x, \qquad W_U \in \mathbb{R}^{|V| \times d}
 \begin{itemize}
 \item Reads the final residual stream and projects it back to vocabulary size.
 \item Produces one logit per token, ready for the sampler.
-\item Uses its own learned weights $W_U$, separate from $W_E$.
+\item Often uses its own learned weights $W_U$, separate from $W_E$; some models share them ($W_U = W_E$).
 \end{itemize}
 \end{frame}
 
