@@ -61,7 +61,7 @@ Central to computing the data weight gradient is the Jacobian of one SGD step wi
 \end{equation}
 where $\widehat{H}_t := \tfrac{1}{b}\sum_{i\in B_t}\nabla_w^2 L(w_t,z_i)$ is the mini-batch Hessian at step $t$. The Jacobian of the map from step $t$ to step $t'$ is the ordered product
 \begin{equation}\label{eq:chained-jacobian}
-  J_{t:t'} \;:=\; J_{t'-1}\,J_{t'-2}\cdots J_{t} \;=\; \prod_{s=t}^{t'-1} J_s \qquad (t < t').
+  J_{t:t'} \;:=\; J_{t'-1}\,J_{t'-2}\cdots J_{t} \;=\; \prod_{s=t}^{t'-1} J_s \qquad (t < t'), \qquad J_{t:t} := I.
 \end{equation}
 Similarly, the direct effect of $\beta_i$ at step $t$ (when $i\in B_t$) is the per-example gradient:
 \begin{equation}\label{eq:direct-effect}
