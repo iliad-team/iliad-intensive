@@ -227,7 +227,7 @@ An \textbf{environment} $\nu : \cH \times \cA \to \Delta \cE$ maps each history-
     \item the environment samples $e_t \sim \nu(\cdot \mid \aes_{<t} a_t)$.
 \end{itemize}
 We write $\nu(\aes_{i:j}) := \prod_{k=i}^j \nu(e_k \mid \aes_{<k} a_k)$.
-This satisfies the chain rule: $\nu(\aes_{i:j}) = \nu(\aes_{i:j-1}) \cdot \nu(e_j \mid \aes_{i:j-1} a_j)$ or in the form we will usually use, $\nu(\aes_{1:t}) = \nu(\aes_{<t}) \cdot \nu(e_t \mid \aes_{<t} a_t)$.
+This satisfies the chain rule: $\nu(\aes_{i:j}) = \nu(\aes_{i:j-1}) \cdot \nu(e_j \mid \aes_{<j} a_j)$ or in the form we will usually use, $\nu(\aes_{1:t}) = \nu(\aes_{<t}) \cdot \nu(e_t \mid \aes_{<t} a_t)$.
 An environment is \textbf{deterministic} if $\nu(e_t \mid \aes_{<t} a_t) \in \{0,1\}$ for all $e_t, \aes_{<t}, a_t$ (each percept is produced with certainty).
 We denote the true (unknown) environment by $\mu$.
 \end{definition}
