@@ -199,7 +199,7 @@ The price is computational: REPLAY requires $O(T\log T)$ training-equivalent ste
 
 \subsection{Long Exercise: From unrolling to influence functions}\label{subsec:unroll-to-if}
 
-The unrolling formula \eqref{eq:unroll-formula} and the influence function \eqref{eq:if-pbrf} appear to be very different objects: one is a sum over training steps of Jacobian-propagated gradients, the other is a single inverse-Hessian-times-gradient computation at the endpoint. The following exercise shows that, in the right limit, unrolling converges to the classical influence function. The key observation, due to \citet{mlodozeniec2025distributional}, is that the joint process $(w_t, r_t)$, where $r_t := \partial w_t/\partial\varepsilon\big|_{\varepsilon=0}$ is the unrolling response, forms a \emph{Markov chain}, and its limiting behavior can be analyzed with standard stochastic-approximation tools. This yields a convergence result that requires only that SGD reaches a local minimum, \emph{not} that the loss is convex.
+The unrolling formula \eqref{eq:unroll-formula} and the influence function \eqref{eq:if-pbrf} appear to be very different objects: one is a sum over training steps of Jacobian-propagated gradients, the other is a single inverse-Hessian-times-gradient computation at the endpoint. The following exercise shows that, in the right limit, unrolling converges to the classical influence function. The key observation, due to \citet{mlodozeniec2025distributional}, is that the joint process $(w_t, r_t)$, where $r_t := \partial w_t/\partial\varepsilon\big|_{\varepsilon=0}$ is the unrolling response, forms a \emph{Markov chain}, and its limiting behavior can be analyzed with standard stochastic-approximation tools. This yields a convergence result that requires that SGD reaches a local minimum (and some regularity there), \emph{not} that the loss is convex.
 
 \begin{exercise}[Convergence of unrolling to influence functions]\label{ex:unroll-to-if}
 Consider the SGD update with an interpolated loss that downweights example $z_k$ by $\varepsilon$:
@@ -231,7 +231,7 @@ so $\varepsilon = 0$ is the original training run and $\varepsilon = 1/n$ corres
     \item[ii.] Show that the component of $r(t)$ in the \emph{null space} of $H$ grows linearly: if $P_0$ is the projector onto $\ker(H)$, then $P_0\,r(t) = P_0\,r(0) + t\,P_0\nabla_w L(w^*,z_k)$. Why does this component not converge? Under what condition on $\nabla_w L(w^*,z_k)$ does this runaway term vanish?
   \end{enumerate}
 
-  The full result (\citet{mlodozeniec2025distributional}, Theorem~2) is: on the set of SGD trajectories that converge to a local minimum, $r_t \to r_{\mathrm{IF}} + r_{\mathrm{NS}}$ almost surely, where $r_{\mathrm{NS}} \in \ker(H)$. The influence function is the limiting response, up to a component in the flat directions of the loss.
+  The full result (\citet{mlodozeniec2025distributional}, Theorem~2) is: under regularity assumptions, and if the condition from ii.\ holds at every local minimum, then on the set of SGD trajectories that converge to a local minimum, $r_t \to r_{\mathrm{IF}} + r_{\mathrm{NS}}$ almost surely, where $r_{\mathrm{NS}} \in \ker(H)$. The influence function is the limiting response, up to a component in the flat directions of the loss.
 \end{enumerate}
 \end{exercise}
 
