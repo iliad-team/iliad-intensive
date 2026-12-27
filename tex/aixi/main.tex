@@ -73,7 +73,7 @@
     \item Formalize the agent-environment interaction, value functions, and the Bayes-optimal policy that defines AIXI.
     \item Derive the explicit expectimax form of AIXI.
     \item Prove on-policy value convergence and that AIXI cannot be fooled in deterministic environments.
-    \item Prove the self-optimizing property via likelihood-ratio martingales and change of measure.
+    \item Prove the self-optimizing property via likelihood-ratio supermartingales and change of measure.
   \end{itemize}
 \end{learningoutcomes}
 
@@ -1443,7 +1443,7 @@ With the Solomonoff prior, $w_\mu = 2^{-K(\mu)}$ may be astronomically small. Th
 We now prove: if \emph{any} policy can learn to act optimally, $\pi_\xi^*$ also learns. We restrict to finite $\cM = \{\nu_1, \ldots, \nu_N\}$ where each $\nu_i$ is a proper probability measure.
 
 %===================================
-\section{Likelihood Ratios Are Martingales}\label{prob:supermartingale}
+\section{Likelihood Ratios Are Supermartingales}\label{prob:supermartingale}
 
 The following definition and theorem state the main goal of \crefrange{prob:supermartingale}{prob:selfopt}.
 
@@ -1472,7 +1472,7 @@ If equality holds, it is a $\mu^\pi$-\textbf{martingale}.
 \textbf{Intuition.}
 A supermartingale is a quantity whose expected future value, given the present, is no larger than its current value: it cannot ``drift upward on average.'' A martingale is the equality case: expected future value equals current value.
 The key example is the \textbf{likelihood ratio} $X_{\nu,t}(\aes_{1:t}) := \nu(\aes_{1:t})/\mu(\aes_{1:t})$: how much more (or less) likely the observed history is under $\nu$ than under the true environment $\mu$.
-Under $\mu$, this ratio is a martingale: the true environment does not, on average, favour any alternative $\nu$ over itself.
+Under $\mu$, this ratio is a supermartingale: the true environment does not, on average, favour any alternative $\nu$ over itself.
 Non-negativity plus the (super)martingale structure forces $X_{\nu,t}$ to converge (by Doob's theorem below), which is the engine behind the self-optimizing proof: it lets us separate environments that remain plausible ($X_{\nu,\infty} > 0$) from those that are eventually ruled out ($X_{\nu,\infty} = 0$), and handle each case differently in \cref{prob:selfopt}.
 
 \begin{fact}[Doob's supermartingale convergence]\label{fact:doob}
@@ -1492,11 +1492,11 @@ $X_{\nu,t}$ is a \emph{function} of the history $\aes_{1:t}$, not a number: diff
 \begin{exercise}
 \label{prob:martingale}
 \difficulty{15}
-Show that $X_{\nu,t}$ is a $\mu^\pi$-martingale: $\Ex_{\mu^\pi}[X_{\nu,t} \mid \aes_{<t}] = X_{\nu,t-1}$.
+Show that $X_{\nu,t}$ is a $\mu^\pi$-supermartingale: $\Ex_{\mu^\pi}[X_{\nu,t} \mid \aes_{<t}] \leq X_{\nu,t-1}$.
 
 
 \begin{hint}
-Write $X_{\nu,t}(\aes_{1:t}) = X_{\nu,t-1}(\aes_{<t}) \cdot \nu(e_t \mid \aes_{<t} a_t)/\mu(e_t \mid \aes_{<t} a_t)$. Sum over $a_t, e_t$; $\mu$ cancels, leaving $\sum_{e_t} \nu(e_t \mid \aes_{<t} a_t) = 1$.
+Write $X_{\nu,t}(\aes_{1:t}) = X_{\nu,t-1}(\aes_{<t}) \cdot \nu(e_t \mid \aes_{<t} a_t)/\mu(e_t \mid \aes_{<t} a_t)$. Sum over $a_t, e_t$; $\mu$ cancels where it is positive, leaving at most $\sum_{e_t} \nu(e_t \mid \aes_{<t} a_t) = 1$.
 \end{hint}
 \end{exercise}
 
@@ -1512,13 +1512,13 @@ using the chain rule (\cref{prob:chain_rule}) for both $\nu$ and $\mu$. Now take
     \Ex_{\mu^\pi}[X_{\nu,t} \mid \aes_{<t}]
     ~&=~ X_{\nu,t-1} \cdot \Ex_{\mu^\pi}\!\left[\frac{\nu(e_t \mid \aes_{<t} a_t)}{\mu(e_t \mid \aes_{<t} a_t)} ~\Big|~ \aes_{<t}\right] \\
     ~&=~ X_{\nu,t-1} \sum_{a_t \in \cA} \pi(a_t \mid \aes_{<t}) \sum_{e_t \in \cE} \mu(e_t \mid \aes_{<t} a_t) \cdot \frac{\nu(e_t \mid \aes_{<t} a_t)}{\mu(e_t \mid \aes_{<t} a_t)} \\
-    ~&=~ X_{\nu,t-1} \sum_{a_t} \pi(a_t \mid \aes_{<t}) \sum_{e_t} \nu(e_t \mid \aes_{<t} a_t).
+    ~&\leq~ X_{\nu,t-1} \sum_{a_t} \pi(a_t \mid \aes_{<t}) \sum_{e_t} \nu(e_t \mid \aes_{<t} a_t).
 \end{align*}
-In the last step, $\mu(e_t \mid \aes_{<t} a_t)$ cancels. Since $\nu$ is a probability measure, $\sum_{e_t} \nu(e_t \mid \aes_{<t} a_t) = 1$ for every $\aes_{<t}, a_t$; and $\sum_{a_t} \pi(a_t \mid \aes_{<t}) = 1$. Therefore:
+In the last step, $\mu(e_t \mid \aes_{<t} a_t)$ cancels wherever it is positive. Percepts that $\mu$ rules out add nothing on the left, but may add something on the right. Since $\nu$ is a probability measure, $\sum_{e_t} \nu(e_t \mid \aes_{<t} a_t) = 1$ for every $\aes_{<t}, a_t$; and $\sum_{a_t} \pi(a_t \mid \aes_{<t}) = 1$. Therefore:
 \[
-    \Ex_{\mu^\pi}[X_{\nu,t} \mid \aes_{<t}] ~=~ X_{\nu,t-1} \cdot 1 \cdot 1 ~=~ X_{\nu,t-1}.
+    \Ex_{\mu^\pi}[X_{\nu,t} \mid \aes_{<t}] ~\leq~ X_{\nu,t-1} \cdot 1 \cdot 1 ~=~ X_{\nu,t-1}.
 \]
-Since $X_{\nu,t} \geq 0$ (a ratio of non-negative quantities), $(X_{\nu,t})_{t \geq 0}$ is a non-negative $\mu^\pi$-martingale, in particular, a non-negative $\mu^\pi$-supermartingale.
+Since $X_{\nu,t} \geq 0$ (a ratio of non-negative quantities), $(X_{\nu,t})_{t \geq 0}$ is a non-negative $\mu^\pi$-supermartingale (a martingale if $\mu$ gives positive probability to every percept that $\nu$ does).
 \end{solution}
 
 \begin{exercise}
