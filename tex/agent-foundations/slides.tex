@@ -347,7 +347,7 @@
 	\begin{block}{The problem of self-trust}
 		{\tiny
 		\begin{itemize}
-			\item When $A_1$ and $A_0$ use the \textit{same} proof system $L$, (2.4) becomes $\;L \vdash \forall \phi : (\Box \phi \to \phi)$: ``whatever I can prove is true'' -- $L$ vouching for its own proofs
+			\item When $A_1$ and $A_0$ use the \textit{same} proof system $L$, (2.4) becomes $\;\forall \phi : L \vdash (\Box \phi \to \phi)$: ``whatever I can prove is true'' -- $L$ vouching for its own proofs
 			\item This conflates two distinct things. $L \vdash P$ means a concrete proof of $P$ is in hand. $\Box P$ is the \textit{internal} statement ``a proof of $P$ exists'', which $L$ can establish abstractly (e.g.\ by reasoning about a proof-search program) \textit{without exhibiting} any such proof
 			\item \textbf{Löb's theorem.} For any statement $C$: if $L \vdash \Box C \to C$, then $L \vdash C$. The only statements $L$ can vouch for in the abstract are ones it can already prove outright
 			\item E.g.\ self-trust would give $L \vdash \Box(2{+}2{=}5) \to (2{+}2{=}5)$, and Löb's theorem then forces $L \vdash 2{+}2{=}5$ -- impossible for a consistent $L$
