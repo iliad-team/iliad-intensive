@@ -2129,7 +2129,7 @@ The thermodynamic limit takes $n \to \infty$ and $P \to \infty$ with the overpar
 From here they construct the MSRJD integral exactly as in \cref{sec:MSRJD}; taking functional derivatives and averaging over the disorder (the dataset, the initialization, the batch selection, and the label noise) yields the correlation and response functions that are the main objects of study. We skip most of the details, but it is worth displaying the starting point --- the dynamical partition function for gradient flow, equal to one just as promised in \cref{sec:MSRJD}:
 \begin{equation}
 \begin{aligned}
-Z_{\mathrm{dyn}} = \int \mathcal{D} \hat{\boldsymbol{w}}(t)\, \prod_{i=1}^d \delta\bigg[-\partial_t{\hat{w}}_i(t) - \lambda \hat{w}_i(t)+j_i(t) \hspace{1.2in} & \\ - \sum_{\mu=1}^n s^\mu(t) \frac{x_i^\mu}{\sqrt{d}} \bigg( \sum_{k=1}^P \frac{x_k^\mu}{\sqrt{d}} \big( \hat{w}_k(t) - w^*_k \big) - \epsilon^\mu \bigg) \bigg] &= 1\,.
+Z_{\mathrm{dyn}} = \int \mathcal{D} \hat{\boldsymbol{w}}(t)\, \prod_{i=1}^P \delta\bigg[-\partial_t{\hat{w}}_i(t) - \lambda \hat{w}_i(t)+j_i(t) \hspace{1.2in} & \\ - \sum_{\mu=1}^n s^\mu(t) \frac{x_i^\mu}{\sqrt{P}} \bigg( \sum_{k=1}^P \frac{x_k^\mu}{\sqrt{P}} \big( \hat{w}_k(t) - w^*_k \big) - \epsilon^\mu \bigg) \bigg] &= 1\,.
 \end{aligned}
 \label{partition}
 \end{equation}
@@ -2137,7 +2137,7 @@ We want to highlight the general structure of this equation as a path integral o
 \begin{equation}
 \begin{aligned}
 Z_{\operatorname{d y n}}[\mathbf{j}, \tilde{\mathbf{j}}]=\Big\langle\int \mathcal{D}  \hat{\boldsymbol{w}}(t) \mathcal{D} {\tilde{\boldsymbol{w}}}(t) \exp\Big(S_{\operatorname{d y n}} &+\sum_{i=1}^P \int \tilde{j}_i(t) \hat{w}_i(t) d t \\
-&+\sum_{i=1}^n \int j_i(t) \tilde{w}_i(t) d t\Big)\Big\rangle,
+&+\sum_{i=1}^P \int j_i(t) \tilde{w}_i(t) d t\Big)\Big\rangle,
 \end{aligned}
 \end{equation}
 which is a very common object to see in statistical field theory!  In general $S_\text{dyn}$ will hold all of the microscopic details of the theory, and this is a unique case with a fairly tractable model.  In general we are not so lucky. The expectation value denoted by angled brackets is averaging over the input dataset $\{\mathbf{x}^\mu\}_{\mu=1}^{n}$, the initial condition $\hat{\boldsymbol{w}}(0)$, the stochastic sampling  $s_{\mu}(t)$, and the added label noise $\{\epsilon^\mu\}_{\mu=1}^{n}$. For comedic relief we also write their full dynamical function integrated over quenched disorder:
