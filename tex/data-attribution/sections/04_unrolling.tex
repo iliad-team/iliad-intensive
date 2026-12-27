@@ -255,7 +255,7 @@ with $\mathcal{G}_k(0) \ll s_k$ and time constant $\tau$. Mode $k$ transitions f
 \end{equation}
 with three terms:
 \begin{itemize}
-  \item $A$ and $B$ are skew-symmetric matrices describing how the perturbation \emph{rotates} the left/right singular bases. Their off-diagonal entries are $A_{jk} = B_{kj} = (y_p)_j(x_p)_k/(s_k - s_j)$ for $j \neq k$.
+  \item $A$ and $B$ are skew-symmetric matrices describing how the perturbation \emph{rotates} the left/right singular bases. With $Q = y_p x_p^\top$, their off-diagonal entries are $A_{jk} = (s_k Q_{jk} + s_j Q_{kj})/(s_k^2 - s_j^2)$ and $B_{jk} = -(s_j Q_{jk} + s_k Q_{kj})/(s_k^2 - s_j^2)$ for $j \neq k$.
   \item $\mathcal{G}'_\varepsilon(t) = \mathrm{diag}\bigl(g'_t(s_1)\,(y_p)_1(x_p)_1,\;\dots,\;g'_t(s_d)\,(y_p)_d(x_p)_d\bigr)$ encodes the change in mode strengths, where
   \begin{equation}\label{eq:dln-mode-sensitivity}
     g'_t(s_k) \;:=\; \frac{\partial\,\mathcal{G}_k(t)}{\partial s_k}
@@ -282,7 +282,7 @@ The influence on the loss of a test example $z_q = (x_q, y_q)$, with residual $r
 \end{exercise}
 
 \begin{remark}[General singular basis]\label{rem:dln-general}
-When $\Sigma_{xy} = USV^\top$ is not diagonal, the formulas above hold with all vectors expressed in the singular basis: replace $x_p$ by $V^\top x_p$, $y_p$ by $U^\top y_p$, $r_q$ by $U^\top r_q$, and $W(t)$ by $U^\top W(t) V$. The influence on $W$ itself becomes $\mathcal{I}_p(t) = U(A\mathcal{G}(t) + \mathcal{G}'_\varepsilon(t) + \mathcal{G}(t)B)V^\top$, with $A_{jk} = (U^\top y_p)_j(V^\top x_p)_k/(s_k - s_j)$. See \citet{lee2025stagewise} for the full derivation, including the degenerate case $s_j = s_k$.
+When $\Sigma_{xy} = USV^\top$ is not diagonal, the formulas above hold with all vectors expressed in the singular basis: replace $x_p$ by $V^\top x_p$, $y_p$ by $U^\top y_p$, $r_q$ by $U^\top r_q$, and $W(t)$ by $U^\top W(t) V$. The influence on $W$ itself becomes $\mathcal{I}_p(t) = U(A\mathcal{G}(t) + \mathcal{G}'_\varepsilon(t) + \mathcal{G}(t)B)V^\top$, with $A$ and $B$ as above for $Q = (U^\top y_p)(V^\top x_p)^\top$. See \citet{lee2025stagewise} for the full derivation, including the degenerate case $s_j = s_k$.
 \end{remark}
 
 \begin{remark}[The developmental view of attribution]\label{rem:developmental}
