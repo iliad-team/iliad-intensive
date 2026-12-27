@@ -1875,8 +1875,9 @@ Suppose the current query is \(q_t\), the current claimed answer is \(a_t\), and
 
     \item The protocol recurses on the selected subinstance
     \[
-    (q_{t+1}, a_{t+1}, p_{t+1}) := (q_{t,i^\star}, a_{t,i^\star}, p_{t,i^\star}).
+    (q_{t+1}, a_{t+1}, p_{t+1}) := (q_{t,i^\star}, a_{t,i^\star}, \bar p_{t,i^\star}),
     \]
+    where \(\bar p_{t,i^\star}\) is the marginal probability that \(a_{t,i^\star}\) is correct, under the joint distribution given by the estimator's conditional probabilities.
 \end{enumerate}
 \end{definition}
 
