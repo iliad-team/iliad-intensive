@@ -437,8 +437,8 @@ If the mean-field approx. is consistent, we'd better find
   Another connection to gradient descent, worth knowing: the
   \hl{Langevin equation}
   \[
-    \dot\theta = -\nabla_\theta L(\theta) + T^{1/2}\, d\xi
-    \qquad (\text{Gaussian noise, variance $T$})\,.  \pause
+    \dot\theta = -\nabla_\theta L(\theta) + (2T)^{1/2}\, d\xi
+    \qquad (\text{Gaussian noise, variance $2T$})\,.  \pause
   \]
   \begin{itemize}
     \item Starting from any sufficiently generic prior, at late training time ($t\to \infty$) this
