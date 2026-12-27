@@ -172,7 +172,7 @@ Since $\nabla\phi$ and $\nabla L_i$ both lie in the $\hat{\mathbf{v}}$ direction
 
 \emph{Limit $\lambda\to\infty$.} $\mathcal{I}_\lambda \to 0$: heavy damping kills all attribution, because the proximal penalty makes it too costly to move $w$ at all.
 
-The punchline: for this particular observable ($\phi = ab$, which is constant along the orbit), the pseudoinverse gives a clean, minimizer-independent answer and the damping only introduces a spurious dependence. But for an observable that \emph{does} vary along the orbit --- say $\phi(w) = a^2$ --- $\nabla\phi$ would have a component in the null direction $(a^*,-b^*)$, the $1/\lambda$ term would contribute, and the IF would \emph{diverge} as $\lambda\to 0$. In that case damping is not a nuisance but a necessity, and the choice of minimizer genuinely matters. This is the core tension of the proximity gap: it is a distortion for orbit-invariant queries, but a regularizer for orbit-dependent ones.
+The punchline: for this particular observable ($\phi = ab$, which is constant along the orbit), the pseudoinverse gives a clean, minimizer-independent answer and the damping only introduces a spurious dependence. But for an observable that \emph{does} vary along the orbit --- say $\phi(w) = a^2$ --- $\nabla\phi$ has a component in the null direction $(a^*,-b^*)$. The $1/\lambda$ term still does not contribute, because $\nabla L_i$ has no component there, so the IF stays finite. But its limit as $\lambda\to 0$, $2\bar z(z_i-\bar z)/(n\|\mathbf{v}\|^2)$, depends on $(a^*,b^*)$: here the choice of minimizer genuinely matters, even without damping.
 
 \end{solution}
 
