@@ -2846,7 +2846,7 @@ Stacking the feature vectors of the training inputs into the $n\times P$ \emph{f
     \Psi^\mu{}_i := \psi_i(x^\mu)\,, \label{app-Psi}
 \end{equation}
 %
-the training predictions are $f = \Psi\theta$. Note that $\Psi^\mu{}_i = \pd f^\mu/\pd\theta^i$: the feature matrix is precisely the Jacobian $J$ of \cref{sec:features}, which for a linear model is a constant. Linear regression is the special case $\psi(x) = x$, $\Psi = X$, and \emph{everything} in \cref{app:linreg} goes through verbatim with $X$ replaced by $\Psi$: the normal equations are $\Psi^T\Psi\,\theta = \Psi^TY$; if $P\leq n$ and $\Psi$ has full column rank, the unique minimizer is $\theta_* = (\Psi^T\Psi)^{-1}\Psi^TY$; and if $P>n$ there are infinitely many interpolants.
+the training predictions are $f = \Psi\theta$. Note that $\Psi^\mu{}_i = \pd f^\mu/\pd\theta^i$: the feature matrix is precisely the Jacobian $J$ of \cref{sec:features}, which for a linear model is a constant. Linear regression is the special case $\psi(x) = x$, $\Psi = X$, and \emph{everything} in \cref{app:linreg} goes through verbatim with $X$ replaced by $\Psi$: the normal equations are $\Psi^T\Psi\,\theta = \Psi^TY$; if $P\leq n$ and $\Psi$ has full column rank, the unique minimizer is $\theta_* = (\Psi^T\Psi)^{-1}\Psi^TY$; and if $P>n$ and $\Psi$ has full row rank, there are infinitely many interpolants.
 
 \begin{figure}[ht]
   \centering
