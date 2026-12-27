@@ -60,11 +60,11 @@ def generate_word(L, p0=0.5):
 # ---------------------------------------------------------------------------
 
 # EXERCISE
-#EXERCISE 1: Produce the MSP for a L=50,000 sequence for three different input
+#EXERCISE 1: Produce the MSP for an L=50,000 sequence for three different input
 #probabilities
 
 #Note: The MSP must be a length-L array of length-3 arrays that each encode
-#latent distribution
+#a latent distribution
 # END EXERCISE
 # SOLUTION
 def msp_from_word(X, Y):
