@@ -154,7 +154,7 @@ Five exercises (full statements and worked solutions in \cref{sec:exercises}), g
 
 \begin{itemize}
 \item
-  \textbf{\Cref{ex:do-divergence}: The do-divergence theorem} (difficulty 2/5, importance 4/5). Formalizes optimization as outcome concentration and proves that how far an agent can steer outcomes (a KL divergence from the unsteered baseline) is bounded by the mutual information between its observations and actions. The single-step backbone of the Touchette-Lloyd picture.
+  \textbf{\Cref{ex:do-divergence}: The do-divergence theorem} (difficulty 2/5, importance 4/5). Formalizes optimization as outcome concentration and proves that how far an agent can steer outcomes (a KL divergence from the blind baseline) is bounded by the mutual information between its observations and actions. The single-step backbone of the Touchette-Lloyd picture.
 \item
   \textbf{\Cref{ex:channel-additivity}: Channel additivity} (difficulty 3/5, importance 3/5). Optimal input distributions over independent channels: mutual information decomposes across channels, independence improves throughput, and an optimal policy need not coordinate across a modular environment (connecting modularity to tractable optimization).
 \end{itemize}
@@ -1032,7 +1032,7 @@ configuration, and the KL divergence between these distributions is $n \log 2$ (
 $n$ bits). The theorem therefore says that perfectly sorting $n$ molecules requires
 $\mathrm{MI}(A; O) \geq n$ bits: the demon must gather at least $n$ bits of
 information about the molecules to reduce the gas's entropy by $n$ bits.
-This illustrates the idea that any agent that steers a system into a narrow, unlikely region of outcome space (low entropy) must pay for this steering with mutual information. 
+This illustrates the idea that any agent that steers a system into a narrow region of outcome space (low entropy) that is unlikely under its blind baseline must pay for this steering with mutual information. 
 \end{remark}
 \end{exercise}
 
