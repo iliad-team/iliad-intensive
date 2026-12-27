@@ -1564,10 +1564,10 @@ Since $\cM$ is finite, $X_{\xi,t} = \sum_\nu w_\nu X_{\nu,t}$ is a finite sum of
 Let $A$ be a set of finite histories of length $m$. Show:
 
 \[
-    \nu^\pi[\aes_{1:m} \in A] ~=~ \Ex_{\mu^\pi}\big[X_{\nu,m} \cdot \llbracket \aes_{1:m} \in A \rrbracket\big].
+    \nu^\pi[\aes_{1:m} \in A] ~\geq~ \Ex_{\mu^\pi}\big[X_{\nu,m} \cdot \llbracket \aes_{1:m} \in A \rrbracket\big].
 \]
 \begin{hint}
-Use \cref{prob:factorization} to show $\nu^\pi/\mu^\pi = \nu/\mu = X_{\nu,m}$.
+Use \cref{prob:factorization} to show $\nu^\pi/\mu^\pi = \nu/\mu = X_{\nu,m}$ wherever $\mu^\pi > 0$.
 \end{hint}
 \end{exercise}
 
@@ -1580,30 +1580,30 @@ For any history $\aes'_{1:m}$ with $\mu^\pi(\aes'_{1:m}) > 0$, the policy factor
     ~=~ \frac{\nu(\aes'_{1:m})}{\mu(\aes'_{1:m})} \cdot \mu^\pi(\aes'_{1:m}) \\
     ~&=~ X_{\nu,m}(\aes'_{1:m}) \cdot \mu^\pi(\aes'_{1:m}).
 \end{align*}
-For histories with $\mu^\pi(\aes'_{1:m}) = 0$: since $\mu^\pi = \pi \cdot \mu$, some $\pi(a_k \mid \aes'_{<k}) = 0$, which forces $\nu^\pi(\aes'_{1:m}) = 0$ too (the same $\pi$-factor appears in $\nu^\pi = \pi \cdot \nu$). So both sides are zero.
+For histories with $\mu^\pi(\aes'_{1:m}) = 0$: they add nothing to the $\mu^\pi$-expectation, while $\nu^\pi(\aes'_{1:m}) \geq 0$ (it is positive if $\pi$ and $\nu$ allow a history that $\mu$ rules out).
 
 Summing over $\aes'_{1:m} \in A$:
 \begin{align*}
     \nu^\pi[\aes_{1:m} \in A]
     ~&=~ \sum_{\aes'_{1:m} \in A} \nu^\pi(\aes'_{1:m})
-    ~=~ \sum_{\aes'_{1:m} \in A} X_{\nu,m}(\aes'_{1:m}) \cdot \mu^\pi(\aes'_{1:m}) \\
+    ~\geq~ \sum_{\aes'_{1:m} \in A} X_{\nu,m}(\aes'_{1:m}) \cdot \mu^\pi(\aes'_{1:m}) \\
     ~&=~ \Ex_{\mu^\pi}\big[X_{\nu,m} \cdot \llbracket \aes_{1:m} \in A \rrbracket\big].
 \end{align*}
 \end{solution}
 
 \begin{exercise}
 \label{prob:cm_extension}
-\textup{(Given.)} The identity extends to infinite histories: for any event $A \subseteq (\cA \times \cE)^\infty$,
+\textup{(Given.)} The inequality extends to infinite histories: for any event $A \subseteq (\cA \times \cE)^\infty$,
 
 \[
-    \nu^\pi[A] ~=~ \Ex_{\mu^\pi}\big[X_{\nu,\infty} \cdot \llbracket \aes_{1:\infty} \in A \rrbracket\big].
+    \nu^\pi[A] ~\geq~ \Ex_{\mu^\pi}\big[X_{\nu,\infty} \cdot \llbracket \aes_{1:\infty} \in A \rrbracket\big].
 \]
-This says that $X_{\nu,\infty}$ plays the role of the Radon--Nikodym derivative $\mathrm{d}\nu^\pi/\mathrm{d}\mu^\pi$ on the space of infinite histories. The proof rests on two ingredients beyond the scope of this worksheet:
+If $\mu^\pi$ covers $\nu^\pi$ (\cref{def:covering}), equality holds, and $X_{\nu,\infty}$ is the Radon--Nikodym derivative $\mathrm{d}\nu^\pi/\mathrm{d}\mu^\pi$ on the space of infinite histories. The proof rests on two ingredients beyond the scope of this worksheet:
 \begin{itemize}
-    \item \textbf{$L^1$ martingale convergence} (closed martingale / L\'evy's upward theorem): since $\Ex_{\mu^\pi}[X_{\nu,t}] = 1$ for every $t$, the non-negative $\mu^\pi$-martingale $(X_{\nu,t})$ is uniformly integrable, so $X_{\nu,t} \to X_{\nu,\infty}$ in $L^1(\mu^\pi)$, not merely $\mu^\pi$-a.s. This lets us pass the $t\to\infty$ limit through the expectation.
-    \item \textbf{Uniqueness of measure extension} (Carath\'eodory / $\pi$--$\lambda$ theorem): both sides of the identity are finite measures on $(\cA\times\cE)^\infty$; the finite-history identity (\cref{prob:cm_finite}) shows they agree on all cylinder events $A = A_0 \times (\cA\times\cE)^\infty$, and cylinders generate the full event $\sigma$-algebra, so agreement extends uniquely to every event.
+    \item \textbf{Fatou's lemma}: if $A$ depends only on the first $m$ steps, then $\nu^\pi[A] \geq \Ex_{\mu^\pi}\big[X_{\nu,t} \cdot \llbracket \aes_{1:\infty} \in A \rrbracket\big]$ for every $t \geq m$ (\cref{prob:cm_finite}). Since $X_{\nu,t} \geq 0$, this inequality survives the limit $t\to\infty$.
+    \item \textbf{Extension from cylinder events} (monotone class theorem): both sides of the inequality are finite measures on $(\cA\times\cE)^\infty$; by the first ingredient it holds on all cylinder events $A = A_0 \times (\cA\times\cE)^\infty$, and cylinders generate the full event $\sigma$-algebra, so the inequality extends to every event.
 \end{itemize}
-We omit the proof and use this identity freely below.
+We omit the proof and use this inequality freely below.
 \end{exercise}
 
 \begin{exercise}[Markov inequality for change of measure]
@@ -1628,7 +1628,7 @@ Let $E_\varepsilon := E \cap \{X_{\nu,\infty} \geq \varepsilon\}$. On $E_\vareps
 Take $\mu^\pi$-expectations and apply \cref{prob:cm_extension}:
 \[
     \nu^\pi[E_\varepsilon]
-    ~=~ \Ex_{\mu^\pi}\big[X_{\nu,\infty} \cdot \llbracket \aes_{1:\infty} \in E_\varepsilon \rrbracket\big]
+    ~\geq~ \Ex_{\mu^\pi}\big[X_{\nu,\infty} \cdot \llbracket \aes_{1:\infty} \in E_\varepsilon \rrbracket\big]
     ~\geq~ \varepsilon \cdot \Ex_{\mu^\pi}\big[\llbracket \aes_{1:\infty} \in E_\varepsilon \rrbracket\big]
     ~=~ \varepsilon \cdot \mu^\pi[E_\varepsilon].
 \]
