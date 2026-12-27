@@ -940,7 +940,7 @@
     A \emph{MOMDP} is an MDP with more than one reward function. A \emph{MORL objective} $O$ is a function that takes $k$ policy evaluation functions $J_1 \dots J_k$ and returns a total ordering $\prec_O$ over $\Pi$. 
 
     \vspace{0.5cm}
-    A MOMDP $M_1 = (S,A,T,\{R_1 \dots R_k\},\gamma)$ with objective $O$ is equivalent to an MDP $M_2 = (S,A,T,R,\gamma)$ if and only if $M_1$'s policy order is $\prec_{O,M}$. In this case, we say that $M_1$ with $O$ is \emph{scalarized} by $R$.
+    A MOMDP $M_1 = (S,A,\tau,\mu_0,\{R_1 \dots R_k\},\gamma)$ with objective $O$ is equivalent to an MDP $M_2 = (S,A,\tau,\mu_0,R,\gamma)$ if and only if $M_2$'s policy order is $\prec_{O,M_1}$. In this case, we say that $M_1$ with $O$ is \emph{scalarized} by $R$.
 
     \vspace{0.5cm}
     \begin{theorem}\label{thm:morl_affine}
