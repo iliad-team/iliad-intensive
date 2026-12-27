@@ -397,6 +397,12 @@ function buildGdef(pre) {
 const gdef = buildGdef(preamble + "\n" + body);   // \newcommand is legal mid-document too
 
 // --------------------------- bib → citations ------------------------------
+// LaTeX accents in the .bib → the characters themselves. Has to run before
+// bibtex-parse, which drops every backslash: Kram{\'a}r would become Kram'ar.
+const ACCENTS = { "'": "\u0301", "`": "\u0300", '"': "\u0308", "^": "\u0302", "~": "\u0303" };
+const accents = (s) => s.replace(/\\(['`"^~])\s*(?:\{\\?([A-Za-z])\}|\\?([A-Za-z]))/g,
+  (_, mark, a, b) => ((a ?? b) + ACCENTS[mark]).normalize("NFC"));
+
 function parseBib() {
   // \bibliography{name} names the .bib; fall back to the legacy biblo.bib
   const bm = tex.match(/\\bibliography\{([^}]+)\}/);
@@ -406,10 +412,11 @@ function parseBib() {
   if (!existsSync(bibFile)) return {};
   const out = {};
   let entries;
-  try { entries = bibtexEntries(readFileSync(bibFile, "utf8")); }
+  try { entries = bibtexEntries(accents(readFileSync(bibFile, "utf8"))); }
   catch (e) { warn(`could not parse ${path.basename(bibFile)}: ${String(e.message).slice(0, 80)}`); return {}; }
   const clean = (s) => (s == null ? null
     : String(s).replace(/[{}]/g, "").replace(/\\&/g, "&").replace(/~/g, " ")
+      .replace(/---/g, "—").replace(/--/g, "–")
       .replace(/\s+/g, " ").trim() || null);
   for (const e of entries) {
     if (!e.key) continue;
