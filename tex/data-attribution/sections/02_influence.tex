@@ -71,7 +71,7 @@ Let $w^*(\beta) = \argmin_{w\in W}\,L(w;\beta)$ as above and assume the Hessian 
 % TODO: Fix 1/n mistake form renormalization
 
 \begin{exercise}[Linear regression]\label{ex:ols-if}
-Consider linear regression with training data $\{(x_i,y_i)\}_{i=1}^n$, $x_i\in\mathbb{R}^p$, and squared loss $L(w,(x_i,y_i)) = \tfrac12(y_i - w^\top x_i)^2$. Write $A := \sum_i x_i x_i^\top$. In this case the minimizer, the influence function, and the exact LOO update all have closed-form solutions. We will see that in general the influence functions can diverge in extreme cases.
+Consider linear regression with training data $\{(x_i,y_i)\}_{i=1}^n$, $x_i\in\mathbb{R}^p$, and squared loss $L(w,(x_i,y_i)) = \tfrac12(y_i - w^\top x_i)^2$. Write $A := \sum_i x_i x_i^\top$. In this case the minimizer, the influence function, and the exact LOO update all have closed-form solutions. We will see that in general the influence functions can diverge from the exact LOO update in extreme cases.
 \begin{enumerate}
   \item Derive the minimizer $w^*$ by setting $\nabla_w L(w) = 0$. Show that $w^* = A^{-1}\sum_i x_i y_i$.
   \item Compute the parameter influence $\mathcal{I}_{\mathrm{param}}(z_j)$ from \Cref{def:if}.
