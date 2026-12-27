@@ -1046,7 +1046,7 @@ up to higher $O(\frac{1}{N})$ corrections. Thus, as $L/N$ grows, $\E|f(x)|\to 0$
 The lesson once again is
 \begin{itemize}
 \item $N\to \infty$, $L/N=0$: Gaussian process, no correlations across layers (and, as we'll see in \cref{sec:train}, no ``feature learning'').
-\item $N,L\to \infty$, $L/N$ small: controlled correlations, trainable network (and, as we'll see, feature learning during training). In open-weight LLM's today, $L/N\approx 0.005$--$0.01$; see \cref{ex:LN-llms}.
+\item $N,L\to \infty$, $L/N$ small: controlled correlations, trainable network (and, as we'll see, feature learning during training). In open-weight LLM's today, $L/N\approx 0.005$--$0.03$; see \cref{ex:LN-llms}.
 \item $N,L\to\infty$, $L/N$ large: chaotic and untrainable.
 \end{itemize}
 
@@ -3158,7 +3158,7 @@ Everything is closed-form thanks to the erf kernel \eqref{erf-kernel}, which is 
 \end{solution}
 
 \begin{solution}[ex:LN-llms]
-Representative numbers at the time of writing (take the width $N$ to be the model/embedding dimension): GPT-2 small has $L/N = 12/768 \approx 0.016$ and GPT-2 XL $48/1600 = 0.030$; Llama-2-7B has $32/4096 \approx 0.008$; Llama-2-70B, $80/8192 \approx 0.010$; Llama-3-405B, $126/16384 \approx 0.008$. The striking finding is how \emph{stable} the ratio is: modern open-weight families cluster around $L/N \sim 0.005$--$0.01$ across two orders of magnitude in parameter count, comfortably inside the ``controlled correlations'' window, with the earliest (GPT-2-era) models running noticeably deeper for their width. Whether this stability reflects tuned wisdom or copied convention is a fair discussion question.
+Representative numbers at the time of writing (take the width $N$ to be the model/embedding dimension): GPT-2 small has $L/N = 12/768 \approx 0.016$ and GPT-2 XL $48/1600 = 0.030$; Llama-2-7B has $32/4096 \approx 0.008$; Llama-2-70B, $80/8192 \approx 0.010$; Llama-3-405B, $126/16384 \approx 0.008$. The striking finding is how \emph{stable} the ratio is: modern open-weight families mostly lie at $L/N \sim 0.005$--$0.015$ across two orders of magnitude in parameter count, comfortably inside the ``controlled correlations'' window, with the earliest (GPT-2-era) models running noticeably deeper for their width. The exceptions are small models and a few large ones: Qwen3-0.6B has $28/1024 \approx 0.027$ and Qwen3-235B-A22B $94/4096 \approx 0.023$, almost the ratio of GPT-2 XL. Whether this stability reflects tuned wisdom or copied convention is a fair discussion question.
 \end{solution}
 
 \begin{solution}[ex:ntk-direct]
