@@ -102,7 +102,7 @@ How to construct a predictor $P$ such that $S^\mu_\infty$ is small (or at least 
   on $\mu$, the lower the prediction error.
   \item \textbf{Explicit bound} (\cref{prob:bound_explicit_ex}): specialize to the Solomonoff prior $w_\nu = 2^{-K(\nu)}$ to get $S^\mu_\infty \leq K(\mu)\ln 2$, where $K$ is the \emph{Kolmogorov complexity}.
   \item \textbf{Pareto optimality} (\cref{prob:kl_pareto,prob:sq_pareto}): no other predictor weakly dominates $\xi$ on every $\nu \in \Mc$, for either KL or squared loss.
-  \item \textbf{Misspecified version} (\cref{prob:misspec}): If $\mu \not\in \Mc$, the cumulative bound becomes $-\ln w_{\hat\mu} + D_n(\mu \parallel \hat\mu)$: the constant complexity term plus an approximation term $D_n(\mu \parallel \hat\mu) = \sum_{t=1}^n d_t(\mu \parallel \hat\mu)$ that in general grows linearly in $n$, so $S^\mu_\infty$ diverges. Here $\hat{\mu} \in \Mc$ is the ``closest'' environment to $\mu$.
+  \item \textbf{Misspecified version} (\cref{prob:misspec}): If $\mu \not\in \Mc$, the cumulative bound becomes $-\ln w_{\hat\mu} + D_n(\mu \parallel \hat\mu)$: the constant complexity term plus an approximation term $D_n(\mu \parallel \hat\mu) = \sum_{t=1}^n d_t(\mu \parallel \hat\mu)$ that in general grows linearly in $n$, so $S^\mu_\infty$ can diverge. Here $\hat{\mu} \in \Mc$ is the ``closest'' environment to $\mu$.
 \end{itemize}
 
 %===================================
