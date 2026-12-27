@@ -97,7 +97,7 @@ We close the section by fixing notation that will be used throughout.
 \item The per-example loss is $L_i(w)=L(w, z_i) = \ell(f_w(x_i), y_i)$ for some pointwise loss $\ell$. 
 \item We introduce a vector of \emph{data weights} $\beta = (\beta_1, \ldots, \beta_n) \in \mathbb{R}^n$ and define the \emph{weighted training loss}
 \[
-  L(w; \beta) \;:=\; \frac{1}{n}\sum_{i=1}^n \beta_i\, L(w, z_i),
+  L(w; \beta) \;:=\; \sum_{i=1}^n \beta_i\, L(w, z_i),
 \]
 and we write $L(w) := L(w; \mathbf{1})$ for the unweighted loss.
 \item The behaviour we want to attribute is a differentiable scalar observable $\phi: W \to \mathbb{R}$. This could be the loss on a held-out point, an average loss on a task, the logit of a specific completion, or any other scalar function of the trained parameters.  
