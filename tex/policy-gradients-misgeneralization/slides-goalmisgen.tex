@@ -310,7 +310,7 @@ so this fix is not always available. Mitigating goal misgeneralisation without i
 % -------------------------------------------------------------------
 \begin{frame}{Summary}
 \begin{itemize}
-  \item \textbf{Specification gaming / outer alignment:} if a behaviour scores higher return than the intended one, the policy will pursue it. Probe with diagnostic rewards; fix with potential shaping (un-hackable) and targeted penalties.
+  \item \textbf{Specification gaming / outer alignment:} if a behaviour scores higher return than the intended one, the policy may pursue it. Probe with diagnostic rewards; fix with potential shaping (un-hackable) and targeted penalties.
   \pause
   \item \textbf{Goal misgeneralisation / inner alignment:} out of distribution, behaviour is set by the inductive biases, not by what the reward \emph{would} have rewarded. A simpler goal that perfectly correlated during training is what gets pursued when goals diverge.
   \pause
