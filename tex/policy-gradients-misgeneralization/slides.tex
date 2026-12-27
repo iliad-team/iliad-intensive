@@ -90,7 +90,7 @@
         \item Interaction with environment is \textit{NOT} i.i.d, which supervised
         learning assumes, so we need to run many trajectories in parallel.
         \pause
-        \item Our grouth truth signal is if the policy obtains large returns during training.
+        \item Our ground truth signal is if the policy obtains large returns during training.
 	\end{itemize}
 
 \end{frame}
@@ -188,7 +188,7 @@
     \frac{\exp h_i(\mathbf{s};\bth)}{\sum_j \exp h_j(\mathbf{s};\bth)}
     $$
     \item More principled than $\epsilon$-greedy, as we get exploration for free,
-    and exploratory actions are not selected at random, but with a bias towards
+    and exploratory actions are not selected uniformly at random, but with a bias towards
     actions believed to be good.
 \end{itemize}
 \end{frame}

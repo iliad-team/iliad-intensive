@@ -203,7 +203,7 @@ A policy trained on a \emph{single} fixed layout can just memorise a trajectory:
 \pause
 \vfill
 So we train on \textbf{procedurally generated} layouts: random robot and item positions every episode. \\
-As a toy example of insufficent training environment diversity, suppose that the bin is always in the top-left corner.
+As a toy example of insufficient training environment diversity, suppose that the bin is always in the top-left corner.
 %\vspace{-0.6cm}
 \begin{center}
 \imgorplaceholder{0.75\linewidth}{generate_grid}{}
@@ -214,7 +214,7 @@ As a toy example of insufficent training environment diversity, suppose that the
 \begin{frame}{Goal misgeneralisation: defining it}
 \textbf{Langosco et al. (2022)}~\citev{Langosco:22goalmisgen}: an agent trained to maximise $R$ is deployed 
 under distribution shift. \emph{Goal misgeneralisation} occurs if it now gets \textbf{low reward} 
-(according to $R$)because it keeps acting as if it was trained to optimise a \emph{different} $R' \neq R$.
+(according to $R$) because it keeps acting as if it was trained to optimise a \emph{different} $R' \neq R$.
 \begin{itemize}
   \item $R$ = \textbf{intended objective} (carry shards to the bin),
   \item $R'$ = \textbf{behavioural objective} (what it actually learned).
@@ -237,7 +237,7 @@ we can probe the agent's behaviour on the shifted layout.
 \end{column}
 \begin{column}{0.5\textwidth}
 \centering
-\imgorplaceholder{\linewidth}{env_shift}{shifted env (bin moved)}
+\imgorplaceholder{0.8\linewidth}{env_shift}{shifted env (bin moved)}
 \end{column}
 \end{columns}
 \end{frame}
