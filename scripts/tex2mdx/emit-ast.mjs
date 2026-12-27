@@ -19,6 +19,12 @@ import { registerTikz } from "./tikz.mjs";
 import { numberMath } from "./math-numbering.mjs";
 
 // ---------------------------------------------------------------- tables ---
+// LaTeX's accent commands, as the combining character that goes behind the letter
+const ACCENTS = { "'": "\u0301", "`": "\u0300", '"': "\u0308", "^": "\u0302", "~": "\u0303" };
+// (with nothing to stand on, as in \^{}, the mark stands for itself)
+export const accented = (mark, text) =>
+  (text ? (text[0] + ACCENTS[mark]).normalize("NFC") + text.slice(1) : mark);
+
 // simple textual macro translations (no argument handling)
 const TEXT_MACROS = {
   ldots: "...", dots: "...", textellipsis: "...",
@@ -943,6 +949,8 @@ function walk(nodes) {
           out = out.slice(0, -1) + '"';
         } else if (n.content === "-" && prevSame) {
           out = out.slice(0, -1) + (out.endsWith("–") ? "—" : "–");
+        } else if (n.content === "`") {
+          out += "'";                 // `...' -> '...'; a bare ` would open code in Markdown
         } else if (n.content === "~") {
           out += " ";                 // LaTeX tie -> non-breaking space
         } else out += n.content;
@@ -962,6 +970,8 @@ function walk(nodes) {
       case "verbatim": out += "\n\n```\n" + (n.content ?? "").trim?.() + "\n```\n\n"; break;
       case "verb": out += "`" + n.content + "`"; break;
       case "macro": {
+        // \"ob, \'{e}vy: the accent takes the first letter of what follows
+        if (n.content in ACCENTS && nodes[i + 1]) { out += accented(n.content, walk([nodes[++i]])); break; }
         // heading label lookahead: \section{..}\label{auto}\label{..} — the
         // whole run of following \labels is absorbed: the injected auto-label
         // carries the heading's .aux number, author labels bind its anchor
