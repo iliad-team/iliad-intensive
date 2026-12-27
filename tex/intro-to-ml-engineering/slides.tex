@@ -128,7 +128,7 @@ Everything else in ML is about making each piece better.
 
 \begin{frame}{Stochasticity and Batching}
 We want to minimize the true loss over the full data distribution:
-$$\mathcal{L}(\theta) = \mathbb{E}_{x \sim \mathcal{D}} \left[ \ell(f_\theta(x), y) \right]$$
+$$\mathcal{L}(\theta) = \mathbb{E}_{(x,y) \sim \mathcal{D}} \left[ \ell(f_\theta(x), y) \right]$$
 But we only ever see a finite \textbf{batch} $\mathcal{B} \subset \mathcal{D}$ at each step:
 $$\hat{\mathcal{L}}(\theta) = \frac{1}{|\mathcal{B}|} \sum_{(x,y) \in \mathcal{B}} \ell(f_\theta(x), y)$$
 \begin{itemize}
