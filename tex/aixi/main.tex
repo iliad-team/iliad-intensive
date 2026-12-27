@@ -1246,7 +1246,7 @@ Each layer is a countable union or intersection of the previous, so the whole se
 
 
 The Bayesian agent uses the mixture $\xi$ because the true environment $\mu$ is unknown.
-A natural question: does planning with $\xi$ eventually become as good as planning with $\mu$?
+A natural question: does evaluating a policy with $\xi$ eventually become as good as evaluating it with $\mu$?
 The following theorem says \emph{yes}: the value of any fixed policy $\pi$, as evaluated by $\xi$, converges to the value under the true environment $\mu$, along histories that $\mu^\pi$ actually generates.\footnote{If the true environment is $\mu$ then we don't care about the behaviour of the Bayesian agent on histories that have $\mu^\pi$-probability zero: such histories will never be observed anyway.}
 This tells us that the Bayesian mixture ``learns'' to predict the true environment's value, on policy.
 
