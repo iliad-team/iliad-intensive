@@ -518,7 +518,7 @@ Interactive proofs are a model of computation consisting of a message exchange b
 Suppose the question is whether two given graphs, $G_1$, $G_2$ are isomorphic. This is a problem in $\SNP$, so the prover can always convince the verifier by sending him the $\SNP$-certificate, in this case the permutation $\pi$ on the vertices that transforms $G_1$ into $G_2$. The verifier can check if $\pi(G_1) = G_2$, which is easily done in polynomial time. If the graphs are non-isomorphic, then nothing the prover says can convince the verifier.
 \end{example}
 
-So, does that mean that interactive proofs are basically a fancy way of defining $\SNP$? No, they are actually much more powerful! Consider the following example of a problem not believed to be in $\SNP$.
+So, does that mean that interactive proofs are basically a fancy way of defining $\SNP$? No, they are actually much more powerful! Consider the following example of a problem not known to be in $\SNP$.
 
 \begin{example}[Graph Non-Isomorphism]
 Now, the prover wants to convince the verifier that two graphs $G_1$ and $G_2$ are not isomorphic. The verifier randomly permutes one of the two graphs and sends the result to the prover. If the graphs are truly non-isomorphic, the prover can always tell which original graph it came from, while if they are isomorphic, no prover can do better than guessing. This is a standard example of an interactive proof that uses randomness in an essential way.
