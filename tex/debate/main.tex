@@ -647,9 +647,9 @@ $$
 $$
 and
 $$
-J(x,a_1,b_1,\dots,a_{k(n)},b_{k(n)}) \quad\rightarrow\quad \phi(x,a_1,b_1,\dots,a_{k(n)},b_{k(n)}),
+J(x,a_1,b_1,\dots,a_{k(n)},b_{k(n)}) \quad\rightarrow\quad \exists z\; \phi(x,a_1,b_1,\dots,a_{k(n)},b_{k(n)},z),
 $$
-where $\phi$ is a Boolean formula which has size polynomially in $n$ by the Cook-Levin Theorem\footnote{For further reading, see \href{https://en.wikipedia.org/wiki/Cook–Levin_theorem}{Wikipedia: Cook--Levin theorem}.}.
+where $z$ stands for auxiliary variables that record the computation of $J$, and $\phi$ is a Boolean formula which has size polynomial in $n$ by the Cook-Levin Theorem\footnote{For further reading, see \href{https://en.wikipedia.org/wiki/Cook–Levin_theorem}{Wikipedia: Cook--Levin theorem}.}.
 
 The easiest way to prove that $\mathsf{Debate} = \mathsf{PSPACE}$ is thus showing that this is essentially the same. However, a more insightful way is to prove directly that Debate can solve problems in PSPACE, in a similar way to how you show that TQBF is PSPACE-complete.
 
