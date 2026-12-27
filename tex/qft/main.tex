@@ -1382,7 +1382,7 @@ From \cref{ex:ntk-test}, we see that at the end of training $t\to\infty$ the net
 This is an affine-linear transformation of the Gaussian process $f_{\theta_0}(x)$ at initialization, so it is again a Gaussian process. It's straightforward to check that the new mean and covariance are
 %
 \begin{align} \E\big[ f_{\theta_\infty}(x)\big] &= \Theta^{x\mu}\Theta^{-1}_{\mu\nu}y^\nu \label{NTK-GP} \\
-\text{Cov}\big[f_{\theta_\infty}(x),f_{\theta_\infty}(x')\big] &= K^{xx'} - 2\Theta^{x\mu}\Theta^{-1}_{\mu\nu}K^{\nu x'}+\Theta^{x\mu}\Theta^{-1}_{\mu\nu}K^{\nu \rho}\Theta^{-1}_{\rho\sigma} \Theta^{\sigma x'}\,, \notag
+\text{Cov}\big[f_{\theta_\infty}(x),f_{\theta_\infty}(x')\big] &= K^{xx'} - \Theta^{x\mu}\Theta^{-1}_{\mu\nu}K^{\nu x'} - K^{x\mu}\Theta^{-1}_{\mu\nu}\Theta^{\nu x'}+\Theta^{x\mu}\Theta^{-1}_{\mu\nu}K^{\nu \rho}\Theta^{-1}_{\rho\sigma} \Theta^{\sigma x'}\,, \notag
 \end{align}
 %
 where $K^{xx'}=K(x,x')$, $\Theta^{x\mu}=\Theta(x,x^\mu)$, etc.
