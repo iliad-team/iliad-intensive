@@ -901,7 +901,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
     \item $\|\nabla^2 f\|_{\rm op} = O\big(\tfrac{1}{\sqrt N}\big)$: a
       big matrix, but \emph{sparse} --- block-diagonal per neuron, each
       block carrying the explicit $\tfrac{1}{\sqrt N}$. (In fact
-      $O(\tfrac1N)$ after cancelling fluctuations, but $\tfrac{1}{\sqrt
+      the kernel drift is $O(\tfrac1N)$ after cancelling fluctuations, but $\tfrac{1}{\sqrt
       N}$ is enough.)  \pause
     \item Taylor-expand: the quadratic term is
       $\|\Delta\theta\|^2\,\|\nabla^2 f\|_{\rm op} \approx O(1)\times
