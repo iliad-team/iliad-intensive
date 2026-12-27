@@ -2519,7 +2519,7 @@ Exponents are small because data manifolds are high-dimensional. The formula is 
 The second mechanism uses machinery we already own: the Bayesian kernel regression of \cref{sec:Bayes-kernel}, whose mode-filtering formula said that with $n$ samples (and inverse temperature $\beta$), the modes of the GP kernel that get learned are those with $\lambda_k \gtrsim (n\beta)^{-1}$. Suppose the kernel spectrum and the target's decomposition are power laws,
 %
 \begin{equation}
-    \lambda_k \sim k^{-a}\quad (a>1)\,,\qquad y_k^2 \sim k^{-b}\quad (b>1)\,,
+    \lambda_k \sim k^{-a}\quad (a>1)\,,\qquad y_k^2 \sim k^{-b}\quad (1<b<2a+1)\,,
 \end{equation}
 %
 in a shared eigenbasis $\{\varphi_k\}$. The unlearned modes dominate the test error:
@@ -3318,7 +3318,7 @@ the quoted shift --- nonzero, contradicting the assumption $\langle x\rangle = x
 
 \begin{solution}[ex:spectra]
 \begin{enumerate}
-  \item The learned modes contribute $\big((n\beta)^{-1}/(\lambda_k + (n\beta)^{-1})\big)^2 y_k^2 \approx 0$ for $k\ll k_*$; the unlearned ones contribute $y_k^2$; the crossover window contributes $O(k_*^{1-b})$ as well, so the exponent is unchanged. Hence $L \sim n^{-(b-1)/a}$.
+  \item The learned modes contribute $\big((n\beta)^{-1}/(\lambda_k + (n\beta)^{-1})\big)^2 y_k^2 \approx (k/k_*)^{2a}\,k^{-b}$ for $k\ll k_*$, which adds up to $O(k_*^{1-b})$ because $b<2a+1$; the unlearned ones contribute $y_k^2$; the crossover window contributes $O(k_*^{1-b})$ as well, so the exponent is unchanged. Hence $L \sim n^{-(b-1)/a}$.
   \item With $b=a=\alpha+1$: $L\sim n^{-\alpha/(\alpha+1)}$, i.e.\ the exponent $\alpha_n$ of \cref{ex:quanta-data}. The threshold $\lambda_k \gtrsim (n\beta)^{-1}$ is the threshold $n\, p_k \gtrsim \tau$; the tail sum of $y_k^2$ is the tail sum of $\Delta p_k$. Kernel regression \emph{is} a quantization model whose quanta are eigenmodes.
   \item $b\neq a$ decouples how often a skill is \emph{tested} (its loss weight) from how easy it is to \emph{learn} (its threshold) --- e.g.\ let quantum $k$ require $\tau_k \propto k^{\theta}$ occurrences. Any monotone relation between frequency and difficulty generates a two-exponent family, and \eqref{spectral-law} is its universal form.
 \end{enumerate}
