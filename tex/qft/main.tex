@@ -2851,7 +2851,7 @@ the training predictions are $f = \Psi\theta$. Note that $\Psi^\mu{}_i = \pd f^\
 \begin{figure}[ht]
   \centering
   \includegraphics[width=0.98\linewidth]{fig/feature-maps.pdf}
-  \caption{Choosing $\psi$ is choosing the model. The same seven data points (black), interpolated exactly by three different fixed feature maps with $P=n=7$: polynomials of degree six, trigonometric functions of period one with three harmonics, and Gaussian bumps centered at the data. All three drive the training loss to zero; they disagree everywhere outside the training range (shaded), and that disagreement was decided before the labels were read.}
+  \caption{Choosing $\psi$ is choosing the model. The same seven data points (black), interpolated exactly by three different fixed feature maps with $P=n=7$: polynomials of degree six, trigonometric functions of period one with three harmonics, and Gaussian bumps centered at the data, added to the mean of the labels. All three drive the training loss to zero; they disagree everywhere outside the training range (shaded), and that disagreement was decided before the labels were read.}
   \label{fig:feature-maps}
 \end{figure}
 
