@@ -571,7 +571,7 @@ can convince Arthur to accept with probability above $1/3$:
 
 In other words, for perfect completeness and soundness, if $x \in L$, then Merlin can convince Arthur that this is indeed the case, if $x \notin L$, there is no certificate that Merlin can produce that would fool Arthur.
 
-It is important to notice that the probabilistic aspect of the criteria enters over a random seed independently of $x$. This means that these criteria must hold for every $x$, not for a certain percentage of them. This fact allows for so-called \emph{amplification}. As long as the gap between the soundness and completeness probabilities is finite, we can run the verifier multiple times to make the gap as large as possible.
+It is important to notice that the probabilistic aspect of the criteria enters over a random seed independently of $x$. This means that these criteria must hold for every $x$, not for a certain percentage of them. This fact allows for so-called \emph{amplification}. As long as the gap between the soundness and completeness probabilities is at least $1/\mathrm{poly}(n)$, we can run the verifier multiple times to make the gap as large as possible.
 
 % For certain problem cases, we are in the nice Merlin-Arthur scenario with AI:
 
