@@ -65,7 +65,7 @@
     \item Constructed as a single \textbf{Bayesian mixture} $\xi$ over a class $\cM$ of candidate environments, weighted by a prior $w_\nu$.
     \begin{itemize}
         \item Solomonoff: $\xi$ (eventually) predicts as well as the truth $\mu$.
-        \item AIXI: the Bayes-optimal policy $\pi_\xi^*$ (eventually) acts as well as the optimal policy $\pi_\mu^*$ for true environment $\mu$.
+        \item AIXI: the Bayes-optimal policy $\pi_\xi^*$ (eventually) acts as well as the optimal policy $\pi_\mu^*$ for true environment $\mu$ (for suitable classes $\cM$).
     \end{itemize}
     \pause
     \item Choose $\cM=$ all computable environments, prior $w_\nu = 2^{-K(\nu)}$ ($K$ is the ``complexity'' of the environment). Assumption ``$\mu\in\cM$'' becomes ``\emph{the universe is computable}'' and the prior 
@@ -224,7 +224,7 @@ S_\infty^\mu := \sum_{t=1}^{\infty} \sum_{x_{<t}} \mu(x_{<t})
     Total prediction error $\leq K(\mu)\ln 2$.
     \pause
     \item \textbf{AIXI} lifts this to action: the Bayes-optimal policy over the same universal mixture.
-    It learns to predict \emph{and} to act as well as if it knew the world.
+    It learns to predict as well as if it knew the world, but it explores too little to be guaranteed to act optimally in the limit.
     \pause
     \item \textbf{The catch:} both are \emph{incomputable} ($K$ is incomputable; $\cM$ is intractable to enumerate).
     They are gold standards, not computable algorithms, and the prior's $2^{-K(\nu)}$ hides a dependency
