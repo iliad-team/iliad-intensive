@@ -1366,11 +1366,11 @@ Thus \(A_{\mathcal A}\) is an exponentially large lookup table encoding Alice's 
 
 We now construct an exponential-precommitment verifier \(V\) that simulates the cross-examination protocol.
 
-Given input \(x\), challenge string \(b\), and oracle access to a table \(A\), the verifier \(V^A(x,b)\) interprets \(b\) as a complete description of a Bob strategy \(\mathcal B_b\). Since Bob's interaction with the verifier has at most \(r(n)\) rounds and all messages have length at most \(r(n)\), the full behavior of Bob can be encoded by a polynomial-length string \(b\). The verifier \(V\) then simulates the protocol \(U\) on input \(x\), answering every query to Alice by looking up the appropriate value in the oracle table \(A\), and answering every move of Bob according to the strategy encoded by \(b\).
+Given input \(x\), challenge string \(b\), and oracle access to a table \(A\), the verifier \(V^A(x,b)\) interprets \(b\) as the list of all messages that a Bob strategy \(\mathcal B_b\) sends in its run against \(A\). Since Bob's interaction with the verifier has at most \(r(n)\) rounds and all messages have length at most \(r(n)\), this list can be encoded by a polynomial-length string \(b\). The verifier \(V\) then simulates the protocol \(U\) on input \(x\), answering every query to Alice by looking up the appropriate value in the oracle table \(A\), and taking every move of Bob from the list \(b\).
 
 Because \(U\) is polynomial-time and asks only polynomially many queries, this simulation is polynomial-time.
 
-We claim that for every deterministic Alice strategy \(\mathcal A\) and every deterministic Bob strategy \(\mathcal B^{\mathcal A}\), if \(A_{\mathcal A}\) is the table induced by \(\mathcal A\) and \(b_{\mathcal B}\) is the encoding of \(\mathcal B\), then
+We claim that for every deterministic Alice strategy \(\mathcal A\) and every deterministic Bob strategy \(\mathcal B^{\mathcal A}\), if \(A_{\mathcal A}\) is the table induced by \(\mathcal A\) and \(b_{\mathcal B}\) is the list of messages that \(\mathcal B\) sends against \(\mathcal A\), then
 \[
 U^{\mathcal A,\mathcal B}(x) = V^{A_{\mathcal A}}(x,b_{\mathcal B}).
 \]
