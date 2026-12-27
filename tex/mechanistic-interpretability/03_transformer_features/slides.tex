@@ -385,7 +385,7 @@ Features scale \textbf{exponentially} with dimensions, given overlap $\varepsilo
 % elhage2022: fig20 = loss function
 \begin{frame}{Demonstrating Superposition}
 \[ h = Wx \qquad \hat{x} = \text{ReLU}(W^\top h + b) \]
-\[ L = \mathbb{E}_x\!\left[\,\|I\,(x - \hat{x})\|^2\,\right] \]
+\[ L = \mathbb{E}_x\!\left[\,\|I^{1/2}(x - \hat{x})\|^2\,\right] \]
 
 \vspace{0.5em}
 {\small $I = \mathrm{diag}(I_i)$: per-feature importance \quad Sparsity $S$: probability that $x_i = 0$}
