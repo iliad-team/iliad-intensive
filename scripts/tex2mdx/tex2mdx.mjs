@@ -27,7 +27,7 @@ import { MACRO_OVERRIDE, MACRO_SKIP, applyShims, trimMacroBody,
          CREF_NAME_DEFAULTS, CONTRACT_NAMES, KNOWN_FRONT_KEYS } from "./shims.mjs";
 import { initTikz, renderTikzSnippets, tikzCount } from "./tikz.mjs";
 import { injectAutoLabelsTree } from "./autolabel.mjs";
-import { emitDocument, texToPlain, buildToc } from "./emit-ast.mjs";
+import { emitDocument, texToPlain, buildToc, accented } from "./emit-ast.mjs";
 import { entries as bibtexEntries } from "bibtex-parse";
 
 // Optional yaml lib (from the public repo's node_modules) for strict
@@ -399,9 +399,8 @@ const gdef = buildGdef(preamble + "\n" + body);   // \newcommand is legal mid-do
 // --------------------------- bib → citations ------------------------------
 // LaTeX accents in the .bib → the characters themselves. Has to run before
 // bibtex-parse, which drops every backslash: Kram{\'a}r would become Kram'ar.
-const ACCENTS = { "'": "\u0301", "`": "\u0300", '"': "\u0308", "^": "\u0302", "~": "\u0303" };
 const accents = (s) => s.replace(/\\(['`"^~])\s*(?:\{\\?([A-Za-z])\}|\\?([A-Za-z]))/g,
-  (_, mark, a, b) => ((a ?? b) + ACCENTS[mark]).normalize("NFC"));
+  (_, mark, a, b) => accented(mark, a ?? b));
 
 function parseBib() {
   // \bibliography{name} names the .bib; fall back to the legacy biblo.bib
