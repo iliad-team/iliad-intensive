@@ -97,7 +97,7 @@ mixture from \href{/agency/solomonoff-induction}{Solomonoff induction} --- learn
 to predict --- to learning to act. Now the agent takes actions that shape what it
 observes, and AIXI is the \textbf{Bayes-optimal policy} over a universal mixture
 $\xi$ of environments. It learns to act as well as if it knew the true environment
-$\mu$. Under the universal choice --- $\cM$ = all lower-semicomputable environments,
+$\mu$, provided that some policy can learn this in every environment of the class. Under the universal choice --- $\cM$ = all lower-semicomputable environments,
 prior $w_\nu = 2^{-K(\nu)}$ --- the assumption ``$\mu \in \cM$'' again becomes
 ``the universe is computable.''
 
@@ -107,7 +107,7 @@ This exercise sheet builds towards three main results:
 \begin{itemize}\itemsep=2pt
     \item \textbf{On-policy value convergence} (\cref{prob:on_policy}): the Bayesian mixture $\xi$ learns to predict the value of any fixed policy as well as the true environment $\mu$.
     \item \textbf{AIXI can't be fooled} (\cref{prob:cant_be_fooled}): in deterministic environments, the Bayes-optimal agent is guaranteed non-zero value whenever optimal value is non-zero.
-    \item \textbf{Self-optimizing property} (\cref{prob:selfopt}, advanced stretch goal): the Bayes-optimal policy $\pi_\xi^*$ learns to \emph{act} as well as if it knew $\mu$, provided that any learnable policy can achieve this. This is the central theoretical justification for the AIXI agent.
+    \item \textbf{Self-optimizing property} (\cref{prob:selfopt}, advanced stretch goal): the Bayes-optimal policy $\pi_\xi^*$ learns to \emph{act} as well as if it knew $\mu$, provided that any learnable policy can achieve this. This is the central theoretical justification for Bayes-optimal agents. (It doesn't cover AIXI itself: over all computable environments AIXI explores too little and is not asymptotically optimal~\cite{Orseau:13nonlearn}.)
 \end{itemize}
 A good target is to complete \cref{prob:on_policy,prob:cant_be_fooled}. The self-optimizing property (\crefrange{prob:supermartingale}{prob:selfopt}) requires substantial additional machinery (supermartingales, change of measure) and is an advanced stretch goal.
 
