@@ -54,7 +54,7 @@
   \end{itemize}
 \end{learningoutcomes}
 
-Use LLMs to help you out when you spend longer than the suggested time (but make sure that you understand). Make sure you keep at least 30 minutes to do problem 3.
+Use LLMs to help you out when you spend longer than the suggested time (but make sure that you understand). Suggested times: 15 min for \cref{sec:td-geometry}, 20 for \cref{sec:td-gradflow}, 25 for \cref{sec:td-rich}, 15 for \cref{sec:td-lazy}, 15 for \cref{sec:td-mixed}, and 10 for \cref{sec:td-stochastic} (bonus). Make sure you keep at least 30 minutes to do problem 3.
 
 \textbf{References}: \cite{saxe2014}, \cite{achour2024}, \cite{tu2024}.
 
@@ -1121,13 +1121,13 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
   \item For a more general perspective on the rich regime you can then read \href{https://arxiv.org/abs/2506.06489}{Alternating Gradient Flows: A Theory of Feature Learning in Two-layer Neural Networks}
   \item For people with a strong algebraic geometry and representation theory background read: \href{https://arxiv.org/abs/2411.19920}{Geometry of fibers of the multiplication map of deep linear neural networks} Simon Pepin Lehalleur et al. --- Stratifies global minima into orbits using quiver representation theory
   \item For people with a strong dynamical system and differential geometry background read: \href{https://arxiv.org/abs/2411.09004}{The geometry of the deep linear network} Govind Menon --- Beautiful mathematical treatment of gradient flow in DLNs and a surprising mathematical result relating gradient flow and free-energy minimization. Makes implicit regularization explicit (under balanced assumptions)
-  \item For people who are much more empirically minded: \href{https://arxiv.org/abs/2602.07852}{Emergent Misalignment is Easy, Narrow Misalignment is Hard} --- When fine-tuned on data with harmful inputs, the model generalizes in harmful ways on other unrelated datasets. By regularizing, we can mitigate emergent misalignment
+  \item For people who are much more empirically minded: \href{https://arxiv.org/abs/2602.07852}{Emergent Misalignment is Easy, Narrow Misalignment is Hard} --- When fine-tuned on narrowly harmful data, the model generalizes in harmful ways on other unrelated datasets. By regularizing, we can mitigate emergent misalignment
   \item Literature Review: \href{https://arxiv.org/abs/2604.21691}{There Will Be a Scientific Theory of Deep Learning}
 \end{itemize}
 
 \subsection*{Loss landscape geometry}
 \begin{itemize}
-  \item \href{https://arxiv.org/abs/1605.07110}{Deep Learning without Poor Local Minima}, Kenji Kawaguchi --- For non-bottlenecked DLNs, all local minima are global
+  \item \href{https://arxiv.org/abs/1605.07110}{Deep Learning without Poor Local Minima}, Kenji Kawaguchi --- For DLNs with squared loss and any layer widths, all local minima are global
   \item \href{https://arxiv.org/abs/2107.13289}{The loss landscape of deep linear neural networks: a second-order analysis} Achour et al. --- First-order and second-order classification of critical points in DLN loss landscapes. Classifies strict and non-strict saddles.
   \item \href{https://arxiv.org/abs/1910.01671}{Pure and Spurious Critical Points: a Geometric Study of Linear Networks} Matthew Trager et al. --- Defines spurious minima and counts the number of connected components of the global minima
   \item \href{https://arxiv.org/abs/2411.19920}{Geometry of fibers of the multiplication map of deep linear neural networks} Simon Pepin Lehalleur et al. --- Stratifies global minima into orbits using quiver representation theory
@@ -1143,7 +1143,7 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
   \item Saxe et al. \href{https://www.pnas.org/doi/10.1073/pnas.1820226116}{A mathematical theory of semantic development in deep neural networks} --- Read the supplementary materials section to understand the exact solution of gradient flow dynamics in deep linear networks
   \item \href{https://arxiv.org/abs/2106.15933}{Saddle-to-Saddle Dynamics in Deep Linear Networks: Small Initialization Training, Symmetry, and Sparsity} Arthur Jacot et al. --- Studies the saddle-to-saddle dynamics in DLNs. Introduces the different regimes (lazy and rich)
   \item \href{https://arxiv.org/abs/2411.09004}{The geometry of the deep linear network} Govind Menon --- Beautiful mathematical treatment of gradient flow in DLNs and a surprising mathematical result relating gradient flow and free-energy minimization. Makes implicit regularization explicit (under balanced assumptions)
-  \item \href{https://arxiv.org/abs/2512.20607}{Saddle-to-Saddle Dynamics Explains A Simplicity Bias Across Neural Network Architectures} Saxe et al. --- Simplicity bias of gradient flow from DLNs extends to non-linear and transformer architectures under small initialization
+  \item \href{https://arxiv.org/abs/2512.20607}{Saddle-to-Saddle Dynamics Explains A Simplicity Bias Across Neural Network Architectures} Yedi Zhang et al. --- Simplicity bias of gradient flow from DLNs extends to non-linear and transformer architectures under small initialization
   \item \href{https://arxiv.org/abs/2307.00144}{Abide by the Law and Follow the Flow: Conservation Laws for Gradient Flows} --- Gives a recipe to exhaustively derive conservation laws through gradient flow
   \item \href{https://arxiv.org/abs/2302.11055}{SGD learning on neural networks: leap complexity and saddle-to-saddle dynamics} --- SGD builds up complex solutions by first learning simpler solutions and then composing them
   \item \href{https://arxiv.org/abs/2405.17580}{Mixed Dynamics In Linear Networks: Unifying the Lazy and Active Regimes} --- Unifies lazy and rich in 2-layer DLNs and gives conditions for the transition between them
@@ -1153,7 +1153,7 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
   \item \href{https://arxiv.org/abs/2506.06489}{Alternating Gradient Flows: A Theory of Feature Learning in Two-layer Neural Networks} Daniel Kunin et al. --- A theory of feature learning as a two-step process between dormant and active neurons
   \item \href{https://arxiv.org/abs/2409.14623}{From Lazy to Rich: Exact Learning Dynamics in Deep Linear Networks} --- Studies the transition between lazy and rich regimes in DLNs with balancedness parameters
   \item \href{https://arxiv.org/abs/2406.06158}{Get rich quick: exact solutions reveal how unbalanced initializations promote rapid feature learning} Daniel Kunin et al. --- (Lack of) balance between layers at initialization is preserved under GF, and influences rich vs lazy and implicit bias
-  \item \href{https://arxiv.org/abs/1705.09280}{Implicit Regularization in Matrix Factorization} --- Gradient descent on matrix factorization converges to the minimum nuclear norm
+  \item \href{https://arxiv.org/abs/1705.09280}{Implicit Regularization in Matrix Factorization} --- Conjectures, and proves in a special case, that gradient descent on matrix factorization from a small initialization converges to the minimum nuclear norm
   \item \href{https://arxiv.org/abs/1906.05890}{Gradient Descent Maximizes the Margin of Homogeneous Neural Networks} --- Implicit bias toward max-margin in classification
   \item \href{https://arxiv.org/abs/1810.02281}{A Convergence Analysis of Gradient Descent for Deep Linear Neural Networks} Sanjeev Arora et al. --- Convergence analysis of SGD
 \end{itemize}
@@ -1168,9 +1168,9 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
 
 \subsection*{Stochasticity}
 \begin{itemize}
-  \item \href{https://arxiv.org/abs/2602.12257}{On the implicit regularization of Langevin dynamics with projected noise} --- Makes explicit the implicit bias of stochasticity in deep linear networks with a Langevin model
+  \item \href{https://arxiv.org/abs/2602.12257}{On the implicit regularization of Langevin dynamics with projected noise} --- Makes explicit the implicit bias of stochasticity in models with symmetries, such as deep linear networks, with a Langevin model
   \item \href{https://arxiv.org/abs/2306.08590}{Beyond Implicit Bias: The Insignificance of SGD Noise in Online Learning} --- Golden Path Hypothesis: in the transient regime dominated by drift (typical of pretraining), SGD is simply a noisy deformation of GD (it does not select different basins)
-  \item \href{https://arxiv.org/abs/2306.04251}{Stochastic Collapse: How Gradient Noise Attracts SGD Dynamics Towards Simpler Subnetworks} --- Stochasticity induces a bias toward simpler solutions in deep linear networks
+  \item \href{https://arxiv.org/abs/2306.04251}{Stochastic Collapse: How Gradient Noise Attracts SGD Dynamics Towards Simpler Subnetworks} --- Stochasticity induces a bias toward simpler solutions in deep neural networks
   \item \href{https://arxiv.org/abs/2109.14119}{Stochastic Training is Not Necessary for Generalization} --- Makes the implicit regularization of stochasticity explicit
   \item \href{https://arxiv.org/abs/2106.09524}{Implicit Bias of SGD for Diagonal Linear Networks: a Provable Benefit of Stochasticity} --- Shows that stochasticity has a bias toward sparser solutions relative to GD
   \item \href{https://arxiv.org/abs/1710.11029}{Stochastic gradient descent performs variational inference, converges to limit cycles for deep networks} --- SGD minimizes some free energy and can have circular currents at convergence
