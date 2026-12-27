@@ -729,7 +729,7 @@ the mistakes happen. They could all occur at the start, or be arbitrarily far in
 In \Cref{prob:kl} and \cref{prob:sq} we establish that the Bayesian mixture $\xi$ is
 \emph{uniquely Pareto-optimal} under both KL and squared prediction loss:
 no other predictor can do at least as well as $\xi$ on every environment
-$\nu \in \Mc$ without coinciding with $\xi$ entirely. 
+$\nu \in \Mc$ without coinciding with $\xi$. 
 % Hutter~\cite[\S3.6]{Hutter:04uaibook} states a weaker (non-uniqueness) version of this result for several losses including the two we treat here; the Pythagorean-identity proofs we use give the stronger uniqueness statement essentially for free.
 
 % A \textbf{predictor} (in this part) is any function $\rho$ assigning to each
@@ -746,7 +746,7 @@ loss $\mathcal{F}$ and class $\mathcal{M}$ if
   \qquad \text{for every } \nu \in \Mc.
 \]
 $\xi$ is \textbf{Pareto-optimal} (w.r.t.\ $\mathcal F$) if the only predictor
-that weakly dominates it is $\xi$ itself.
+that weakly dominates it is $\xi$ itself, up to predictions that $\mathcal F$ does not depend on (for $D_n$ and $S_n$: those after step $n$ and those at histories with $\xi$-probability $0$).
 %\footnote{This is stronger than the
 %usual ``no strict domination'' formulation: weak domination already forces
 %$\rho = \xi$, so a fortiori there is no $\rho$ that is strictly better on some
@@ -813,7 +813,7 @@ Show that $\xi$ is Pareto-optimal under $D_n(\nu \parallel \rho)$ in the sense o
 \[
   D_n(\nu \parallel \rho) ~\leq~ D_n(\nu \parallel \xi) \qquad \text{for every } \nu \in \Mc,
 \]
-then $\rho = \xi$.
+then $\rho(x_{1:n}) = \xi(x_{1:n})$ for every $x_{1:n} \in \mathbb{B}^n$.
 
 \begin{hint}
 Multiply the assumed inequality by $w_\nu \geq 0$ and sum over
