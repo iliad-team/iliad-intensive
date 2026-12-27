@@ -340,7 +340,7 @@ begin with, we have the following remark.
 \end{remark}
 
 The simplest neural network architecture models a single ``neuron'' with $d$
-inputs $x_1, \ldots x_d$. Each input $x_i$ is multiplied by an incoming weight
+inputs $x_1, \ldots, x_d$. Each input $x_i$ is multiplied by an incoming weight
 $w_i$ to produce the neuron's output. We formalise this case in
 \cref{eg:neuron}.
 
@@ -482,7 +482,7 @@ Formally, given an example $(x, y) \in \X \times \Y$, define a
 \textbf{per-example loss} function
     $L_{x,y} : \W \to \R$
 to measure the deviation of $f_w(x)$ from the output $y$. A typical loss
-function for vector outputs $\Y \subset \R^m$ is to use the \textbf{squared
+function for vector outputs $\Y \subset \R^m$ is the \textbf{squared
 error} loss
 \begin{equation}
     \label{eq:square-loss}
@@ -632,7 +632,7 @@ perspective (given an appropriate choice of loss function).
             $Y_n = (y^{(1)}, \ldots, y^{(n)})$
         given the inputs
             $X_n = (x^{(1)}, \ldots, x^{(n)})$
-        and some fixed parameter $w \in W$, assuming the labels are sampled
+        and some fixed parameter $w \in \W$, assuming the labels are sampled
         independently.
     \item
         Denote the resulting quantity by
@@ -675,7 +675,7 @@ perspective (given an appropriate choice of loss function).
             $C_n = (c^{(1)}, \ldots, c^{(n)})$
         given the inputs
             $X_n = (x^{(1)}, \ldots, x^{(n)})$
-        and some fixed parameter $w \in W$. Assume the labels are sampled
+        and some fixed parameter $w \in \W$. Assume the labels are sampled
         independently.
     \item
         Show that the negative log-likelihood
@@ -768,7 +768,7 @@ is one approach to statistical inference. An alternative approach is
 maintains a probability distribution over $\W$ reflecting our uncertainty about
 which parameter best explains the data. The majority of theoretical results
 in SLT have been developed within this setting
-    \citep[cf.,]{Watanabe2009,Watanabe2018}.
+    \citetext{cf., \citealp{Watanabe2009,Watanabe2018}}.
 
 Bayesian learning begins with a \textbf{prior} distribution
     $\varphi \in \Delta(\W)$,
@@ -1542,7 +1542,7 @@ Check the definition of positive definite.
 \begin{remark}[Watanabe's strictly singular models]
 \label{rem:strictly-singular}
     \citet{Watanabe2009} defines a statistical model as \emph{strictly
-    singular} if either of two conditions hold:
+    singular} if either of two conditions holds:
     \begin{enumerate}
         \item
             The Fisher information matrix $I(w)$ is singular for some $w \in \W$.
@@ -1554,9 +1554,9 @@ Check the definition of positive definite.
     condition is called non-identifiability.
 
     \citet{Watanabe2007,Watanabe2009} observe that many of the results from
-    classical statistics crucially assume among their regularity conditions the
+    classical statistics crucially assume among their regularity conditions that the
     parameter--distribution map is identifiable and the Fisher information
-    matrix is nonsingular. Whereas, in a statistical model based on a
+    matrix is nonsingular, whereas in a statistical model based on a
     non-trivial neural network (or any other statistical model involving
     hierarchical structure), it is typical for the Fisher information matrix to
     include singularities.
@@ -2329,7 +2329,7 @@ At $n = n^*$, the posterior undergoes a \textbf{Bayesian phase transition}: the 
     \]
     holds.
     
-    \item Suppose $F_n(\U) \approx 0.3n + 20 \log n$ and $F_n(\V) \approx 0.5n + 2 \log n$. Plot the overall free energy $F(n)$. Compare against $\min\{F_ n(U), F_n(\V)\}$. What happens around $n = 570$?
+    \item Suppose $F_n(\U) \approx 0.3n + 20 \log n$ and $F_n(\V) \approx 0.5n + 2 \log n$. Plot the overall free energy $F_n$. Compare against $\min\{F_n(\U), F_n(\V)\}$. What happens around $n = 570$?
     \item In statistical physics, a phase transition is traditionally defined as a discontinuity (or rapid change, for finite-size systems) in the derivatives of the free energy. Plot $\frac{d}{dn}F_n$ and explain why this justifies calling the phenomenon from b) a phase transition.
     \item Change the coefficients of the terms in b). How does this change when a phase transition occurs? Does a phase transition always occur?
     \end{enumerate}
@@ -2406,7 +2406,7 @@ The LLC provides a single number representing the effective dimensionality of a 
         \citet{Wang+2025differentiation} compute LLCs of individual transformer modules (e.g., different attention heads) or with respect to different subsets of a data set (e.g., natural language versus code). Observing these refined quantities over training reveals modules developing different structures specialising to different kinds of data.
     
     \item\textit{Susceptibilities:}
-        Drawing inspiration from electromagnetic susceptibilities in physics
+        Drawing inspiration from electromagnetic susceptibilities in physics,
             \citet{Baker+2025,Wang+2025embryology,Gordon+2026}
         develop and apply a methodology for computing loss susceptibilities so as to reveal more fine-grained information about how model internals relate to data.
         
@@ -3551,7 +3551,7 @@ The dimensionality of the space of degenerate directions is therefore
             map can convert a non-degenerate minimum into a degenerate one.
             
             For other $k,l$, $L_{k,l}$ was already degenerate at the origin
-            under the non-degenerate parameterisation, the cubic function only
+            under the non-degenerate parameterisation; the cubic function only
             makes it \emph{more} degenerate (in terms of the order to which the
             loss vanishes in the degenerate direction(s); we will formally
             quantify this in \cref{sec:llc}).
@@ -4199,7 +4199,7 @@ Substituting into \eqref{eq:rlct} gives
         \begin{equation*}
             \frac{d}{dn}F_n
             = \frac{\frac{d}{dn}F_n(\U)\,e^{-F_n(\U)} + \frac{d}{dn}F_n(\V)\,e^{-F_n(\V)}}
-                   {e^{-F_n(\U)} + e^{-F_n(\V)}},
+                   {e^{-F_n(\U)} + e^{-F_n(\V)}}.
         \end{equation*}
         Plotting this reveals a steep step around
         $n \approx 570$, transitioning from $\frac{d}{dn}F_n(\V) \approx 0.5$ to
