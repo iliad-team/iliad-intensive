@@ -129,7 +129,7 @@ By this measure, no unlearning method has yet been shown to be both cheap *and* 
 
 ### Deployment 1: strategy
 
-Once we want to release the model, we are no longer trying to shape it; we are trying to build and maintain a structured argument that releasing it makes sense, supported by enough evidence that other people — colleagues, regulators, the public — can inspect it, push on it, and decide whether to trust it. Frontier labs do this in different ways, but the underlying logic is shared, and it mirrors the structure of a *safety case*. In this module we lay out that logic in four steps; the next two modules go deep on the two technical steps of these four. This is important to understand for everyone, because in AI alignment more than in most other research areas, the goal *is* the application of our research, and that is governed by real-world constraints, regulations, and use-cases.
+Once we want to release the model, we are no longer trying to shape it; we are trying to build and maintain a structured argument that releasing it makes sense, supported by enough evidence that other people — colleagues, regulators, the public — can inspect it, push on it, and decide whether to trust it. Frontier labs do this in different ways, but the underlying logic is shared, and it mirrors the structure of a *safety case*. In this module we lay out that logic in four steps; the end of this module and Deployment 2 go deep on the two technical steps of these four. This is important to understand for everyone, because in AI alignment more than in most other research areas, the goal *is* the application of our research, and that is governed by real-world constraints, regulations, and use-cases.
 
 **Opening.** The model is trained, post-training is done, and the question is no longer how to shape the model but whether and how to put it into the world.
 
@@ -139,7 +139,7 @@ We walk through the four steps in order: identifying risks, understanding the mo
 
 Deployment is the work of building and maintaining a structured argument that release is acceptable, the safety case is the artifact that argument lives in, the four steps are how it gets built, and none of it is ever finished because the world the model goes into keeps changing. Hand off to Deployment 2 (the safety system and how it holds up under pressure).
 
-**Safety cases and RSPs.** A safety case, as defined by [UK AISI](https://www.aisi.gov.uk/blog/safety-cases-at-aisi), is "a structured argument, supported by a body of evidence, that provides a compelling, comprehensible, and valid case that a system is safe for a given application in a given environment." Three things are doing work in that sentence. First, it is a *claim* about safety that is explicit about the deployment context — not "the model is safe" but "the model is safe enough for this use, in this environment, against these risks." Second, it is a *structured argument* that links the claim to evidence. Third, the evidence itself is expected to be diverse: empirical results from capability and safety evaluations, conceptual arguments for why the methods work, and negative evidence from well-incentivized red teams that tried to break the safeguards and failed.
+**Safety cases and RSPs.** A safety case, as defined by the UK Ministry of Defence (quoted by [UK AISI](https://www.aisi.gov.uk/blog/safety-cases-at-aisi)), is "a structured argument, supported by a body of evidence, that provides a compelling, comprehensible, and valid case that a system is safe for a given application in a given environment." Three things are doing work in that sentence. First, it is a *claim* about safety that is explicit about the deployment context — not "the model is safe" but "the model is safe enough for this use, in this environment, against these risks." Second, it is a *structured argument* that links the claim to evidence. Third, the evidence itself is expected to be diverse: empirical results from capability and safety evaluations, conceptual arguments for why the methods work, and negative evidence from well-incentivized red teams that tried to break the safeguards and failed.
 
 Frontier lab policies — Anthropic's [Responsible Scaling Policy](https://www.anthropic.com/responsible-scaling-policy), OpenAI's [Preparedness Framework](https://openai.com/index/updating-our-preparedness-framework/) — do not all literally call their outputs "safety cases," and they vary in form. An RSP often reads more like a protocol: when the model crosses a specified capability threshold on a specified evaluation (say, a CBRN uplift benchmark), a corresponding tier of safeguards becomes mandatory, and the model cannot be deployed at that tier until the case for those safeguards clears internal review. This is somewhat more lenient than a formal safety case. Additionally, the labs keep updating the RSPs to fit their current market strategy — there is no guarantee that the deployment protocols won't shift dramatically when the labs see fit. On the other hand, these self-imposed regulations are most of what we currently have, and it does make sense to better understand their underlying logic.
 
@@ -198,7 +198,7 @@ A big, very useful tool here is the scratchpad--the chain of thought--we talked 
 
 but you know, most of the time chain of thoughts are still legible, it's just that over time they become less legible, and so for now at least we can still learn a lot about why models do bad things by looking at their chain of thoughts
 
-Concretely, a good example of the sort of things people are doing here is [Why Did My Model Do That? Model Incrimination for Diagnosing LLM Misbehavior](https://www.lesswrong.com/posts/Bv4CLkNzuG6XYTjEe/why-did-my-model-do-that-model-incrimination-for-diagnosing), which mainly gets around the chain of thought illegibility issue by
+Concretely, a good example of the sort of things people are doing here is [Why Did My Model Do That? Model Forensics for Diagnosing LLM Misbehavior](https://www.lesswrong.com/posts/Bv4CLkNzuG6XYTjEe/why-did-my-model-do-that-model-incrimination-for-diagnosing), which mainly gets around the chain of thought illegibility issue by
 
 1. Using models too small to think complex enough thoughts to require illegible chain of thoughts
 2. Verifying their hypotheses about why the models they're studying took the actions they did by changing aspects of the environment they were placed in.
@@ -358,7 +358,7 @@ Law and compliance
 
 Runtime safeguards
 
-* A part of the safeguarding is done by the model itself through the whole of safety training from Iliad Intensive April 2026, Post-training, like confessions, deliberative alignment, and constitutional AI
+* A part of the safeguarding is done by the model itself through the whole of safety training (see Post-training above), like confessions, deliberative alignment, and constitutional AI
 * [Constitutional Classifiers: Defending against Universal Jailbreaks across Thousands of Hours of Red Teaming](https://arxiv.org/abs/2501.18837)
 * [Cost-Effective Constitutional Classifiers via Representation Re-use](https://alignment.anthropic.com/2025/cheap-monitors/)
 * [How we monitor internal coding agents for misalignment](https://openai.com/index/how-we-monitor-internal-coding-agents-misalignment/)
@@ -444,5 +444,5 @@ Post-deployment usage analysis
 
 4.  [**Diffuse AI Control on Fuzzy Tasks**](https://alignment.anthropic.com/2026/diffuse-ai-control/) (Anthropic) — Adversarially improve the weak scoring process used to train untrusted models against repeated sabotage on hard-to-evaluate work.
 
-5.  [**Evaluating Chain-of-Thought Monitorability**](https://arxiv.org/abs/2512.18311) (OpenAI) — Preserve and measure legible reasoning so chain-of-thought monitoring can serve as a scalable control layer.
+5.  [**Monitoring Monitorability**](https://arxiv.org/abs/2512.18311) (OpenAI) — Preserve and measure legible reasoning so chain-of-thought monitoring can serve as a scalable control layer.
 
