@@ -547,7 +547,7 @@ We can take our guidance for AI safety via debate from complexity theory. Let us
 
 Consider a polynomially-bounded verifier, called Arthur, that decides if a word $\bfx$ belongs to a language $L$. He gets help from an all-powerful but unreliable prover, Merlin, who always wants to convince Arthur that $\bfx \in L$. Merlin can send a polynomially long certificate to Arthur to convince him.
 
-A language L belongs to the complexity class MA, if there exists an Arthur $A: \skl{0,1}^n \times \skl{0,1}^{p(n)} \rightarrow \skl{0,1}$ and a Merlin $M: $ such that:
+A language L belongs to the complexity class MA, if there exists a probabilistic polynomial-time Arthur $V: \skl{0,1}^n \times \skl{0,1}^{p(n)} \rightarrow \skl{0,1}$ and a Merlin $M: \skl{0,1}^n \rightarrow \skl{0,1}^{p(n)}$ such that:
 \begin{enumerate}
   \item Completeness Criterion:
   If $x \in L$, then there exists a certificate $w \in \{0,1\}^{\mathrm{poly}(n)}$
