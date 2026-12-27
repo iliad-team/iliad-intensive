@@ -104,7 +104,7 @@ Equation~\eqref{eq:unroll-formula} looks like a sum over training steps and, for
 \end{exercise}
 
 \begin{remark}[TracIn]\label{rem:tracin}
-\citet{pruthi2020estimating} observed that the Jacobian products $J_{(t+1):T}$ in \eqref{eq:unroll-formula} are both the most expensive and the most unstable part of the computation. Their method, TracIn, simply drops them, setting $J_{(t+1):T} \approx I$:
+The Jacobian products $J_{(t+1):T}$ in \eqref{eq:unroll-formula} are both the most expensive and the most unstable part of the computation. TracIn \citep{pruthi2020estimating} does without them. Up to sign and scale, it amounts to setting $J_{(t+1):T} \approx I$ and evaluating $\nabla_w\phi$ at $w_t$ instead of $w_T$:
 \begin{equation}\label{eq:tracin}
   \mathrm{TracIn}(z_i,\phi) \;:=\; \sum_{t\in\mathcal{C}}\eta_t\;\nabla_w\phi(w_t)^\top\nabla_w L(w_t,z_i),
 \end{equation}
