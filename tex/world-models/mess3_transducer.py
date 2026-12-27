@@ -105,11 +105,11 @@ def plot_beliefs(beliefs):
 # END EXERCISE
 # SOLUTION
 L  = 50_000
-p0 = .2         # P(input = 0) -- tune me
 
-X, Y = generate_word(L, p0=p0)
-beliefs = msp_from_word(X, Y)
-plot_beliefs(beliefs)
+for p0 in (.2, .5, .8):         # P(input = 0) -- tune me
+    X, Y = generate_word(L, p0=p0)
+    beliefs = msp_from_word(X, Y)
+    plot_beliefs(beliefs)
 # END SOLUTION
 
 # ! CELL TYPE: code
