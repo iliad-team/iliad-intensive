@@ -59,7 +59,7 @@
 
 \vspace{0.5em}
 \textbf{Linear probe:} \quad {\small $x_i$: sample activation, $y_i \in \{+1, -1\}$: label}
-\[ r = \arg\max_{\|r\|=1} \sum_i y_i \cdot r^\top x_i \]
+\[ r = \arg\min_{r} \sum_i \log\!\left(1 + e^{-y_i \cdot r^\top x_i}\right) \]
 
 \vspace{0.5em}
 \textbf{CAA:} \quad {\small $x_i^{(+)}, x_i^{(-)}$: positive/negative example of a property}
