@@ -236,7 +236,7 @@ The first pairing gives $\tfrac14\tr(H_\phi\Sigma)\tr(H_i\Sigma) = \E[Q_\phi]\E[
   \mathrm{Cov}(Q_\phi,Q_i) = 2\cdot\tfrac14\tr(H_\phi\Sigma H_i\Sigma) = \tfrac12\tr(H_\phi H^{-1}H_i H^{-1}).
 \]
 
-In the linear regression setting with $\phi(w) = w_k$ (a coordinate function), $H_\phi = \nabla^2 w_k = 0$: the observable is linear in $w$, so its Hessian vanishes and the entire $(2,2)$ correction is zero. This is why the BIF equals the (damped) IF exactly for linear regression --- all corrections beyond leading order involve $H_\phi$ or higher derivatives of $\phi$, which vanish for a linear observable.
+In the linear regression setting with $\phi(w) = w_k$ (a coordinate function), $H_\phi = \nabla^2 w_k = 0$: the observable is linear in $w$, so its Hessian vanishes and the entire $(2,2)$ correction is zero. This is why the BIF equals the (damped) IF exactly for linear regression --- all corrections beyond leading order involve $H_\phi$ or higher derivatives of $\phi$, which vanish for a linear observable, or third or higher derivatives of $L_i$, which vanish for a quadratic loss.
 
 \textit{(e)} The localized posterior of \Cref{eq:local-posterior} has effective Hessian $H_{\mathrm{eff}} = H + \gamma I$, so the Laplace approximation gives $\Delta w\sim\mathcal{N}(0,(H+\gamma I)^{-1})$. The leading-order $(1,1)$ computation from part (c) becomes
 \[
