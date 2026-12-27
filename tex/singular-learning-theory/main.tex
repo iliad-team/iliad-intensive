@@ -2067,7 +2067,7 @@ The LLC admits a geometric interpretation: it is a \emph{fractal dimension} of t
     \end{equation*}
 \end{definition}
 
-The Hölder exponent generalises the notion of dimension: when $\nu$ is the Lebesgue measure on $\R^d$ and $\rho$ is the Euclidean metric, every point has $\alpha(x) = d$, but for measures concentrated on fractal sets the exponent can be non-integer. Notice that the formula \eqref{eq:holder-exp} has a similar form to the definition of the local learning coefficient \eqref{eq:llc-formula}. To make this connection precise, we introduce a pseudo-metric induced by the loss function.
+The Hölder exponent generalises the notion of dimension: when $\nu$ is the Lebesgue measure on $\R^d$ and $\rho$ is the Euclidean metric, every point has $\alpha(x) = d$, but for measures concentrated on fractal sets the exponent can be non-integer. Notice that the formula \eqref{eq:holder-exp} has a similar form to the definition of the local learning coefficient \eqref{eq:solve-LLC}. To make this connection precise, we introduce a pseudo-metric induced by the loss function.
 
 \begin{definition}[Loss pseudo-metric]
 \label{def:loss-metric}
@@ -2396,7 +2396,7 @@ As we have discussed, Watanabe's free energy formula suggests Bayesian deep lear
 In practice, we use stochastic gradient-based optimisation, rather than Bayesian learning, to train neural networks. However, the Bayesian case serves as a model system from which we can derive empirically testable predictions. \citet{Chen+2023} formulate the \emph{Bayesian antecedent hypothesis}, the empirical conjecture that observed phase transitions in trained neural networks correspond to Bayesian phase transitions modelled by Watanabe's free energy formula.
 \citet{Chen+2023} study such \emph{dynamical phase transitions} in their toy autoencoder and observe a temporal correspondence between phase changes and estimated LLC increases consistent with the free energy formula.
 
-\citet{Wang+2024,Hoogland+2025} scale this methodology to transformers trained on natural language, finding similar \emph{stagewise development} phenomena with changes in behaviour and internal structure accompanied by LLC changes. \citet{Panickssery+Vaintrob2023,Hoogland+2025,Carroll+2025,Urdshals+Urdshals2025} also study developmental stages in transformers trained on synthetic data.
+\citet{Wang+2024,Hoogland+2025} scale this methodology to transformers trained on natural language, finding similar \emph{stagewise development} phenomena with changes in behaviour and internal structure accompanied by LLC changes. \citet{Panickssery+Vaintrob2023,Hoogland+2025,Carroll+2025,Urdshals+Urdshals2025} also study developmental stages in neural networks trained on synthetic data.
 \citet{Elliott+2026} extend this study to a case of goal misgeneralisation in deep reinforcement learning.
 
 \paragraph{Degeneracy, interpretability, and patterning.}
