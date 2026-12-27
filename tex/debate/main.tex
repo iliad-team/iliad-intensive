@@ -45,8 +45,8 @@
     \item The difference between syntactic and semantic problems and why a world model is necessary to turn semantics into syntax.
     \item Different ideas of world models: Human judgement, Davidad-style world models, hardware specifications
     \item Why Debate could drastically reduce the queries to the world model/human oversight
-    \item Secondary Debate concepts: Cross-Examination,
-    \item Are familiar with the UK AISI safety case, and are able to defend/critique it.
+    \item Secondary Debate concepts: Cross-Examination
+    \item The UK AISI safety case, and how to defend/critique it.
   \end{itemize}
 \end{learningoutcomes}
 
@@ -66,12 +66,12 @@ Here we outline how the material was taught in-person in April:
     (\cref{sec:wrongproofs})
   \item \textbf{10:20 --- Introduction to Provably Safe AI and AI Scientist}
     Introduction of ``Provably Safe AI'' as a Control and Oversight program.
-    Introduces the ideas of World Model Prover Verifier
+    Introduces the ideas of World Model, Prover, Verifier
   \item \textbf{10:30 --- Scalable Oversight Goal - Paper Reading + Discussion}
     (\cref{sec:verifiedai})
   \item \textbf{11:30 --- Introduction to AIS via Debate} This part is an
-    In-depth explanation of the main formalisms of debate and cross-examination.
-    This includes Formal Definition of the Debate setup Proof sketches for the
+    in-depth explanation of the main formalisms of debate and cross-examination.
+    This includes Formal Definition of the Debate setup and Proof sketches for the
     hardness-reduction for PSPACE and NEXP respectively.
   \item \textbf{12:30 --- Lunch Break}
   \item \textbf{13:30 --- Cross Examination + Exercises} We do CX and the
@@ -293,7 +293,7 @@ Therefore
 \[
 \ln 2=\frac12\ln 2.
 \]
-and we can cocnlude that $\ln 2 = 0$. $\blacksquare$
+and we can conclude that $\ln 2 = 0$. $\blacksquare$
 
 
 \subsection{Theorem: $\mathbb{Q}$ and $\mathbb{N}$ have the same cardinality}
@@ -511,11 +511,11 @@ Debate is one of the most theoretically principled proposals for solving this pr
 Interactive proofs are a model of computation consisting of a message exchange between two parties: 
 \begin{enumerate}
  \item A computationally powerful but untrustworthy prover, in many cases assumed to have no computational constraints whatsoever.
- \item The computationally-bounded but honest verifier, often to polynomial-time algorithms.
+ \item The computationally-bounded but honest verifier, often restricted to polynomial-time algorithms.
 \end{enumerate}
 
 \begin{example}[Graph Isomorphism]
-Suppose question is whether two given graphs, $G_1$, $G_2$ are isomorphic. This is a problem in $\SNP$, so the prover can always convince the verifier by sending him the $\SNP$-certificate, in this case the permutation $\pi$ on the vertices that transforms $G_1$ into $G_2$. The verifier can checking if $\pi(G_1) = G_2$, which is easily done in polynomial time. If the graphs are non-isomorphic, then nothing the prover says can convince the verifier.
+Suppose the question is whether two given graphs, $G_1$, $G_2$ are isomorphic. This is a problem in $\SNP$, so the prover can always convince the verifier by sending him the $\SNP$-certificate, in this case the permutation $\pi$ on the vertices that transforms $G_1$ into $G_2$. The verifier can check if $\pi(G_1) = G_2$, which is easily done in polynomial time. If the graphs are non-isomorphic, then nothing the prover says can convince the verifier.
 \end{example}
 
 So, does that mean that interactive proofs are basically a fancy way of defining $\SNP$? No, they are actually much more powerful! Consider the following example of a problem not believed to be in $\SNP$.
@@ -537,15 +537,13 @@ The power of interactive proofs depends on a number of settings:
  \item The computational power of the prover and verifier respectively
  \item The number of exchanges between them
  \item Whether the verifier can employ randomness
- \item How many bits of the provers answer the verifier can access
+ \item How many bits of the prover's answer the verifier can access
  \item Whether the prover is allowed to learn certain things about the query (zero-knoowledge proofs)
 \end{enumerate}
 
-We can take our guidance for Ai safety via debate from complexity theory. Let us consider a sequence of scenarios that builds up to the full debate setup.
+We can take our guidance for AI safety via debate from complexity theory. Let us consider a sequence of scenarios that builds up to the full debate setup.
 
 \subsection{One-Round Interactive Proofs: The Merlin-Arthur Protocol}
-
-The most base-case scenario for a 
 
 Consider a polynomially-bounded verifier, called Arthur, that decides if a word $\bfx$ belongs to a language $L$. He gets help from an all-powerful but unreliable prover, Merlin, who always wants to convince Arthur that $\bfx \in L$. Merlin can send a polynomially long certificate to Arthur to convince him.
 
@@ -571,9 +569,9 @@ can convince Arthur to accept with non-negligible probability:
 \]
 \end{enumerate}
 
-In other words, for perfect completeness and soundness, then if $x \in L$, then Merlin can convince Arthur that this is indeed the case, if $x \notin L$, there is no certificate that Merlin can produce that would fool Arthur.
+In other words, for perfect completeness and soundness, if $x \in L$, then Merlin can convince Arthur that this is indeed the case, if $x \notin L$, there is no certificate that Merlin can produce that would fool Arthur.
 
-It is important to notice that the probabilistic aspect of the criteria enters over a random seed independently of $x$. This means that these criteria must hold for every $x$, not for a certain percentage of them. This fact allows for so called \emph{amplification}. As long as the gap between the soundness and completeness probabilities is finite, we can run the verifier multiple times to make the gap as large as possible.
+It is important to notice that the probabilistic aspect of the criteria enters over a random seed independently of $x$. This means that these criteria must hold for every $x$, not for a certain percentage of them. This fact allows for so-called \emph{amplification}. As long as the gap between the soundness and completeness probabilities is finite, we can run the verifier multiple times to make the gap as large as possible.
 
 % For certain problem cases, we are in the nice Merlin-Arthur scenario with AI:
 
@@ -601,7 +599,7 @@ The power of this setup can be extended by increasing the number of interaction 
 \[
  \mathsf{IP} = \mathsf{PSPACE},
 \]
-which means that an interactive protocol with a single prover can resolve very hard computational problems. However, these protocols rely on so called arithmetisation, which translates logical functions into polynomials over a finite field. This technique works doesn't work for realistically powerful provers or for proof steps that need to be judged by a human oracle.
+which means that an interactive protocol with a single prover can resolve very hard computational problems. However, these protocols rely on so-called arithmetisation, which translates logical functions into polynomials over a finite field. This technique doesn't work for realistically powerful provers or for proof steps that need to be judged by a human oracle.
 
 %==============================================================================
 
@@ -643,7 +641,7 @@ Equivalently, \(x\in L\) if and only if Alice has a winning strategy in the poly
 This definition captures the idealized debate protocol used in the complexity-theoretic analysis of AI safety via debate: Alice attempts to defend a claim, Bob attempts to refute it, and the judge only performs a polynomial-time computation on the transcript.
 \end{remark}
 
-This formulation is very close to a totally quantified Boolean Formula (TQBF), the canonically $\mathsf{PSPACE}$-complete problem. The only difference is that for a TQBF, one would quantify over single bits, and consider a Boolean formula instead of a poly-time algorithm as judge. But these differences are somewhat cosmetic: One can rephrase
+This formulation is very close to a totally quantified Boolean Formula (TQBF), the canonical $\mathsf{PSPACE}$-complete problem. The only difference is that for a TQBF, one would quantify over single bits, and consider a Boolean formula instead of a poly-time algorithm as judge. But these differences are somewhat cosmetic: One can rephrase
 $$
 \bigexists_{a_i \in \{0,1\}^{\le p(n)}} \quad\rightarrow\quad \exists a_i^1 \dots \exists a_i^{m}, \quad\text{where}\quad m \le p(n)
 $$
@@ -653,7 +651,7 @@ J(x,a_1,b_1,\dots,a_{k(n)},b_{k(n)}) \quad\rightarrow\quad \phi(x,a_1,b_1,\dots,
 $$
 where $\phi$ is a Boolean formula which has size polynomially in $n$ by the Cook-Levin Theorem\footnote{For further reading, see \href{https://en.wikipedia.org/wiki/Cook–Levin_theorem}{Wikipedia: Cook--Levin theorem}.}.
 
-The easiest way to prove that $\mathsf{Debate} = \mathsf{PSPACE}$ is thus showing that this is essentially the same. However, a more insightful way is to prove directly that Debate can solve problems in PSPACE, in a similar way how you show that TQBF is PSPACE complete.
+The easiest way to prove that $\mathsf{Debate} = \mathsf{PSPACE}$ is thus showing that this is essentially the same. However, a more insightful way is to prove directly that Debate can solve problems in PSPACE, in a similar way to how you show that TQBF is PSPACE-complete.
 
 %==============================================================================
 
@@ -818,7 +816,7 @@ Recall the recursive reachability predicate
 \bigr).
 \end{aligned}
 \]
-Turn this recursive definition into a debate protocol. Describe precisely:what Alice claims, what message Alice sends in each round, what Bob sends in response, how the debate proceeds recursively, and what the verifier checks in the base case.
+Turn this recursive definition into a debate protocol. Describe precisely: what Alice claims, what message Alice sends in each round, what Bob sends in response, how the debate proceeds recursively, and what the verifier checks in the base case.
 \end{exercise}
 
 \begin{exercise}
@@ -1210,7 +1208,7 @@ In the tableau above, Bob challenges the transition from row \(2\) to row \(3\) 
 \begin{enumerate}
     \item Which entries of the tableau should the verifier inspect in order to perform a local check?
     \item Why is it enough to inspect only a constant-size neighborhood rather than the whole tableau?
-    \item Did Alice smuggle in a mistake into the table?
+    \item Did Alice smuggle a mistake into the table?
 \end{enumerate}
 \end{exercise}
 
@@ -1665,7 +1663,7 @@ allowed query.
 \label{sec:criticisms}
 
 A series of criticisms and caveats have been leveled at the whole idea of AI
-safety via debate. The following list are the ones which are accepted and
+safety via debate. The following are the ones which are accepted and
 actively worked on by debate researchers.
 
 \begin{itemize}
@@ -1676,8 +1674,8 @@ actively worked on by debate researchers.
     false and it is computationally hard to find out which are false. A common
     example is the claim ``N is a prime number'' which can be easily refuted by
     stochastic primality testing. But if Alice partitions this into subclaims
-    \{``N has no prime factor in the interval I\_1'', N has no prime factor in
-    the interval I\_2'', \ldots\} where the intervals cover the numbers from 2 to
+    \{``N has no prime factor in the interval \(I_1\)'', ``N has no prime factor in
+    the interval \(I_2\)'', \ldots\} where the intervals cover the numbers from 2 to
     sqrt(N), then it is computationally hard to find out which of these subclaims
     is wrong, even though Bob knows at least one has to be. It is much harder to
     find out where the prime factors are than to assert that at least two exist.
@@ -1786,7 +1784,7 @@ The basic idea is:
     \item Bob assigns it a probability ($<0.5$, or low enough for the human to reject trusting the claim)
     \item Alice now must argue that Bob's estimate is incorrect. To show this, she decomposes the root claim into subclaims.
     \item Bob now assigns estimates to each subclaim. Aggregating these estimates must be consistent with his estimate about the root claim (consistency criterion).
-    \item Now Alice chooses one of the estimates to refute and again decomposes the associated claims.
+    \item Now Alice chooses one of the estimates to refute and again decomposes the associated claim.
     \item The game continues until the maximal depth is reached. A human overseer then assigns probabilities to the leaf claims of the lowest level.
     \item Alice wins if either the human rejects Bob's estimate at the lowest level, or if Bob violates the consistency criterion. Bob wins if he is consistent at every level and the human accepts his estimates.
 \end{enumerate}
@@ -1886,7 +1884,7 @@ Suppose the current query is \(q_t\), the current claimed answer is \(a_t\), and
 \section{Reading and Discussion ``Experimental Results''}
 \label{sec:experimental}
 
-Optimising for Debate increases Judge Accuracy, Optimizing for Consultancy
+Optimising for Debate increases Judge Accuracy, Optimising for Consultancy
 decreases it: \href{https://arxiv.org/pdf/2402.06782}{Debating with More
 Persuasive LLMs Leads to More Truthful Answers}
 
