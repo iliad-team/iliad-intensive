@@ -822,7 +822,7 @@ which in turn means (formally) that
 %
 \begin{equation} Z[J] = Z[0]\,\exp\sum_{p=1}^\infty \frac{1}{p!}\int dx^1...dx^p\, \kappa_p(f(x^1),...,f(x^p))\,J(x^1)...J(x^p)\,, \end{equation}
 %
-a generating function of cumulants. The original $S[f]$ is the inverse Legendre transform of $\log Z[J]$ (by definition of $Z[J]$). Expanded as a formal series in the cumulants (assuming they are small), and assuming $\E[f(x)]=0$ for simplicity, it takes the form
+a generating function of cumulants. At ``tree level'', i.e.\ up to loop corrections, the original $S[f]$ is the inverse Legendre transform of $\log Z[J]$. Expanded as a formal series in the cumulants (assuming they are small), and assuming $\E[f(x)]=0$ for simplicity, it takes the form
 %
 \begin{align} S[f] = &\; \frac{1}{2} \int dx^1\, dx^2\, \kappa_2^{-1}(x^1,x^2) f(x^1)f(x^2) \notag \\
  & - \frac{1}{3!}\int dx^1 dx^2 dx^3\, dy^1 dy^2 dy^3\; \kappa_2^{-1}(x^1,y^1)\,\kappa_2^{-1}(x^2,y^2) \notag \\
@@ -831,7 +831,7 @@ a generating function of cumulants. The original $S[f]$ is the inverse Legendre 
  & \hspace{1in} \times\, f(x^1)f(x^2)f(x^3)f(x^4)\; - \ldots\end{align}
 %
 Physicists might recognize this as a sum of Feynman diagrams, with cumulants giving the vertices.
-A key structure is that the $p$-th order term in the effective action contains only $\kappa_p$ and lower cumulants. In particular, $f$ is a Gaussian process if and only if $S[f]$ is quadratic; and small deviations from Gaussianity, measured by cumulants, provide the higher-order terms in $S[f]$.
+A key structure is that, at tree level, the $p$-th order term in the effective action contains only $\kappa_p$ and lower cumulants. In particular, $f$ is a Gaussian process if and only if $S[f]$ is quadratic; and small deviations from Gaussianity, measured by cumulants, provide the higher-order terms in $S[f]$.
 
 
 \subsection{The NNGP correspondence}
