@@ -819,7 +819,7 @@ No L1 penalty needed.
 \item We actually want them to be a good interpretability tool, and that is hard to quantify
 \item Loss recovered: what percentage of the transformer performance is recovered when we replace activations with the SAE reconstruction vs.\ delete the activations
 \item Auto interpretability: give an LLM examples of when the feature was active/not active, it proposes an explanation, then predicts feature activation on a test set
-\item Mean absorption score: for hierarchical features like starting letters and words, how much are rarer features absorbed into more common ones?
+\item Mean absorption score: for hierarchical features like starting letters and words, how much are more common features absorbed into rarer ones?
 \item SCR top 20: train a classification probe on data with spurious correlations (e.g.\ profession and gender), then ablate the gender feature --- does the bias decrease?
 \item K-sparse probing: take a concept like sentiment, train a probe on the single most relevant feature --- what is the probe's performance?
 \item Extremely mixed results: different SAE architectures have different strengths and weaknesses
