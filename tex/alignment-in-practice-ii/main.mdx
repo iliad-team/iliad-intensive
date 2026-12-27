@@ -245,7 +245,7 @@ The first answer is reinforcement learning from human feedback, also called RLHF
 
 First, we take our expert-cosplaying model, and we give it a bunch of questions from our question bank. It will write a bunch of stuff down in its scratchpad, then give us what it has determined is the answer. We then take that answer and give it to some experts, and ask them to grade it, a lot of the time according to a rubric, very similar to an essay or free response question on a test in school! 
 
-After we collect a bunch of (question, answer, grade) tuples, we train a new model to predict the grade from the question and answer. This gives us a fast and importantly *differentiable* way to automatically grade the original model's answers.
+After we collect a bunch of (question, answer, grade) tuples, we train a new model to predict the grade from the question and answer. This gives us a fast way to automatically grade the original model's answers.
 
 Let $R$ be the new network which can predict the grade from the question and answer, and $\pi_w$ be the model in charge of actually generating the answers to the questions. Then we can find
 $$
