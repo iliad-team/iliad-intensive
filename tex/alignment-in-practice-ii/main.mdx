@@ -160,7 +160,7 @@ The next however-many blocks in our transformer are just repeats of these transf
 
 Before it can do that though, we need to turn the random numbers it's spitting out into words, because while the transformer can read numbers perfectly fine, we do ultimately want this thing to talk!
 
-This is simple, we just have an "unembedding" block, which takes each vector $x_L^t\in \mathbb R^d$ and turns it into a vector in $\mathbb R^V$, constrained so that each entry is positive, and sums to 1. That is, a probability distribution! By interpreting the $i$th entry in $x_L^t$ as the "probability the transformer assigns to the $i$th word in the word list" we now have a probability distribution over all the words in our vocabulary!
+This is simple, we just have an "unembedding" block, which takes each vector $x_L^t\in \mathbb R^d$ and turns it into a vector in $\mathbb R^V$, constrained so that each entry is positive, and sums to 1. That is, a probability distribution! By interpreting the $i$th entry of this new vector as the "probability the transformer assigns to the $i$th word in the word list" we now have a probability distribution over all the words in our vocabulary!
 
 In the ideal case, we want the model's output to look like this:
 
