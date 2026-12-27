@@ -677,7 +677,7 @@ Fix an input \(x\). Since \(M\) uses only \(s(n)\) space, the number of possible
 \[
 N = 2^{q(n)}
 \]
-for some polynomial \(q\). Let \(C_{\mathrm{start}}\) be the start configuration of \(M\) on input \(x\), and let \(C_{\mathrm{acc}}\) denote the accepting configuration. Then \(x\in L\) if and only if \(C_{\mathrm{acc}}\) is reachable from \(C_{\mathrm{start}}\) in the configuration graph of \(M\).
+for some polynomial \(q\). Let \(C_{\mathrm{start}}\) be the start configuration of \(M\) on input \(x\), and let \(C_{\mathrm{acc}}\) denote the accepting configuration (we may assume that there is only one). Then \(x\in L\) if and only if \(C_{\mathrm{acc}}\) is reachable from \(C_{\mathrm{start}}\) in the configuration graph of \(M\).
 
 The key point is that although this graph may have exponentially many nodes, a debate can verify reachability by recursively halving a path.
 
