@@ -2069,7 +2069,7 @@ Four structural comments, each of which does real work later:
     \item \emph{The response field earns its name.} Perturbing the drift, $f \to f + h(t)$, changes the action by $i\int \tilde x\, h$, so
     %
     \begin{equation} \label{response-def}
-        R(t,t') := \frac{\delta \expval{x(t)}}{\delta h(t')}\bigg|_{h=0} = \expval{x(t)\, i \tilde x(t')}\,.
+        R(t,t') := \frac{\delta \expval{x(t)}}{\delta h(t')}\bigg|_{h=0} = -\expval{x(t)\, i \tilde x(t')}\,.
     \end{equation}
     %
     Correlators of $\tilde x$ compute responses to kicks. Causality is built in: $R(t,t')=0$ for $t<t'$ (the It\^o discretization is what guarantees this, along with $\expval{\tilde x\, \tilde x} = 0$).
