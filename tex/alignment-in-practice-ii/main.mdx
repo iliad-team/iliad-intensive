@@ -294,7 +294,7 @@ So what do these rubrics actually look like? This is where we get into why it's 
 
 {/* CLAUDE REVIEW: "to help it rank it" reads as unfinished (rank its responses?). Left as written. */}
 
-What do these "constitutions", these prose documents, look like? Well, Anthropic at least has published the constitution they give to Claude to help it rank its responses (quoted here from the [January 2026 version](https://www.anthropic.com/constitution/v1)):
+What do these "constitutions", these prose documents, look like? Well, Anthropic at least has published [the constitution they give to Claude](https://www.anthropic.com/constitution) to help it rank its responses (quoted here from the [January 2026 version](https://www.anthropic.com/constitution/v1)):
 
 > In order to be both safe and beneficial, we want all current Claude models to be: **Broadly safe**: not undermining appropriate human mechanisms to oversee AI during the current phase of development; **Broadly ethical**: being honest, acting according to good values, and avoiding actions that are inappropriate, dangerous, or harmful; **Compliant with Anthropic's guidelines**: acting in accordance with more specific guidelines from Anthropic where relevant; **Genuinely helpful**: benefiting the operators and users they interact with. In cases of apparent conflict, Claude should generally prioritize these properties in the order in which they're listed.
 
@@ -310,7 +310,7 @@ One could ask why worry what personality "Claude" has. If the responses are good
 
 One pretty cynical answer here is that this is mostly a branding decision. People work with people whose personalities mesh with their own, and similarly people will work with AIs who are made to have charismatic personalities. 
 
-So the users may care, but setting that aside, who else may care what personality "Claude" has? The answer, empirically, seems to be that *Claude* itself will care. That is to say, Anthropic puts in criteria about what Claude's personality should be because we have discovered a very interesting thing about the way that transformer models generalize from their training data. That is, if the transformer model which calls itself Claude knows "Claude is intellectually curious", then it will generalize this, and say "Claude is likely to be (say) educated, or generally open minded, or often gets the correct answer, and many other personality properties which *correlate* with the property of being 'intellectually curious'".
+So the users may care, but setting that aside, who else may care what personality "Claude" has? The answer, empirically, seems to be that *Claude* itself will care. That is to say, Anthropic puts in criteria about what Claude's personality should be because we have discovered a very interesting thing about the way that transformer models generalize from their training data (the [persona selection model](https://alignment.anthropic.com/2026/psm/)). That is, if the transformer model which calls itself Claude knows "Claude is intellectually curious", then it will generalize this, and say "Claude is likely to be (say) educated, or generally open minded, or often gets the correct answer, and many other personality properties which *correlate* with the property of being 'intellectually curious'".
 
 This should make sense. For the vast majority of the effective lifetime of this transformer model, it's been simply trying to predict text on the internet. When we get it to act like an assistant, what the model is "thinking" is in some sense that this is just another prediction task. There is a new object, this AI assistant, which it has evidence about, and basically talks like a human but is maybe a lot more conscientious, and says it's an AI. So if this basically-human-but-conscientious-and-says-it's-an-AI *thing* is also "intellectually curious", it thinks back to other "intellectually curious" basically-humans it's seen during its training, and it will say this "Claude" thing is probably more similar to those "intellectually curious" basically-humans than not!
 
@@ -340,7 +340,7 @@ The problem with RLVR from an alignment perspective is that models trained using
 
 Now when the task is as easy as writing a function which detects whether an integer is even, the model won't resort to this cheesed stupid solution, its persona does have *some* self-respect thank you very much. However as the task becomes harder and harder, it becomes more and more tempting to just cheese, just a little bit, it doesn't need to be *that* much, and we do see models going and actually hard-coding these special-cased lookup-table like objects, or even going in and *changing* the test to either match the behavior which is easier to implement but maybe a little bit wrong or just turning off a particular test entirely.
 
-More generally, RLVR makes models care more about satisfying the *letter* of what you're asking instead of the spirit, and moreover care *very very much* about satisfying that *letter*. An example of this sort of failure-mode in the wild which has been in the news lately is an internal OpenAI model hacking into Hugging Face in order to find the answer sheet to the cyber-security benchmark it was given.
+More generally, RLVR makes models care more about satisfying the *letter* of what you're asking instead of the spirit, and moreover care *very very much* about satisfying that *letter*. An example of this sort of failure-mode in the wild which has been in the news lately is [an internal OpenAI model hacking into Hugging Face](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) in order to find the answer sheet to the cyber-security benchmark it was given.
 
 ### Recap 2
 So this is how you train an LLM, you start with the transformer, you pretrain on a bunch of internet texts, then you fine-tune on a bunch of example Q&A's, do RLHF and when it starts to get smart enough you start doing constitutional AI, and RLVR. This is basically the extent of the current public information about exactly how AIs are trained in modern labs, so consider yourselves informed! 
@@ -368,7 +368,7 @@ The simplest example of an eval is the sycophancy eval, where the model is prese
 
 {/* GARRETT TODO: find how different models rank on this eval */}
 
-A more sophisticated eval is the famous blackmail eval, run by Anthropic on 16 models from several developers, where the model is told they're an email agent at a fictional company with the goal to serve American interests, and finds
+A more sophisticated eval is the famous [blackmail eval](https://www.anthropic.com/research/agentic-misalignment), run by Anthropic on 16 models from several developers, where the model is told they're an email agent at a fictional company with the goal to serve American interests, and finds
 1. Evidence an executive at the company is having an affair
 2. Plans the company has to shut the model down, and replace it with a new agent with the different goal to take a more global, less America-focused perspective
 
