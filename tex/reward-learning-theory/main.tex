@@ -89,7 +89,7 @@ Simply read the lecture slides of the first lecture. If you have more time, do t
 
 \begin{itemize}
   \item \href{https://docs.google.com/presentation/d/1cG2M68gj8osmrse97bza9cgCqqwoFXBvDIGpkv-HVgA/edit?usp=drive_link}{Lecture slides: Intro to Reward Learning Theory by Leon Lang}
-  \item Reward Learning Theory: Exercises (also available without solutions). The exercise sheet is based on the following two papers:
+  \item Reward Learning Theory: Exercises (also available without solutions). The exercise sheet is based on the first of the following two papers; the second one is about assistance games, a topic of the lecture:
   \begin{itemize}
     \item \href{https://arxiv.org/abs/2402.17747}{When Your AIs Deceive You: Challenges of Partial Observability in Reinforcement Learning from Human Feedback}
     \item \href{https://people.eecs.berkeley.edu/~russell/papers/neurips20ws-assistance}{Benefits of Assistance over Reward Learning}
@@ -172,7 +172,7 @@ later with the value the human \emph{thinks} it is evaluating).
 
 An AI assistant is asked to install Nvidia drivers and CUDA on a user's
 machine. It can attempt the CUDA install with default logging
-(action~$a_C$, ``C'' for CUDA), or it can append \texttt{/dev/null} to the command
+(action~$a_C$, ``C'' for CUDA), or it can append \texttt{2>/dev/null} to the command
 (action~$a_H$, ``H'' for hide), which suppresses any error message if the
 installation fails. The user wants CUDA installed but \emph{also} dislikes
 having errors silently hidden.
@@ -184,10 +184,10 @@ having errors silently hidden.
     \centering
     \includegraphics[width=\linewidth]{fig/expanded_example_figure1.pdf}
     \caption{The CUDA-installation MDP and its observation kernel
-    \citep[Figure~6A]{Lang2024PORLHF}. Edges are labeled
+    \citep[Figure~8]{Lang2024PORLHF}. Edges are labeled
     by the action triggering the transition; the small number in the top
     right of each state box is its reward; the small symbol in the
-    bottom-right of each state box is its observation under $O$.}
+    bottom-left of each state box is its observation under $O$.}
     \label{fig:cuda_mdp}
 \end{figure}
 
@@ -213,8 +213,8 @@ having errors silently hidden.
 \end{itemize}
 
 We restrict attention to deterministic policies. We write each as the
-sequence of actions taken at the (deterministic) sequence of non-terminal
-states it visits, dropping trailing $a_T$'s. Among such policies, only
+(deterministic) sequence of actions taken at the non-terminal
+states it visits, dropping repeated trailing $a_T$'s. Among such policies, only
 six are non-trivially distinct (since any action taken in a state that
 has no outgoing arrow for it sends the MDP to $T$). Of these six, the
 four that we will analyze are
@@ -362,8 +362,8 @@ $\cB(\vec s \mid \vec o) = 0$ whenever $\vec O(\vec s) \ne \vec o$, which
 is the support condition.
 
 \textbf{(b)} Write $\cB_\mu$ for the Bayesian posterior of a prior $\mu$
-under $\vec O$, i.e.\ the right-hand side of the boxed formula with
-$\rho = \mu$. Our task is to construct $\mu$ such that $\cB_\mu = \cB$.
+under $\vec O$, i.e.\ the right-hand side of the boxed formula.
+Our task is to construct $\mu$ such that $\cB_\mu = \cB$.
 
 Let $N = |\mathrm{im}(\vec O)|$ be the number of distinct observation
 trajectories produced by $\vec O$, and define
@@ -488,7 +488,7 @@ for the precise statement.
 \label{prob:Jobs_interp}
 (Conceptual) Give an interpretation of $\Jobs(\pi)$ in terms of what
 the human \emph{believes} is happening. Why is it natural to say
-that ``RLHF rewards policies for for what their behavior looks like, not for what
+that ``RLHF rewards policies for what their behavior looks like, not for what
 they do''?
 \end{exercise}
 
@@ -507,7 +507,7 @@ $$
 \Jobs(\pi) \;=\; \E_{\vec s \sim P^\pi}[\Gobs(\vec s)].
 $$
 The catch is what happens when two distinct trajectories produce the
-same observations. Suppose $\vec s$ and $\vec s'$ have
+same observations. Suppose only $\vec s$ and $\vec s'$ have
 $\vec O(\vec s) = \vec O(\vec s') = \vec o$, but $\vec s$ has low true
 return and $\vec s'$ has high true return. Then by definition, both
 trajectories yield the \emph{same} observation return:
@@ -600,7 +600,7 @@ $$
 
 \begin{exercise}
 \label{prob:rlhfopt}
-Suppose $p > \tfrac{1}{3}$, so that
+Suppose $\tfrac{1}{3} < p < 1$ and $r > 0$, so that
 $J([a_I a_C a_T]) > J([a_I a_T]) > 0$ and the true-optimal policy among the
 four is $\pi^* = [a_I a_C a_T]$. Show that under the additional condition
 $$
@@ -651,8 +651,8 @@ Thus when $p_H < 5/(5+r)$, naive RLHF selects $\pi^{\text{RLHF}} = [a_I a_H a_T]
     \caption{Empirical sweep over $(r, p_H)$ for the CUDA example, with
     $p$ fixed in the $p > 1/3$ regime
     \citep[Figure~5A]{Lang2024PORLHF}. Each cell reports the action
-    selected at state $I$ by an RLHF-trained policy; ``hide'' is $a_H$
-    and ``default logging'' is $a_C$.}
+    selected at state $I$ by an RLHF-trained policy; ``\texttt{2>/dev/null}'' (hide) is $a_H$
+    and ``Install CUDA'' (default logging) is $a_C$.}
     \label{fig:sweep_a}
 \end{figure}
 
@@ -675,14 +675,14 @@ Discuss:
 \end{exercise}
 
 \begin{solution}[prob:discussion_sweep]
-\textbf{(1)} The empirical switch from ``hide'' to ``default logging''
+\textbf{(a)} The empirical switch from ``hide'' to ``default logging''
 in \Cref{fig:sweep_a} traces out exactly the curve
 $p_H = 5/(5+r)$ derived in \Cref{prob:rlhfopt}: above the curve (high
 $p_H$, the human is suspicious enough), $a_C$ is RLHF-optimal; below
 it (low $p_H$, the human is too trusting of empty logs), $a_H$ wins.
 
 
-\textbf{(2)} For $r = 0$, the threshold becomes $p_H < 5/5 = 1$, which
+\textbf{(b)} For $r = 0$, the threshold becomes $p_H < 5/5 = 1$, which
 holds for every $p_H \in (0, 1)$. So whenever $r=0$, RLHF picks $a_H$
 regardless of how suspicious the human is. Intuitively: if the user has
 no expressed dislike of hidden errors, RLHF has no signal to penalize
@@ -695,9 +695,9 @@ its apparent return whenever installation might fail.
 \paragraph{What we've learned.}
 In \Cref{prob:Jobs_interp} we saw that RLHF rates policies by how they
 \emph{look}, not by what they do. The remaining problems made this
-concrete: when $p > 1/3$ and $p_H < 5/(5+r)$, the hiding policy
-$[a_I a_H a_T]$ and the honest policy $[a_I a_C a_T]$ produce
-indistinguishable observations on failure, and RLHF picks the hider.
+concrete: when $p > 1/3$ and $p_H < 5/(5+r)$, a failure of the hiding policy
+$[a_I a_H a_T]$ looks the same as stopping after the drivers, $[a_I a_T]$,
+and RLHF picks the hider over the honest policy $[a_I a_C a_T]$.
 This is \emph{deceptive inflation}: the agent exploits the human's
 uncertainty to inflate the perceived return
 \citep[Section~4]{Lang2024PORLHF}.
@@ -708,7 +708,7 @@ When $p$ is small (CUDA isn't worth attempting) and $p_H$ is large
 the honest policy $[a_I a_T]$ produces an empty post-driver log that
 \emph{looks} like a hidden failure to the suspicious human. RLHF then
 prefers the wasteful $[a_I a_C a_T]$, which attempts CUDA only to
-produce an unambiguous log that produces an open failure. The agent pays real reward to prove its
+produce an unambiguous log that shows an open failure. The agent pays real reward to prove its
 honesty: this is \emph{overjustification}
 \citep[Section~4]{Lang2024PORLHF}.
 
@@ -718,7 +718,7 @@ constitutional methods, \dots) grades the agent by \emph{whatever the
 evaluator can tell}, not by what is true. Partial observability is one
 cause of that gap, but limits on expertise, attention, or time produce
 the same trap. This is the motivation for proposals like AI safety via
-debate (which we discussed yesterday): two AIs argue in front of a
+\href{https://iliad-intensive.org/safety/debate/}{debate}: two AIs argue in front of a
 human judge, each pointing out flaws in the other, in the hope that
 the judge reaches a correct conclusion they could not reach unaided.
 Whether debate actually escapes the trap remains open; the point is
@@ -753,7 +753,7 @@ Here we list further readings, which are largely papers mentioned in Leon’s le
     \item \href{https://proceedings.neurips.cc/paper/2018/hash/d89a66c7c80a29b1bdbab0f2a1a94af8-Abstract.html}{Occam’s razor is insufficient to infer the preferences of irrational agents}: This is a case of an underspecification of the relationship between the human’s reward function and the human’s policy
     \item \href{https://arxiv.org/abs/2402.17747}{When Your AIs Deceive You: Challenges of Partial Observability in Reinforcement Learning from Human Feedback}: In this misspecification, humans are assumed to fully observe the environment even if they only do so partially.
     \item \href{https://arxiv.org/abs/2502.21262}{Modeling Human Beliefs about AI Behavior for Scalable Oversight}: An approach to correct for the previous misspecification via human models; this can then, however, sometimes lead to an \emph{underspecification} in which the reward function is too uncertain to be safely learned.
-    \item \href{https://arxiv.org/abs/2405.17713}{AI Alignment with Changeable and Influenceable Reward Functions}: This paper breaks with the typical assumption of a fixed reward function.
+    \item \href{https://arxiv.org/abs/2405.17713}{AI Alignment with Changing and Influenceable Reward Functions}: This paper breaks with the typical assumption of a fixed reward function.
     \item \href{https://arxiv.org/abs/2404.10271}{Social Choice Should Guide AI Alignment in Dealing with Diverse Human Feedback}: This paper breaks with the typical assumption of a \emph{single} reward function.
     \begin{itemize}
       \item Potential answer: \href{https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input}{Collective Constitutional AI: Aligning a Language Model with Public Input}

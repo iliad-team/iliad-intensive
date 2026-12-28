@@ -393,7 +393,7 @@
     \frametitle{The Main Difficulties For IRL}
     % split in two?
     \small
-    Another central difficulty in IRL is that the relationship between a person's prefereces and their behaviour is incredibly complex, and practically impossible to model perfectly.
+    Another central difficulty in IRL is that the relationship between a person's preferences and their behaviour is incredibly complex, and practically impossible to model perfectly.
     \newline\newline
     By contrast, most IRL algorithms are based on very simple behavioural models, that typically correspond to some form of noisy optimality.
     \newline\newline
@@ -442,7 +442,7 @@
     \begin{enumerate}
         \item \emph{Optimality}: We assume that $\pi$ maximises expected cumulative discounted reward \citep{ng2000}.
         \item \emph{Boltzmann Rationality}: We assume that $\mathbb{P}(\pi(s) = a) \propto e^{\beta Q^\star(s,a)}$ \citep{ramachandran2007}. 
-        \item \emph{Maximal Causal Entropy}: We assume that $\pi$ maximises the causal entropy objective; $\mathbb{E}[\sum_{t=0}^{\infty} \gamma^t (R(s_t, a_t, s_{t+1}) + \alpha H(\pi(s_{t+1})))]$, where $H$ is the Shannon entropy function \citep{ziebart2010thesis}.
+        \item \emph{Maximal Causal Entropy}: We assume that $\pi$ maximises the causal entropy objective; $\mathbb{E}[\sum_{t=0}^{\infty} \gamma^t (R(s_t, a_t, s_{t+1}) + \alpha H(\pi(s_t)))]$, where $H$ is the Shannon entropy function \citep{ziebart2010thesis}.
     \end{enumerate}
     \vspace{0.2cm}
     Here $\gamma$, $\beta$, and $\alpha$ are parameters of the behavioural model.
@@ -573,7 +573,7 @@
 \subsection{Background}
 
 \begin{frame}{Misspecification}
-    Our analysis of partial identifiablity assumes that there is no misspecification. That is, if the learning algorithm assumes that the data is computed from a behavioural model $f$, then we assume that the data in fact is computed from $f$.
+    Our analysis of partial identifiability assumes that there is no misspecification. That is, if the learning algorithm assumes that the data is computed from a behavioural model $f$, then we assume that the data in fact is computed from $f$.
 
     \vspace{0.5cm}
     In reality, this will not hold. For example, a human is not Boltzmann-rational. It is therefore crucial to consider what happens if the modelling assumptions are violated.
@@ -646,7 +646,7 @@
 
 \begin{frame}{Which Equivalence Relation Do We Pick?}
     \small
-    As for our analysis of partial identifiablity, we can let the partition $P$ correspond to a particular downstream application. However, in this setting, this leads to a combinatorial explosion of cases to consider.
+    As for our analysis of partial identifiability, we can let the partition $P$ correspond to a particular downstream application. However, in this setting, this leads to a combinatorial explosion of cases to consider.
 
     \vspace{0.5cm}
     To make our analysis more tractable, we will therefore focus on two specific equivalence relations. We say that $R_1 \equiv_\mathrm{ORD} R_2$ if $R_1$ and $R_2$ have the same \emph{ordering of policies}, and that $R_1 \equiv_\mathrm{OPT} R_2$ if $R_1$ and $R_2$ have the same \emph{optimal policies} (in a given environment).
@@ -668,11 +668,11 @@
 \begin{frame}
     \frametitle{Select Results}
     \small
-    Let $\Pi^+$ be the set of all policies such that $\pi(a \mid s) > 0$ for all $s,a$, and let $F$ be the set of all functions $f : \mathcal{R} \rightarrow \Pi^+$ that, given $R$, returns a policy $\pi$ which satisfies
+    Let $\Pi^+$ be the set of all policies such that $\pi(a \mid s) > 0$ for all $s,a$, and let $F$ be the set of all functions $f : \mathcal{R} \rightarrow \Pi^+$ that, given $R$, return a policy $\pi$ which satisfies
     \begin{equation*}
         \mathrm{argmax}_{a \in \Actions} \pi(a \mid s) = \mathrm{argmax}_{a \in \Actions} \QStar(s,a), 
     \end{equation*}
-    In other words, $F^\M$ is the set of functions that generate policies which take each action with positive probability, and that take the optimal actions with the highest probability. 
+    In other words, $F$ is the set of functions that generate policies which take each action with positive probability, and that take the optimal actions with the highest probability. 
     This class is quite large, and includes e.g.\ Boltzmann-rational policies.
 
     \begin{theorem}\label{thm:boltzmann_weak_robustness}
@@ -686,7 +686,7 @@
     %This set includes Boltzmann-rational policies.%; just let $\psi$ return a constant $\beta$ for all $R$.
 
     \begin{theorem}
-    If $b_\psi \in B$ then $b_\psi$ is $\mathrm{ORD}$-robust to misspecification with $g$ if and only if $g \in B$ and $g \neq b_\psi$.
+    If $b_\psi \in B$ is surjective onto $\Pi^+$ then $b_\psi$ is $\mathrm{ORD}$-robust to misspecification with $g$ if and only if $g \in B$ and $g \neq b_\psi$.
     %be surjective onto $\Pi^+$
     \end{theorem}
     
@@ -809,7 +809,7 @@
     The STARC distance between two reward functions $R_1$, $R_2$ is bilipschitz equivalent to the angle between $R_1$ and $R_2$ after they have been projected onto the space of all occupancy measures $\Omega$.
 \end{frame}
 
-\begin{frame}{Examples of a Canonicalisation Functions}
+\begin{frame}{Examples of Canonicalisation Functions}
     \small
     \begin{proposition}%\label{proposition:value_canon}
         For any policy $\pi$, the function $c : \R \to \R$ given by 
@@ -858,7 +858,7 @@
 \begin{frame}{Completeness}
     \small
     \begin{definition}\label{def:STARC_complete}
-    A pseudometric $d$ on $\R$ is \emph{complete} if there exists a positive constant $L$, such that for any reward functions $R_1$ and $R_2$, there exists two policies $\pi_1$ and $\pi_2$ such that $J_2(\pi_2) \geq J_2(\pi_1)$ and
+    A pseudometric $d$ on $\R$ is \emph{complete} if there exists a positive constant $L$, such that for any reward functions $R_1$ and $R_2$, there exist two policies $\pi_1$ and $\pi_2$ such that $J_2(\pi_2) \geq J_2(\pi_1)$ and
     $$
     J_1(\pi_1) - J_1(\pi_2) \geq L \cdot (\max_\pi J_1(\pi) - \min_\pi J_1(\pi)) \cdot d(R_1, R_2),
     $$
@@ -901,7 +901,7 @@
 \subsection{Reward Hacking}
 \begin{frame}{Reward Hacking}
     \small
-    Say that two reward functions $R_1$ and $R_2$ are \emph{hackable} if there exists policies $\pi_1$, $\pi_2$ such that $J_1(\pi_1) > J_1(\pi_2)$ but $J_2(\pi_1) < J_2(\pi_2)$. Otherwise, they are \emph{unhackable}.
+    Say that two reward functions $R_1$ and $R_2$ are \emph{hackable} if there exist policies $\pi_1$, $\pi_2$ such that $J_1(\pi_1) > J_1(\pi_2)$ but $J_2(\pi_1) < J_2(\pi_2)$. Otherwise, they are \emph{unhackable}.
 
     \vspace{0.5cm}
     Two reward functions $R_1$, $R_2$ are \emph{equivalent} if $J_1(\pi_1) \geq J_1(\pi_2)$ iff $J_2(\pi_1) \geq J_2(\pi_2)$ for all $\pi_1$, $\pi_2$. A reward function $R$ is \emph{trivial} if $J(\pi_1) = J(\pi_2)$ for all $\pi_1$, $\pi_2$.
@@ -919,15 +919,15 @@
 \begin{frame}{Risk-Sensitivity}
     \small
     \begin{theorem}\label{thm:monotonic_implies_affine}
-    Let $R_1$, $R_2$ be two reward functions such that 
+    Let $\gamma \geq 0.5$, and let $R_1$, $R_2$ be two reward functions such that 
     $$
     G_1(\xi_1) \leq G_1(\xi_2) \iff G_2(\xi_1) \leq G_2(\xi_2)
     $$
-    for all $\xi_1, \xi_2 \in (S\times A)^\omega$. Then is an $a > 0$ and a $b$ such that
+    for all $\xi_1, \xi_2 \in (S\times A)^\omega$. Then there is an $a > 0$ and a $b$ such that
     $$
     G_2(\xi) = a \cdot G_1(\xi) + b
     $$
-    for all $\in (S\times A)^\omega$.
+    for all $\xi \in (S\times A)^\omega$.
     \end{theorem}
 
     \vspace{0.5cm}
@@ -940,7 +940,7 @@
     A \emph{MOMDP} is an MDP with more than one reward function. A \emph{MORL objective} $O$ is a function that takes $k$ policy evaluation functions $J_1 \dots J_k$ and returns a total ordering $\prec_O$ over $\Pi$. 
 
     \vspace{0.5cm}
-    A MOMDP $M_1 = (S,A,T,\{R_1 \dots R_k\},\gamma)$ with objective $O$ is equivalent to an MDP $M_2 = (S,A,T,R,\gamma)$ if and only if $M_1$'s policy order is $\prec_{O,M}$. In this case, we say that $M_1$ with $O$ is \emph{scalarized} by $R$.
+    A MOMDP $M_1 = (S,A,\tau,\mu_0,\{R_1 \dots R_k\},\gamma)$ with objective $O$ is equivalent to an MDP $M_2 = (S,A,\tau,\mu_0,R,\gamma)$ if and only if $M_2$'s policy order is $\prec_{O,M_1}$. In this case, we say that $M_1$ with $O$ is \emph{scalarized} by $R$.
 
     \vspace{0.5cm}
     \begin{theorem}\label{thm:morl_affine}
