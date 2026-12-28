@@ -129,7 +129,7 @@ backdoors were taught in-person.
 
   \item[16:00] Paper reading:
     \href{https://arxiv.org/html/2406.02619v1}{\textbf{Unelicitable Backdoors
-    via Cryptographic Transformer Circuits}};
+    in Language Models via Cryptographic Transformer Circuits}};
     \href{https://arxiv.org/html/2605.04209v2}{\textbf{Undetectable Backdoors
     in Model Parameters: Hiding Sparse Secrets in High Dimensions}} (with an
     isotropic Gaussian dither of the weights);
@@ -137,11 +137,11 @@ backdoors were taught in-person.
     Undetectable Backdoors in Deep Neural Networks}} (deep networks, but
     constrained architecture);
     \href{https://arxiv.org/html/2605.13214}{\textbf{Backdoor Channels Hidden
-    in Latent Space: Cryptographic Undetectability in Modern Neural Networks}}
+    in Latent Space: Extending Cryptographic Undetectability to Modern Neural Networks}}
     (conjectured white box undiscoverable).
-    What is the advantage of their backdoor in Section 4.2 compared to Section
+    In the first paper, what is the advantage of their backdoor in Section 4.2 compared to Section
     4.1? What are the limitations of the current approaches? How bad would this
-    be for the worst-case interp stuff from yesterday (in the current form and
+    be for the worst-case interp stuff from E.3 (in the current form and
     in a more sophisticated setting)?
 
   \item[16:50] \textbf{Pause}
@@ -169,7 +169,7 @@ teaching guide that outlines how this material was taught in-person.
 \end{callout}
 
 Read the description here for an intuitive idea, and for mathematical details
-and the exercises read the corresponding pdf files.
+and the exercises read the later sections of this sheet.
 
 \subsection{Introduction to steganography}
 \label{sec:intro-stego}
@@ -310,9 +310,9 @@ the token according to cumulative probability intervals:
   \item fox if $0.8 \leq u < 1$
 \end{itemize}
 
-The paper keeps this exact sampling procedure, but instead of using fresh
+The paper \href{https://openreview.net/pdf?id=fq6aQoMSHz}{Undetectable Steganography for Language models} keeps this exact sampling procedure, but instead of using fresh
 randomness, it generates the random value using a secret-keyed pseudorandom
-function (PRF). The authors describe their universal steganographic scheme in
+function (PRF). The author, Or Zamir, describes the universal steganographic scheme in
 the following way:
 
 \begin{enumerate}
@@ -1331,7 +1331,7 @@ Cryptographic Backdoors:
 
 \begin{itemize}
   \item \href{https://arxiv.org/abs/2409.03077}{``Backdoor Defense,
-        Learnability and Obfuscation''} (Paul Christiano)
+        Learnability and Obfuscation''} (Paul Christiano et al.)
   \item \href{https://arxiv.org/abs/2406.05660}{``Injecting Undetectable
         Backdoors in Obfuscated Neural Networks and Language Models''}
 \end{itemize}
