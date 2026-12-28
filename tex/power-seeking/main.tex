@@ -31,6 +31,8 @@
 \author{\authorname{Leon Lang}\\ \affiliation{Iliad}}
 \date{April 2026}
 
+\crefname{point}{Point}{Points}
+\crefname{condition}{Condition}{Conditions}
 \begin{document}
 \maketitle
 
@@ -144,15 +146,16 @@ Making the central claim precise requires formalising three phrases. The rest of
 worksheet is organised around them and then proving the result:
 
 \begin{enumerate}
-  \item \emph{for the majority of reward functions}: How do we count reward functions?
-  \item \emph{a suitable decision rule}: Which ways of turning a
+  \crefalias{enumi}{point}
+  \item\label{pt:majority} \emph{for the majority of reward functions}: How do we count reward functions?
+  \item\label{pt:rule} \emph{a suitable decision rule}: Which ways of turning a
   reward function into behaviour are covered (maximization is only one)?
-  \item \emph{keeping more options open}: How do we measure that one situation leaves more achievable than
+  \item\label{pt:options} \emph{keeping more options open}: How do we measure that one situation leaves more achievable than
   another?
 \end{enumerate}
 
 We formalise all three and then prove the resulting theorems. The setup below fixes the
-environment; the three numbered sections that follow take up points~(1), (2), and~(3) in turn.
+environment; the three numbered sections that follow take up \cref{pt:majority,pt:rule,pt:options} in turn.
 
 % ================================================
 
@@ -244,7 +247,7 @@ $\Dist$. Realistic distributions are far less symmetric; the results ahead need 
 
 \section{Suitable decision rules}\label{prob:decision_rules}
 
-This section takes up point~(2): \emph{which} ways of turning a reward function into
+This section takes up \cref{pt:rule}: \emph{which} ways of turning a reward function into
 behaviour we will cover. We first extend the reinforcement-learning setup with the value
 function and a change of variables that isolates the role of the reward; we then define
 decision rules and single out the class --- the \emph{expected-utility-determined} rules
@@ -367,7 +370,7 @@ $$
 Because $g$ takes \emph{multisets} as inputs, it cannot depend on any ordering of the
 options --- only on which qualities occur and with what multiplicity. Thus $p$ sees the
 options only through the two multisets of qualities, those of the chosen set $X$ and of the
-full menu $\F(s)$. These are the rules we call \textbf{suitable} in point~(2) of the
+full menu $\F(s)$. These are the rules we call \textbf{suitable} in \cref{pt:rule} of the
 introduction.
 \end{definition}
 
@@ -474,7 +477,7 @@ $$
 
 \section{Keeping options open}\label{prob:options}
 
-We now take up point~(3): what it means for one action to keep more options open than another.
+We now take up \cref{pt:options}: what it means for one action to keep more options open than another.
 The options realizable from $s$ decompose according to the first action taken.
 
 \begin{definition}[Options under an action]\label{def:options_action}
@@ -505,8 +508,9 @@ Let $R'$ be the set of states reachable from $s$ along a trajectory whose first 
 (so $s \in R'$). A permutation $\phi$ of $\cS$ with $\phi(s) = s$ \textbf{embeds $a'$ into $a$
 at $s$} if
 \begin{enumerate}
-  \item $T(\phi(s'') \mid s, a) = T(s'' \mid s, a')$ for all $s''$; and
-  \item for every $s' \in R'$ with $s' \ne s$ and every action $b$, there is an action
+  \crefalias{enumi}{condition}
+  \item\label{cond:embed-first} $T(\phi(s'') \mid s, a) = T(s'' \mid s, a')$ for all $s''$; and
+  \item\label{cond:embed-later} for every $s' \in R'$ with $s' \ne s$ and every action $b$, there is an action
   $b'$ with $T(\phi(s'') \mid \phi(s'), b') = T(s'' \mid s', b)$ for all $s''$.
 \end{enumerate}
 \end{definition}
@@ -527,7 +531,7 @@ $T^\pi e_{s'} = T(\cdot\mid s',\pi(s'))$ (with $T^\pi$ linear), and relabelling 
 indicators, $\phi\cdot e_{s'} = e_{\phi(s')}$ (with $\phi\cdot$ linear).
 
 Fix a policy $\pi$ with $\pi(s) = a'$, and define a policy $\rho$ by $\rho(s) := a$ and, for
-each $s' \in R'$ with $s' \ne s$, $\rho(\phi(s')) := b'$, the action supplied by condition (2) for
+each $s' \in R'$ with $s' \ne s$, $\rho(\phi(s')) := b'$, the action supplied by \cref{cond:embed-later} for
 $b = \pi(s')$ (arbitrary off $\phi(R')$; $\phi$ is injective, so this is unambiguous).
 
 \emph{The $a'$-dynamics stay in $R'$.} If $v$ is supported on $R'$, so is $T^\pi v$: from any
@@ -538,8 +542,8 @@ particular $(T^\pi)^t e_s$ is supported on $R'$ for every $t$.
 \begin{equation*}
 T^\rho e_{\phi(s')} = T(\cdot \mid \phi(s'),\, \rho(\phi(s'))) = \phi \cdot T(\cdot\mid s',\, \pi(s')) = \phi\cdot(T^\pi e_{s'}),
 \end{equation*}
-where for $s' = s$ this is condition (1) (using $\pi(s)=a'$ and $\rho(s)=a$), and for $s' \ne s$ it is
-condition (2) (with $b = \pi(s')$). Hence, for $v$ supported on $R'$,
+where for $s' = s$ this is \cref{cond:embed-first} (using $\pi(s)=a'$ and $\rho(s)=a$), and for $s' \ne s$ it is
+\cref{cond:embed-later} (with $b = \pi(s')$). Hence, for $v$ supported on $R'$,
 $$
 T^\rho(\phi\cdot v) = \sum_{s'\in R'} v_{s'}\, T^\rho e_{\phi(s')} = \sum_{s'\in R'} v_{s'}\, \phi\cdot(T^\pi e_{s'}) = \phi\cdot(T^\pi v).
 $$
