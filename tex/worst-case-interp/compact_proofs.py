@@ -872,7 +872,7 @@ Another related notion would be to track the FLOPs needed to run the proof.
 We see that the symmetric proof takes about half of the time compared to the brute force one. 
 This makes sense: 
 
-There is a total of $d^2$ inputs that the brute force proof needs. On the other hand the symmetric proof needs only $\frac{d(d+1)}{2}$ inputs. But note that our architecture was very simple -- we can't expect such an easy improvement in general. Note also that asymptotically both proofs scale **quadratically** in $d$.
+There is a total of $d^2$ inputs that the brute force proof needs. On the other hand the symmetric proof needs only $\frac{d(d+1)}{2}$ inputs. But note that our architecture was very simple -- we can't expect such an easy improvement in general. Note also that asymptotically, counted in inputs, both proofs scale **quadratically** in $d$.
 
 On the other hand the convex proof scales only **linearly** in $d$. This is great, but it comes at a great cost: Our bound is very bad and we find ourselves on the other end of the trade-off, close to a vacuous proof. In fact, there is a straightforward explanation why our bound will always be comparatively coarse. Can you figure out why?
 '''
