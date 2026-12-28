@@ -885,9 +885,9 @@ r'''
 <details>
   <summary>The reason...</summary>
 
-...that we should expect a very coarse bound in the expression $$ \big[ \sum_{t_1} L(g_\theta(t_1,t_1),t_1) + \sum_{t_1<t_2} L(g_\theta(t_1,t_1), t_2) + L(g_\theta(t_2,t_2), t_2) \big].$$
+...that we should expect a very coarse bound in the expression $$ \big[ \sum_{t_1} L(g_\theta(2\cdot t_1.E),t_1) + \sum_{t_1<t_2} \big( L(g_\theta(2\cdot t_1.E), t_2) + L(g_\theta(2\cdot t_2.E), t_2) \big) \big].$$
 
-is the middle term $ L(g_\theta(t_1,t_1), t_2)$. This term computes the cross-entropy loss **not** between $\ell_{[t_1,t_1]}$ and $t_1= max([t_1,t_1])$, but between $\ell_{[t_1,t_1]}$  and $t_2$.
+is the middle term $ L(g_\theta(2\cdot t_1.E), t_2)$. This term computes the cross-entropy loss **not** between $\ell_{[t_1,t_1]}$ and $t_1= max([t_1,t_1])$, but between $\ell_{[t_1,t_1]}$  and $t_2$.
 Thus even if our model performed optimally, this term would remain high.
 </details>
 '''
