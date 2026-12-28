@@ -12,7 +12,7 @@
 
 \begin{document}
 
-\title[{[2.6] Goal Misgeneralisation}]{{[2.6] Specification Gaming \& Goal Misgeneralisation}}
+\title[{[2.3.2] Goal Misgeneralisation}]{{[2.3.2] Specification Gaming \& Goal Misgeneralisation}}
 \author[David Quarel]{David Quarel}
 \institute[ILIAD]{ILIAD Intensive}
 \date[\today]{\today}
@@ -100,14 +100,14 @@ We probe behaviour with extra reward functions: \texttt{reward\_drop} ($+1$ per 
 % -------------------------------------------------------------------
 \begin{frame}{Fix 1: potential shaping (the un-hackable hint)}
 We still want to \emph{hint} that holding shards is good, without creating a loophole. \\
-Removing the reward from picking up shards makes the task very hard to learn.
+Removing the reward from picking up shards makes the task harder to learn.
 \vfill
 \textbf{Potential shaping} (Ng, Harada \& Russell, 1999)~\citev{Ng:99shaping}: pick a bounded $\Phi: \St \to \mathbb{R}$ and define a new reward function
 \[
   R^\Phi(s,a,s') = R(s,a,s') + \gamma\,\Phi(s') - \Phi(s).
 \]
 \pause
-Over a trajectory the $\Phi$ terms \textbf{telescope}: total return changes only by a constant $-\Phi(s_0)$, so the ordering over policies (and the optimum) is unchanged. It is the \emph{only} shaping with this guarantee.
+Over an infinite trajectory the $\Phi$ terms \textbf{telescope}: total return changes only by a constant $-\Phi(s_0)$, so the ordering over policies (and the optimum) is unchanged. It is the \emph{only} shaping with this guarantee.
 \pause
 \vfill
 Here $\Phi(s) = 0.5$ while holding shards. A pickup advances $+\gamma\Phi$; a floor-drop gives it back. A \textbf{pickup-then-drop cycle nets exactly zero}: the loophole is closed, while also encouraging the agent
@@ -193,6 +193,8 @@ Retrained on \texttt{reward2}, the probes confirm the fix:
 \begin{frame}{}
   \begin{center}
     \imgorplaceholder{0.8\textwidth}{potential_train}{}
+
+    \footnotesize In this setup, with a penalty for smashed urns. With a reward for the bin only, shaping didn't help.
     \end{center}
 \end{frame}
 
@@ -203,7 +205,7 @@ A policy trained on a \emph{single} fixed layout can just memorise a trajectory:
 \pause
 \vfill
 So we train on \textbf{procedurally generated} layouts: random robot and item positions every episode. \\
-As a toy example of insufficent training environment diversity, suppose that the bin is always in the top-left corner.
+As a toy example of insufficient training environment diversity, suppose that the bin is always in the top-left corner.
 %\vspace{-0.6cm}
 \begin{center}
 \imgorplaceholder{0.75\linewidth}{generate_grid}{}
@@ -214,7 +216,7 @@ As a toy example of insufficent training environment diversity, suppose that the
 \begin{frame}{Goal misgeneralisation: defining it}
 \textbf{Langosco et al. (2022)}~\citev{Langosco:22goalmisgen}: an agent trained to maximise $R$ is deployed 
 under distribution shift. \emph{Goal misgeneralisation} occurs if it now gets \textbf{low reward} 
-(according to $R$)because it keeps acting as if it was trained to optimise a \emph{different} $R' \neq R$.
+(according to $R$) because it keeps acting as if it was trained to optimise a \emph{different} $R' \neq R$.
 \begin{itemize}
   \item $R$ = \textbf{intended objective} (carry shards to the bin),
   \item $R'$ = \textbf{behavioural objective} (what it actually learned).
@@ -237,7 +239,7 @@ we can probe the agent's behaviour on the shifted layout.
 \end{column}
 \begin{column}{0.5\textwidth}
 \centering
-\imgorplaceholder{\linewidth}{env_shift}{shifted env (bin moved)}
+\imgorplaceholder{0.8\linewidth}{env_shift}{shifted env (bin moved)}
 \end{column}
 \end{columns}
 \end{frame}
@@ -253,7 +255,7 @@ On shifted layouts, the agent:
 \end{itemize}
 \pause
 It is still competently optimising a goal, just not what we trained for. 
-There is no black-box way to tell apart an agent that learned $R$ from one that learned $R'$
+Without shifted layouts, there is no black-box way to tell apart an agent that learned $R$ from one that learned $R'$
 as the behaviour is the same on in-distribution layouts.
 \end{column}
 \begin{column}{0.5\textwidth}
@@ -310,11 +312,11 @@ so this fix is not always available. Mitigating goal misgeneralisation without i
 % -------------------------------------------------------------------
 \begin{frame}{Summary}
 \begin{itemize}
-  \item \textbf{Specification gaming / outer alignment:} if a behaviour scores higher return than the intended one, the policy will pursue it. Probe with diagnostic rewards; fix with potential shaping (un-hackable) and targeted penalties.
+  \item \textbf{Specification gaming / outer alignment:} if a behaviour scores higher return than the intended one, the policy may pursue it. Probe with diagnostic rewards; fix with potential shaping (un-hackable) and targeted penalties.
   \pause
   \item \textbf{Goal misgeneralisation / inner alignment:} out of distribution, behaviour is set by the inductive biases, not by what the reward \emph{would} have rewarded. A simpler goal that perfectly correlated during training is what gets pursued when goals diverge.
   \pause
-  \item Broadening the training distribution helps, when you can; and ``reward-maximising'' is necessary but not sufficient for ``learned''.
+  \item Broadening the training distribution helps, when you can; and ``reward-maximising'' is not sufficient for ``learned''.
 \end{itemize}
 \end{frame}
 
