@@ -210,7 +210,7 @@ On the other hand, we could steer a model towards a desired behaviour, if we und
 All of these issues could be resolved, if the models were transparent to us (though this is not the only approach). So an important question to raise here is: 
 What do we mean when we talk of "a mechanistic understanding" of a model? When is a model transparent to us?
 
-This is a difficult question! Let's say you study a model and reverse engineered parts of it, like a circuit. How can you be sure that the circuit you found actually does the thing you are claiming it is? Let's look at the specific example of autoencoders. This is a quote from [*Towards Monosemanticity: Decomposing Language Models With Dictionary Learning*](https://transformer-circuits.pub/2023/monosemantic-features)
+This is a difficult question! Let's say you study a model and reverse engineer parts of it, like a circuit. How can you be sure that the circuit you found actually does the thing you are claiming it does? Let's look at the specific example of autoencoders. This is a quote from [*Towards Monosemanticity: Decomposing Language Models With Dictionary Learning*](https://transformer-circuits.pub/2023/monosemantic-features)
 
 >Usually in machine learning we can quite easily tell if a method is working by looking at an easily-measured quantity like the test loss. We spent quite some time searching for an equivalent metric to guide our efforts here, and unfortunately have yet to find anything satisfactory.
 >
@@ -232,14 +232,14 @@ See also Section 5 of this review [*Mechanistic Interpretability for AI Safety -
 r'''
 **Quantitative methods for interpretability**
 
-Having quantitative methods would not only make mechanistic interpretability research more rigorous. If we want to scale up methods to huge models, we will need to automate parts of the process and we won't be able to have a human in the loop at every crucial point. A lack of quantitative benchmarks makes this task seem almost impossible. To spoiler the punchline: Compact proofs provide such a quantitative benchmark, although they currently are infeasible for larger models.
+Having quantitative methods would not only make mechanistic interpretability research more rigorous. If we want to scale up methods to huge models, we will need to automate parts of the process and we won't be able to have a human in the loop at every crucial point. A lack of quantitative benchmarks makes this task seem almost impossible. To spoil the punchline: Compact proofs provide such a quantitative benchmark, although they currently are infeasible for larger models.
 
 Before getting into the details, let's nail down two things that we want to quantify. The following two points are taken from the [Compact proofs blog post](https://www.alignmentforum.org/posts/bRsKimQcPTX3tNNJZ/compact-proofs-of-model-performance-via-mechanistic#Introduction), see also this [comment](https://www.lesswrong.com/posts/LNA8mubrByG7SFacm/against-almost-every-theory-of-impact-of-interpretability-1?commentId=7fNRMke9Gc4QghYyf) by Ryan Greenblatt.
 
 >1. Correspondence (or faithfulness): How well our explanation reflects the model's internals.
 >2. Compression: Explanations compress the particular behavior of interest. Not just so that it fits in our heads, but also so that it generalizes well and is feasible to find and check.
 
-Specifically, the second points implies that the explanation, say the circuit that we discovered, should be more **compact** and therefore more understandable for us humans: The weights of a model are a perfectly faithful explanation of its behaviour, but this explanation is not helpful for us.
+Specifically, the second point implies that the explanation, say the circuit that we discovered, should be more **compact** and therefore more understandable for us humans: The weights of a model are a perfectly faithful explanation of its behaviour, but this explanation is not helpful for us.
 '''
 
 # ! CELL TYPE: markdown
@@ -258,7 +258,7 @@ END FILTERS
 # ! TAGS: []
 
 r'''
-An important insight that we will make is that our explanations are not as good as we might think. Specifically, **noise** in the model's weights seem negligible. But worst case bound imply that it could still be an important contributing factor. In fact, it might be that something that we deem as noise, is important for the model's computation, but we simply don't understand it. This issue with the noise is another point that a quantitative evaluation should be able to address.
+An important insight that we will make is that our explanations are not as good as we might think. Specifically, **noise** in the model's weights seems negligible. But worst-case bounds imply that it could still be an important contributing factor. In fact, it might be that something that we deem as noise, is important for the model's computation, but we simply don't understand it. This issue with the noise is another point that a quantitative evaluation should be able to address.
 '''
 
 # ! CELL TYPE: markdown
@@ -280,7 +280,7 @@ First of all, what do we mean by proof i.e. what are we trying to prove? Say we 
 $$ \mathbb{E}[f_\theta(x)] \leq b$$
 (or $\geq b$) where $f_\theta$ is a quantity that we are interested in bounding from above or below (depending on the quantity), such as loss or accuracy. 
 
-The compactness of a proof is determined by its length. A good proxy for the length is the FLOPS required to run the proof, see the [paper](https://arxiv.org/pdf/2406.11779) for more details.
+The compactness of a proof is determined by its length. A good proxy for the length is the number of FLOPs required to run the proof, see the [paper](https://arxiv.org/pdf/2406.11779) for more details.
 FILTERS: ~
 Author note: Maybe I will write more on this.
 END FILTERS
@@ -301,7 +301,7 @@ r'''
 # ! TAGS: []
 
 r'''
-We will see many examples of proofs and compare their performance below. The ideal goal here would be to have a pipeline that takes in a vague interpretation of the model, turn that into a rigorous proof, and evaluate the interpretation based on the correspondence and compactness of the proof.
+We will see many examples of proofs and compare their performance below. The ideal goal here would be to have a pipeline that takes in a vague interpretation of the model, turns that into a rigorous proof, and evaluates the interpretation based on the correspondence and compactness of the proof.
 
 As we will see below this turns out to be rather difficult, even in toy models. The takeaway here is that quantification seems to be a hard problem and the compact proof approach is an example of this.
 '''
@@ -510,7 +510,7 @@ r'''
 <details>
   <summary>A word on the "formal" in "formal proofs"</summary>
   
-  Strictly speaking we would want to formalize our proofs, meaning that we would rewrite them in a form that can be verified by a formal proof assistant such as Lean or Coq. For a more serious use case this would be indeed necessary, but for now I will leave it open to the you, the reader, to formalize the proof that you would want to be verified. Generally speaking, be aware though that Lean and Coq also have bugs!
+  Strictly speaking we would want to formalize our proofs, meaning that we would rewrite them in a form that can be verified by a formal proof assistant such as Lean or Coq. For a more serious use case this would be indeed necessary, but for now I will leave it open to you, the reader, to formalize the proof that you would want to be verified. Generally speaking, be aware though that Lean and Coq also have bugs!
   
 </details>
 '''
@@ -681,7 +681,7 @@ Our strategy in this section is:
 2. Use that to prove a bound for $f_\theta(t_1,t_2)$
 3. Compute the bound concretely
 
-Again, step 1 and 2 are the P1 part of our proof and step 3 is the P2 part of our proof.
+Again, steps 1 and 2 are the P1 part of our proof and step 3 is the P2 part of our proof.
 '''
 
 # ! CELL TYPE: markdown
@@ -706,7 +706,7 @@ r'''
   This follows from the following inequalities
 
   $$f_2(f_1(t\cdot x + (1-t)\cdot y))=f_2(t\cdot f_1(x) + (1-t)\cdot f_1(y))\leq t\cdot f_2(f_1(x)) + (1-t)\cdot f_2(f_1(y)) $$
-  where the first equality follows from linearity of $f_1$ and the second one from convexity of $f_2$.
+  where the first equality follows from linearity of $f_1$ and the inequality from convexity of $f_2$.
   
 </details>
 '''
@@ -732,7 +732,7 @@ r'''
 - $g_\theta(v)$ is a composition of linear functions, therefore also linear.
 
 - There are several ways to prove that $L$ is convex. One could verify that the Hessian of $L$ is positive semi-definite or directly apply Hölder's inequality. Let's use the latter approach.
-Our goal is to show that for $x\in \mathbb{R}^m$ we have the following function is convex
+Our goal is to show that for $x\in \mathbb{R}^m$ the following function is convex
 $$  -log(\frac{e^{x_i}}{\sum^m_{j=1}e^{x_j}}) $$
 where we fixed an $i\in \{1,...,m\}$ (corresponding to the correct label).
 We can rewrite the function as
@@ -769,7 +769,7 @@ From the symmetric proof section we have seen that expected loss is equal to $\f
 
 From the previous lemma we have seen, given $t_2>t_1$, that $ f_\theta(t_1,t_2)= L(g_\theta(t_1.E +t_2.E), t_2)\leq \frac{1}{2} \cdot L(g_\theta(2\cdot t_1.E), t_2) + \frac{1}{2} \cdot L(g_\theta(2\cdot t_2.E), t_2) $.
 
-Combining the previous two statements yield the desired statement.
+Combining the previous two statements yields the desired statement.
   
 </details>
 '''
@@ -866,13 +866,13 @@ plot_performance(performance, "Different proof strategies to upper bound loss")
 
 r'''
 Let's break down what we see. On the $x$-axis we have the time it took to run the proofs. This is a proxy for the compactness of the proof. 
-Another related notion would be to track the FLOPS needed to run the proof.
+Another related notion would be to track the FLOPs needed to run the proof.
 We see that the symmetric proof takes about half of the time compared to the brute force one. 
 This makes sense: 
 
-There is a total of $d^2$ inputs that the brute force proof needs. On the other hand the symmetric proof needs only $\frac{d(d+1)}{2}$ inputs. But note that our architecture was very simple -- we can't expect such an easy improvement in general. Note also that asymptotically both proofs scale **quadratic** in $d$.
+There is a total of $d^2$ inputs that the brute force proof needs. On the other hand the symmetric proof needs only $\frac{d(d+1)}{2}$ inputs. But note that our architecture was very simple -- we can't expect such an easy improvement in general. Note also that asymptotically both proofs scale **quadratically** in $d$.
 
-On the other hand the convex proof scales only **linearly** in $d$. This is great, but it comes at a great cost: Our bound is very bad and we find ourselves on the other end of trade off, close to a vacuous proof. In fact, there is a straight forward explanation why our bound will always be comparatively coarse. Can you figure out why?
+On the other hand the convex proof scales only **linearly** in $d$. This is great, but it comes at a great cost: Our bound is very bad and we find ourselves on the other end of the trade-off, close to a vacuous proof. In fact, there is a straightforward explanation why our bound will always be comparatively coarse. Can you figure out why?
 '''
 
 # ! CELL TYPE: markdown
@@ -886,7 +886,7 @@ r'''
 ...that we should expect a very coarse bound in the expression $$ \big[ \sum_{t_1} L(g_\theta(t_1,t_1),t_1) + \sum_{t_1<t_2} L(g_\theta(t_1,t_1), t_2) + L(g_\theta(t_2,t_2), t_2) \big].$$
 
 is the middle term $ L(g_\theta(t_1,t_1), t_2)$. This term computes the cross-entropy loss **not** between $\ell_{[t_1,t_1]}$ and $t_1= max([t_1,t_1])$, but between $\ell_{[t_1,t_1]}$  and $t_2$.
-Thus even if our model would perform optimally, this term would remain high.
+Thus even if our model performed optimally, this term would remain high.
 </details>
 '''
 
@@ -895,7 +895,7 @@ Thus even if our model would perform optimally, this term would remain high.
 # ! TAGS: []
 
 r'''
-This concludes the first example! In the next section, we will explore a slightly different set up, where our convex proof will yield useful results. After that we are ready to dig into the proofs of the paper and replicate some of them. These will turn out to be more difficult, but will also make use of more serious mechanistic machinery.
+This concludes the first example! In the next section, we will explore a slightly different setup, where our convex proof will yield useful results. After that we are ready to dig into the proofs of the paper and replicate some of them. These will turn out to be more difficult, but will also make use of more serious mechanistic machinery.
 '''
 
 # ! CELL TYPE: markdown
@@ -911,7 +911,7 @@ r'''
 # ! TAGS: []
 
 r'''
-We now slightly change our model and prove a new bound about it. This will be very similar to the previous section, but with better result.
+We now slightly change our model and prove a new bound about it. This will be very similar to the previous section, but with better results.
 '''
 
 # ! CELL TYPE: markdown
