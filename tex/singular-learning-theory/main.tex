@@ -1571,8 +1571,8 @@ implications of degeneracy in these maps for the \emph{loss landscape} in which
 deep learning algorithms operate.
 
 Recall the definitions of loss functions from \cref{sec:prelims}. In what
-follows, we assume that the per-example loss $L_{x,y}(w)$ depends on $w$ only
-through $\Phi(w)$, and work with the population loss
+follows, we assume that the per-example loss $L_{x,y}(w)$ is a differentiable
+function of $\Phi(w)$, and work with the population loss
     $L(w) = \E_{(x,y) \sim q}[L_{x,y}(w)]$.
 For statistical models,
 we use the expected negative log-likelihood
@@ -2103,7 +2103,7 @@ linear network introduced in \cref{sec:prelims}. In \cref{sec:degeneracy},
 we saw that DLN parameters exhibit varying degrees of degeneracy depending
 on the ranks of the component matrices (\cref{ex:dln-degeneracy},
 \cref{rem:rank}). The LLC makes this hierarchy quantitative: different
-ranks correspond to different learning coefficients, confirming that
+ranks can correspond to different learning coefficients, confirming that
 lower-rank parameters are geometrically ``simpler.''
 
 Consider the two-layer DLN $f_{A,B}(x) = BAx$ with
@@ -2255,7 +2255,7 @@ This is an example of \textbf{internal model selection} where there are two equa
     \end{equation}
     where the remainder is regular enough that
     \[
-        r'(t) = o(t^{-1}),
+        r'(t) = o\bigl((t\log t)^{-1}\bigr),
         \qquad
         r''(t) = o(t^{-2}).
     \]
@@ -2429,7 +2429,7 @@ Beyond the setting of Bayesian inference, the general role degeneracy plays in t
 
 Finally, there has been some attempt to theoretically investigate the links between degeneracy in deep learning and computational structure in models.
 %
-\citet{Clift+2021,Waring2021,Xu2021,Murfet2024,Murfet+Troiani2025} study degeneracies in a statistical model based on a parameterisation of the space of Turing machine programs, exploring links between degeneracy and computational structure.
+\citet{Clift+2021,Waring2021,Murfet2024,Murfet+Troiani2025} study degeneracies in a statistical model based on a parameterisation of the space of Turing machine programs (see also \citealp{Xu2021}), exploring links between degeneracy and computational structure.
 % 
 \citet[][Chapter~5]{Lau2025} and \citet{Urdshals+2025} develop a theory of minimum description length in degenerate statistical models.
 
@@ -3678,7 +3678,7 @@ The dimensionality of the space of degenerate directions is therefore
     \begin{equation*}
         \frac{-\log(a\epsilon)}{-\log\epsilon}
         = \frac{-\log a - \log\epsilon}{-\log\epsilon}
-        = 1 + \frac{\log a}{-\log\epsilon}
+        = 1 + \frac{\log a}{\log\epsilon}
         \;\xrightarrow{\epsilon\to 0}\; 1.
     \end{equation*}
     Therefore $V(a\epsilon)/V(\epsilon) \to a^{\lambda}$. Taking
@@ -4167,12 +4167,12 @@ Substituting into \eqref{eq:rlct} gives
     \item
         By definition, the partition function is
         \begin{equation*}
-            Z_n = \int_\W \varphi(w) \prod_{i=1}^n p(x^{(i)} \mid w)\, dw.
+            Z_n = \int_\W \varphi(w) \prod_{i=1}^n p(y^{(i)} \mid x^{(i)}, w)\, dw.
         \end{equation*}
         Since $\W = \U \sqcup \V$ is a disjoint union, the integral splits additively:
         \begin{align*}
-            Z_n &= \int_\U \varphi(w) \prod_{i=1}^n p(x^{(i)} \mid w)\, dw
-                + \int_\V \varphi(w) \prod_{i=1}^n p(x^{(i)} \mid w)\, dw \\
+            Z_n &= \int_\U \varphi(w) \prod_{i=1}^n p(y^{(i)} \mid x^{(i)}, w)\, dw
+                + \int_\V \varphi(w) \prod_{i=1}^n p(y^{(i)} \mid x^{(i)}, w)\, dw \\
                 &= Z_n(\U) + Z_n(\V).
         \end{align*}
         Recalling that $F_n = -\log Z_n$ and similarly for the local free energies,
