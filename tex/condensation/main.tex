@@ -16,6 +16,7 @@
 \title{Condensation}
 \author{Satya Benson}
 \date{21 September 2026}
+\crefname{question}{Question}{Questions}
 \begin{document}
 \maketitle
 
@@ -843,8 +844,8 @@ It vanishes under the Markov condition. \Cref{ex:scores} proves the
 decomposition.
 
 An agent that answers queries about a block $B$ pays $\chi(B)$, and no
-latent model does better than $H(X_B)$. The gap splits into exactly our two
-defects. Short descriptions for the queries an agent cares about \emph{are}
+latent model does better than $H(X_B)$. The gap splits into exactly our two kinds of
+defect. Short descriptions for the queries an agent cares about \emph{are}
 small defects. For $i\in A$, the singleton gap $\chi(\{i\})-H(X_i)$ bounds
 $H(Y_{\Up A}\mid X_i)$, the reconstruction hypothesis of
 \cref{thm:correspondence} (\cref{ex:scores}).
@@ -855,7 +856,7 @@ not always a single model minimizing the score for every block.
 \paragraph{Reconstruction: no dead weight.}
 The concept at $A$ is used whenever any observation in $A$ is. Information
 that only some of those circumstances can use is stored where it is dead
-weight most of the time the concept is used. The reconstruction error
+weight some of the time the concept is used. The reconstruction error
 $H(Y_{\Up A}\mid X_i)$ measures exactly the part of the concept that a query
 about $X_i$ pays for but cannot pin down. In the top-latent model of
 \cref{ex:failed}, $Y_{\{1,2,3\}}=(S,P,Q)$ carries the bit $Q$, which is dead
@@ -1005,7 +1006,7 @@ $N\delta+(N-1)\eta_Z$. The restriction $r<|A|$ ensures witnesses exist.
 \end{enumerate}
 \end{solution}
 
-Eisenstat's almost-perfect condensation \citep{eisenstat2025condensation}
+Eisenstat's almost-perfect condensation \citep{eisenstat2026directions}
 builds in block witnesses of this kind, with a threshold $r$ on $|A\cap B|$
 that lets small latents absorb local noise.
 
@@ -1300,7 +1301,7 @@ group center. This example motivates block witnesses (\cref{sec:blocks}).
 \paragraph{Source.}
 The motivating hierarchy is from Gillen and Chiang,
 \emph{A summary of
-Condensation and its relation to Natural Latents}~\citep{gillen2026summary}, \S1.1.1. The finite law,
+Condensation and its relation to Natural Latents}~\citep{gillen2026summary}, section ``Example application''. The finite law,
 illustration, and exact score comparisons above are this course's adaptation.
 
 \section{Condensation in context}
@@ -1542,12 +1543,13 @@ link}. The questions are reproduced here because the form cannot typeset
 mathematics.
 
 \subsection{Questions}
-Use base-two logarithms. In questions 1--3, $S,P,Q$ are independent fair bits and
+Use base-two logarithms. In \crefrange{q:information}{q:singletons}, $S,P,Q$ are independent fair bits and
 $X_1=(S,P)$, $X_2=(S,Q)$, $X_3=(P,Q)$, with latents $Y_{\{1,2\}}=S$,
 $Y_{\{1,3\}}=P$ and $Y_{\{2,3\}}=Q$.
 
 \begin{enumerate}
-\item What is $I(X_1;X_2)$?
+\crefalias{enumi}{question}
+\item\label{q:information} What is $I(X_1;X_2)$?
 \begin{itemize}
 \item $0$
 \item $1$
@@ -1563,7 +1565,7 @@ $Y_{\{1,3\}}=P$ and $Y_{\{2,3\}}=Q$.
 \item $2$
 \end{itemize}
 
-\item Now put $Y_{\{i\}}=X_i$ at each singleton address, with every other latent
+\item\label{q:singletons} Now put $Y_{\{i\}}=X_i$ at each singleton address, with every other latent
 constant. Which condition fails?
 \begin{itemize}
 \item the latent variable model condition (LVM)
