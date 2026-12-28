@@ -60,7 +60,7 @@ class Agent:
     def move_iterated(self, my_hist, opp_hist, t) -> Move: # League B
 \end{verbatim}
 
-In League A a bot may query: \texttt{opp.move\_against(SELF)} (the opponent's move against you), \texttt{opp.move\_against(DEFECT\_BOT)}, \texttt{opp.move\_against(COOP\_BOT)}, and \texttt{opp.source} (the opponent's canonical source). League B provides only the two history lists and the round index \texttt{t}.
+In League A a bot may query: \texttt{opp.move\_against(SELF)} (the opponent's move against you), \texttt{opp.move\_against(DEFECT\_BOT)}, \texttt{opp.move\_against(COOP\_BOT)}, and \linebreak\texttt{opp.source} (the opponent's canonical source). League B provides only the two history lists and the round index \texttt{t}.
 
 \textbf{How circular queries resolve.} Two source-reading bots can each ask ``what does the other do against me?'', which is circular. Rather than simulate the recursion, the engine treats every ``what does the opponent do against X?'' query as a \emph{provability} question and computes the fixed point directly, the same Löbian move that lets two FairBots cooperate. When no stable resolution exists, it applies a \emph{no-wishful-thinking} rule: if cooperation cannot be established, default to D.
 
