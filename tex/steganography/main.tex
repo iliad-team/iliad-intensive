@@ -787,7 +787,7 @@ distribution
     g_i \sim \mathcal N(0, I_d + \theta ss^\top),
 \]
 where \(s\) is a secret sparse vector. This vector \(s\) acts as the
-backdoor key. Under the sparse PCA hardness assumption, these spiked
+backdoor key. Under the sparse PCA hardness assumption, and as long as \(n\) is not too large, these spiked
 weights are computationally hard to distinguish from ordinary Gaussian
 weights, so the model still appears to have been trained honestly.
 
