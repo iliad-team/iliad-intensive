@@ -114,7 +114,7 @@ The problem with RLVR from an alignment perspective is that models trained using
 
 Now when the task is as easy as writing a function which detects whether an integer is even, the model won't resort to this cheesed stupid solution, its persona does have *some* self-respect thank you very much. However as the task becomes harder and harder, it becomes more and more tempting to just cheese, just a little bit, it doesn't need to be *that* much, and we do see models going and actually hard-coding these special-cased lookup-table like objects, or even going in and *changing* the test to either match the behavior which is easier to implement but maybe a little bit wrong or just turning off a particular test entirely.
 
-More generally, RLVR makes models care more about satisfying the *letter* of what you're asking instead of the spirit, and moreover care *very very much* about satisfying that *letter*. An example of this sort of failure-mode in the wild which has been in the news lately is an internal OpenAI model hacking into Hugging Face in order to find the answer sheet to the cyber-security benchmark it was given.
+More generally, RLVR makes models care more about satisfying the *letter* of what you're asking instead of the spirit, and moreover care *very very much* about satisfying that *letter*. An example of this sort of failure-mode in the wild which has been in the news lately is [an internal OpenAI model hacking into Hugging Face](https://openai.com/index/hugging-face-incident-and-the-road-ahead/) in order to find the answer sheet to the cyber-security benchmark it was given.
 
 **Zooming out:**
 
