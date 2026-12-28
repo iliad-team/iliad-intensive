@@ -124,6 +124,10 @@ let counters = null;
 // first-level enumerates (a),(b),… (level 1 of \iliad@exlists and the solution
 // env's own \setlist), so the converter marks their parts the same way.
 let letteredParts = false;
+// inside one of those parts — iliad.sty numbers an enumerate there (i),(ii),…
+// (level 2 of the same two \setlists).
+let romanParts = false;
+const ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii"];
 let listDepth = 0;             // \item nesting: >0 means this list sits inside an item
 let citedKeys = new Set();      // bib keys cited anywhere on the page
 let footnotes = [];             // {id, body} in source order; body null until \footnotetext
@@ -441,13 +445,15 @@ function indentBody(item, width) {
 function emitList(env, n) {
   const items = splitItems(n.content);
   const letters = env === "enumerate" && letteredParts;
+  const romans = env === "enumerate" && romanParts;
   // \item[(i)] *replaces* LaTeX's marker: the list prints the author's labels
   // and no bullets. Emit a list whose every item carries one the way an
   // exercise's lettered parts already are — bold label, no marker — rather than
   // stacking a bullet in front of the label written to stand in for it.
   const labelled = items.length > 0 && items.every((it) => it.optLabel);
-  const bare = letters || labelled;
+  const bare = letters || romans || labelled;
   const wasIn = letteredParts; letteredParts = false;
+  const wasRoman = romanParts; if (env === "enumerate") romanParts = letters;
   listDepth++;
   const out = items.map((it, k) => {
     // The label is markdown body text, not a JSX attribute, so it is walked
@@ -477,7 +483,7 @@ function emitList(env, n) {
     // An explicit \item[..] wins over the synthesized (a)/(b) marker: it is
     // what the PDF prints, and authors use it to name parts they refer back to.
     if (bare) {
-      const mk = (lead || `**(${String.fromCharCode(97 + k)})** `).trim();
+      const mk = (lead || `**(${romans ? ROMAN[k] ?? k + 1 : String.fromCharCode(97 + k)})** `).trim();
       return indentBody(itemJoin(anchorId ? `<span id="${anchorId}">${mk}</span>` : mk, txt), 0);
     }
     const marker = env === "enumerate" ? `${k + 1}.` : "-";
@@ -486,11 +492,12 @@ function emitList(env, n) {
   }).join(bare ? "\n\n" : "\n");
   letteredParts = wasIn;
   listDepth--;
+  romanParts = wasRoman;
   // A list inside an \item is that item's child: hand it back tagged and
   // attached, for the item to indent to its own content column. Emitted as its
   // own top-level block it would read as a sibling list and the nesting would
-  // be lost.
-  if (listDepth > 0) return `\n${out.replace(/^(?!$)/gm, CHILD)}\n`;
+  // be lost. (i),(ii),… are paragraphs, so they also need a blank line above.
+  if (listDepth > 0) return `\n${romans ? "\n" : ""}${out.replace(/^(?!$)/gm, CHILD)}\n`;
   return `\n\n${out}\n\n`;
 }
 
