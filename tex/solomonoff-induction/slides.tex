@@ -65,7 +65,7 @@
     \item Constructed as a single \textbf{Bayesian mixture} $\xi$ over a class $\cM$ of candidate environments, weighted by a prior $w_\nu$.
     \begin{itemize}
         \item Solomonoff: $\xi$ (eventually) predicts as well as the truth $\mu$.
-        \item AIXI: the Bayes-optimal policy $\pi_\xi^*$ (eventually) acts as well as the optimal policy $\pi_\mu^*$ for true environment $\mu$.
+        \item AIXI: the Bayes-optimal policy $\pi_\xi^*$ (eventually) acts as well as the optimal policy $\pi_\mu^*$ for true environment $\mu$ (for suitable classes $\cM$).
     \end{itemize}
     \pause
     \item Choose $\cM=$ all computable environments, prior $w_\nu = 2^{-K(\nu)}$ ($K$ is the ``complexity'' of the environment). Assumption ``$\mu\in\cM$'' becomes ``\emph{the universe is computable}'' and the prior 
@@ -145,7 +145,7 @@ Class $\cM=\{\nu_1,\nu_2,\dots\}$ with prior weights $w_\nu>0$, $\sum_\nu w_\nu 
 \begin{block}{Cumulative bound}
 \[
 S_\infty^\mu := \sum_{t=1}^{\infty} \sum_{x_{<t}} \mu(x_{<t})
-    \sum_{x_t \in \B} \big( P(x_t \mid x_{<t}) - \mu(x_t \mid x_{<t}) \big)^2
+    \sum_{x_t \in \B} \big( \xi(x_t \mid x_{<t}) - \mu(x_t \mid x_{<t}) \big)^2
 \;\leq\; -\ln w_\mu
 \]
 \end{block}
@@ -195,13 +195,13 @@ S_\infty^\mu := \sum_{t=1}^{\infty} \sum_{x_{<t}} \mu(x_{<t})
 \begin{frame}{Why care? Applications, approximations, critiques}
 \small
 \begin{itemize}
-    \item \textbf{A yardstick for prediction.} Solomonoff's bound~\citev{Solomonoff:78} is tight up to additive
+    \item \textbf{A yardstick for prediction.} Solomonoff's predictor~\citev{Solomonoff:78} is optimal up to additive
     $\sqrt{\cdot}$ terms~\citev{Hutter:01errbounds} and Pareto-optimal for general losses~\citev{Hutter:03optisp};
     it dissolves classic puzzles of Bayesian confirmation (zero-prior, black ravens)~\citev{Hutter:07confirmation}
     and grounds a \href{https://arxiv.org/abs/1105.5721}{Bayesian theory of induction}~\citev{Rathmanner:11treatise}.
     \item \textbf{Computable cousins that work.} Shrink $\cM$ and the same mixture becomes an algorithm:
     \href{https://doi.org/10.1109/18.382012}{context tree weighting}~\citev{Willems:95ctw} is the exact Bayes mixture over all
-    variable-order Markov models, in linear time; \href{https://direct.mit.edu/books/monograph/3813}{MDL}~\citev{Grunwald:07mdl}
+    variable-order Markov models of bounded depth, in linear time; \href{https://direct.mit.edu/books/monograph/3813}{MDL}~\citev{Grunwald:07mdl}
     replaces the mixture by its best single code; the
     \href{https://link.springer.com/chapter/10.1007/3-540-45435-7_15}{speed prior}~\citev{Schmidhuber:02speed} trades universality for computability.
     \item \textbf{Prediction is compression.} The Hutter Prize scores intelligence by compressed size of Wikipedia; LLMs
@@ -211,7 +211,7 @@ S_\infty^\mu := \sum_{t=1}^{\infty} \sum_{x_{<t}} \mu(x_{<t})
     conjectured as its best \href{https://arxiv.org/abs/2408.12065}{extant approximation}~\citev{Young:24transformers};
     $K$-complexity explains the simplicity bias behind generalisation~\citev{Goldblum:24nfl,Mingard:25occam}.
     \item \textbf{The critiques.} No elegant \emph{computable} universal predictor exists~\citev{Legg:06elegant};
-    different UTMs give non-equivalent priors~\citev{Wood:13nonequiv}; the ``Occam's razor'' reading is contested:
+    different UTMs give priors that agree only up to a constant factor~\citev{Wood:13nonequiv}; the ``Occam's razor'' reading is contested:
     the real assumption is computability of the world~\citev{Sterkenburg:16occam,Sterkenburg:26solomonoff}.
 \end{itemize}
 \end{frame}
@@ -224,7 +224,7 @@ S_\infty^\mu := \sum_{t=1}^{\infty} \sum_{x_{<t}} \mu(x_{<t})
     Total prediction error $\leq K(\mu)\ln 2$.
     \pause
     \item \textbf{AIXI} lifts this to action: the Bayes-optimal policy over the same universal mixture.
-    It learns to predict \emph{and} to act as well as if it knew the world.
+    It learns to predict as well as if it knew the world, but it explores too little to be guaranteed to act optimally in the limit.
     \pause
     \item \textbf{The catch:} both are \emph{incomputable} ($K$ is incomputable; $\cM$ is intractable to enumerate).
     They are gold standards, not computable algorithms, and the prior's $2^{-K(\nu)}$ hides a dependency

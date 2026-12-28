@@ -68,7 +68,7 @@
     \item \textbf{The common engine:} a single \textbf{Bayesian mixture} $\xi$ over a class $\cM$ of candidate environments, weighted by a prior $w_\nu$.
     \begin{itemize}
         \item Solomonoff: $\xi$ (eventually) predicts as well as the truth $\mu$.
-        \item AIXI: the Bayes-optimal policy $\pi_\xi^*$ (eventually) acts as well as the optimal policy $\pi_\mu^*$ for true environment $\mu$.
+        \item AIXI: the Bayes-optimal policy $\pi_\xi^*$ (eventually) acts as well as the optimal policy $\pi_\mu^*$ for true environment $\mu$ (for suitable classes $\cM$).
     \end{itemize}
     \pause
     \item \textbf{Universal} choice: $\cM=$ all computable environments, prior $w_\nu = 2^{-K(\nu)}$ ($K$ is the ``complexity'' of the environment). Assumption ``$\mu\in\cM$'' becomes ``\emph{the universe is computable}''.
@@ -77,7 +77,7 @@
 
 \begin{frame}{The Bayesian mixture $\xi$}
 \begin{block}{Definition}
-Class $\cM=\{\nu_1,\nu_2,\dots\}$ with prior weights $w_\nu>0$, $\sum_\nu w_\nu = 1$.
+Class $\cM=\{\nu_1,\nu_2,\dots\}$ with prior weights $w_\nu>0$, $\sum_\nu w_\nu \leq 1$.
 \[
 \xi(x_{1:t}) := \sum_{\nu \in \cM} w_\nu\, \nu(x_{1:t}).
 \]
@@ -171,7 +171,7 @@ $\pi_\xi^*$ with $\cM=$ all $\approx$computable environments\footnote{lower-semi
 Write $\xi_U$ for $\xi$ with this choice of $\cM$ and $w_\nu$, so \text{AIXI} = $\pi_{\xi_U}^*$.
 \end{block}
 \textbf{Intuition:} \emph{Act optimally according
-to environments that you believe to be in, assuming the simplest environments consistent with
+to environments that you believe you are in, assuming the simplest environments consistent with
 observations are more likely to be true.}
 \pause
 \begin{block}{AIXI, explicitly}
@@ -234,7 +234,7 @@ V_\xi^\pi(\aes_{<t}) - V_\mu^\pi(\aes_{<t}) \;\to\; 0 \qquad \mu^\pi\text{-almos
 \]
 \end{block}
 \textbf{Intuition:} \emph{Following policy $\pi$, pretending the environment is $\xi$, 
-eventually will act as if we knew the true environment $\mu$}.
+eventually will predict the value of $\pi$ as if we knew the true environment $\mu$}.
 \end{frame}
 
 \begin{frame}{Result 2: AIXI can't be fooled}
@@ -281,7 +281,7 @@ V_\mu^*(\aes_{<t}) - V_\mu^{\pi_\xi^*}(\aes_{<t}) \to 0 \quad \mu^\pi\text{-a.s.
 \textbf{Intuition:} \emph{If the class is learnable at all, the Bayes-optimal agent learns to act as well as the agent that knows the true $\mu$.}
 \pause
 \begin{itemize}
-    \item \textbf{But not for AIXI:} the theorem needs $\cM$ finite. Over all computable environments AIXI explores too little and is \emph{not} asymptotically optimal~\citev{Orseau:13nonlearn,Leike:15badpriors}, though some other policies are (see the safety slides).
+    \item \textbf{But not for AIXI:} the theorem's condition fails on AIXI's own histories. Over all computable environments AIXI explores too little and is \emph{not} asymptotically optimal~\citev{Orseau:13nonlearn,Leike:15badpriors}, though some other policies are (see the safety slides).
 \end{itemize}
 \end{frame}
 
