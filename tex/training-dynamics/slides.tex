@@ -56,7 +56,7 @@
 \end{frame}
 \begin{frame}{Safety motivations}
     \begin{itemize}
-        \item A central question in AI safety is how can we shape the training process to select an aligned instead of a harmful model (scheming, spiteful...)
+        \item A central question in AI safety is how we can shape the training process to select an aligned instead of a harmful model (scheming, spiteful...)
         \item Develop stronger interpretability methods by decomposing models throughout training
         \item Our approach is to develop better models of training to find control levers in the training process that make us confident training will select a safe model
     \end{itemize}
@@ -147,7 +147,7 @@ The input-output covariance is $\Sigma_{YX}=\mathbb{E}[yx^{\top}]=M$.
 \begin{equation*}
     \mathcal{L}(\theta) := \frac{1}{2} \lVert M - W_L\cdots W_1\rVert^2_F = \frac{1}{2} \lVert M - W\rVert^2_F
 \end{equation*}
-Initialize $\theta_0 \sim \mathcal{N}(0,d_L^{-\gamma}I)$, where $\gamma$ controls the initialization scale. The gradient flow is
+Initialize $\theta_0 \sim \mathcal{N}(0,n^{-\gamma}I)$, where $n$ is the width of the hidden layers and $\gamma$ controls the initialization scale. The gradient flow is
 \[
 \dot{W}_\ell = - \nabla_{W_{\ell}} \mathcal{L}(\theta).
 \]
@@ -371,7 +371,7 @@ For depth $L=2$:
 \begin{frame}{Learning rate: Edge of stability}
 Descent lemma: for an $L_{\mathrm{smooth}}$-smooth convex loss, the loss decreases if $0<\eta<2/L_{\mathrm{smooth}}$.
 \\
-The loss is nonconvex, but the Hessian oscillates near and slightly above $\frac{2}{\eta}$; this regularizes away sharp minima.
+The loss is nonconvex, but the largest Hessian eigenvalue oscillates near and slightly above $\frac{2}{\eta}$; this regularizes away sharp minima.
 
   \centering
   \includegraphics[width=\textwidth,height=0.57\textheight,keepaspectratio]{edge_of_stability.png}
@@ -394,7 +394,7 @@ The loss is nonconvex, but the Hessian oscillates near and slightly above $\frac
 \end{frame}
 \begin{frame}{References}
     \begin{itemize}
-        \item Menon, Govind. The geometry of the deep linear network. Symposium on Probability and Stochastic Processes. Cham: Springer Nature Switzerland, 2023.
+        \item Menon, Govind. The geometry of the deep linear network. Symposium on Probability and Stochastic Processes. Cham: Springer Nature Switzerland, 2025.
         \item Sibylle Marcotte, R\'emi Gribonval, and Gabriel Peyr\'e. Abide by the law and
 follow the flow: Conservation laws for gradient flows. \textit{Advances in neural
 information processing systems}, 36:63210–63221, 2023.
@@ -411,7 +411,7 @@ arXiv:1810.02281, 2018
 \end{frame}
 \sectionframe{Initialization, Width, and Depth}
 \begin{frame}{Training losses}
-Initialize weights: $\theta \sim \mathcal{N}(0,d_L^{-\gamma}I)$
+Initialize weights: $\theta \sim \mathcal{N}(0,n^{-\gamma}I)$
 \\
 $\gamma < 1$: large initialization, linear regime (NTK)
 \\
@@ -440,7 +440,7 @@ $\gamma = 1$: intermediate regime
 \end{frame}
 \begin{frame}{Lazy regime (NTK or linear regime)}
   \small
-  For a DLN of depth $L$ with initialization $\theta(0)\sim \mathcal{N}(0,\sigma^2 I)$ and $\sigma^2 = d_L^{-\gamma}$, with $\gamma < 1$:
+  For a DLN of depth $L$ with initialization $\theta(0)\sim \mathcal{N}(0,\sigma^2 I)$ and $\sigma^2 = n^{-\gamma}$, with $\gamma < 1$:
   \[
     \dot{W} \approx K_0(M-W).
   \]
@@ -527,7 +527,7 @@ Information Processing Systems}, 37:106059–106104, 2024.
 
 \begin{frame}{MLP and linear transformers}
   \small
-  \emph{Saddle-to-Saddle Dynamics Explains A Simplicity Bias Across Neural Network Architectures, Saxe et al.}
+  \emph{Saddle-to-Saddle Dynamics Explains A Simplicity Bias Across Neural Network Architectures, Yedi Zhang et al.}
 
   \vspace{0.2cm}
   \centering
@@ -602,7 +602,7 @@ Feature Learning in Two-layer Neural Networks}
   \[
     p^{\ast}(\theta)
     \propto
-    \exp\!\left(-\frac{2}{\eta\sigma^2}\mathcal{L}_N(\theta)\right)
+    \exp\!\left(-\frac{2}{\eta\sigma^2}\mathcal{L}(\theta)\right)
     \qquad \text{(Boltzmann)}.
   \]
 \end{frame}

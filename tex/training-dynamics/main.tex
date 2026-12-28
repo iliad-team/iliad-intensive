@@ -54,7 +54,7 @@
   \end{itemize}
 \end{learningoutcomes}
 
-Use LLMs to help you out when you spend longer than the suggested time (but make sure that you understand). Make sure you keep at least 30 minutes to do problem 3.
+Use LLMs to help you out when you spend longer than the suggested time (but make sure that you understand). Suggested times: 15 min for \cref{sec:td-geometry}, 20 for \cref{sec:td-gradflow}, 25 for \cref{sec:td-rich}, 15 for \cref{sec:td-lazy}, 15 for \cref{sec:td-mixed}, and 10 for \cref{sec:td-stochastic} (bonus). Make sure you keep at least 30 minutes to do \cref{sec:td-rich}.
 
 \textbf{References}: \cite{saxe2014}, \cite{achour2024}, \cite{tu2024}.
 
@@ -203,7 +203,8 @@ point}. \(\square\)
 
 \begin{exercise}[Critical-point structure]
 \label{ex:td-1c}
-Achour et al.~\cite{achour2024} show that every
+Achour et al.~\cite{achour2024} show that, if \(M\) has full rank and
+distinct singular values, every
 first-order critical point \(\theta = (W_1, \ldots, W_L)\) satisfies:
 there exists a subset \(S \subseteq \{1, \ldots, d\}\) such that
 
@@ -227,7 +228,9 @@ This is strictly positive whenever \(r < d\) (since all
 \(s_\alpha > 0\)), so these are not global minima. By the Hessian
 analysis (extending \cref{ex:td-1b}), the direction corresponding to
 ``switching on'' a missing mode \(\alpha \notin S\) is a descent
-direction, making these critical points saddle points. All critical
+direction, making these critical points saddle points. (For \(L \geq 3\)
+the Hessian can vanish in that direction, but switching on the mode still
+lowers the loss.) All critical
 points with \(|S| = d\) have \(W = M\) and \(\mathcal{L} = 0\): these
 are the global minima. Therefore there are \textbf{no spurious local
 minima} --- every local minimum is global. \(\square\)
@@ -259,7 +262,8 @@ For the dimension of the set of global minima,
 this invariance means the following. The global minima form the fiber
 \(\mu^{-1}(M)\), which contains
 the entire orbit \(GL_h \cdot \theta^*\) for any global minimizer
-\(\theta^*\). The orbit has dimension \(\sum_{l=1}^{L-1} d_l^2\) (the
+\(\theta^*\). When all layers have the same width
+and \(M\) is invertible, the orbit has dimension \(\sum_{l=1}^{L-1} d_l^2\) (the
 dimension of \(GL_h\)), so the set of global minima is a
 \textbf{continuous manifold of very high dimension} --- far from being
 isolated points. \(\square\)
@@ -676,7 +680,7 @@ approximation to the teacher. The gradient flow effectively performs a
 greedy SVD.
 
 \textbf{Connection to the saddle structure (\cref{ex:td-1c}):} The saddle
-points \(P_S M\) with \(|S| = k\) are exactly the best rank-\(k\)
+points \(P_S M\) with \(S = \{1, \ldots, k\}\) are exactly the best rank-\(k\)
 approximations to \(M\), with loss
 \(\frac{1}{2}\sum_{\alpha > k} s_\alpha^2\). The gradient flow
 trajectory passes \textbf{near} these saddles as it incrementally
@@ -689,7 +693,7 @@ direction that activates the next mode. \(\square\)
 \section{Lazy regime}
 \label{sec:td-lazy}
 
-We now show that large initialization freezes the NTK and eliminates the
+We now show that a frozen NTK eliminates the
 timescale separation found in \cref{sec:td-rich}. For clarity, we work with the
 \textbf{diagonal scalar} model from \cref{ex:td-1a}, so each mode
 \(\alpha\) is independent. This avoids matrix algebra and isolates the
@@ -707,7 +711,7 @@ current value of \(w\).
 
 \begin{exercise}[Linearizing the NTK]
 \label{ex:td-4a}
-Now initialize at a \textbf{large} value \(w_0 \gg s > 0\). Assume that in
+Now initialize at a \textbf{large} value \(w_0 \gg s > 0\). Show that in
 the early phase of training, while \(w\) has not changed much from
 \(w_0\), the ODE becomes approximately:
 
@@ -764,10 +768,12 @@ structure of the task.
 \(|w(t) - w_0| \leq |s - w_0| \approx w_0\) (since \(w_0 \gg s\)). The
 relative change in the NTK is
 \(\Delta(2w)/(2w_0) = (w_0 - s)/w_0 = 1 - s/w_0 \approx 1\), so the NTK
-does change significantly in absolute terms. However, the key point is
-that the dynamics remain well approximated by the linear ODE because the
-convergence rate is dominated by \(2w_0\), which is large and
-approximately constant throughout training. In the rich regime, by
+does change significantly in absolute terms. Hence, in this scalar
+model, the linear ODE describes only the first phase, \(t \ll 1/(2w_0)\). Later
+the rate \(2w\) falls with \(w\), and the final approach to \(s\) has rate
+\(2s\). In \cref{sec:td-mixed}, a threshold \(\tau\) much larger than \(s\) and
+\(w_0\) keeps the NTK close to \(2\tau\) throughout training, and the results of
+this section hold with the rate \(2\tau\) in place of \(2w_0\). In the rich regime, by
 contrast, the NTK changes from \(2w_0 \approx 0\) to \(2s\) --- a change
 of order \(s/w_0 \to \infty\) relative to the initial value --- making
 the linearization completely invalid. \(\square\)
@@ -790,8 +796,8 @@ Restoring the mode index, each mode satisfies
 \[w_\alpha(t) = s_\alpha + (w_0 - s_\alpha)\,e^{-2w_0 t}\]
 
 All modes converge at the \textbf{same exponential rate} \(2w_0\),
-regardless of \(s_\alpha\). The time for mode \(\alpha\) to go from
-\(w_0\) to within \((1-\epsilon)\) of \(s_\alpha\) is:
+regardless of \(s_\alpha\). The time for mode \(\alpha\) to cover a
+fraction \((1-\epsilon)\) of the way from \(w_0\) to \(s_\alpha\) is:
 
 \[t_\alpha^{\text{lazy}} = \frac{1}{2w_0}\ln\!\left(\frac{w_0 - s_\alpha}{\epsilon\,(w_0 - s_\alpha)}\right) = \frac{1}{2w_0}\ln\frac{1}{\epsilon}\]
 
@@ -832,13 +838,13 @@ key ideas using the diagonal scalar model.
 \label{ex:td-5a}
 In \cref{sec:td-rich,sec:td-lazy}, we
 studied the same ODE \(\dot{w}_\alpha = 2w_\alpha(s_\alpha - w_\alpha)\)
-in two limits: small \(w_0\) (rich) and large \(w_0\) (lazy). A more
-general model for a depth-2 DLN with balanced initialization at scale
+in two cases: small \(w_0\) (rich) and NTK frozen at \(2w_0\) (lazy). A more
+general model for a depth-2 DLN with random Gaussian initialization at scale
 \(\sigma\) and width \(n\) replaces the scalar NTK \(2w_\alpha\) by:
 
 \[\dot{w}_\alpha = 2\sqrt{w_\alpha^2 + \tau^2}\;(s_\alpha - w_\alpha)\]
 
-where \(\tau := \sigma^2 \sqrt{n}\) is a \textbf{threshold} parameter
+where \(\tau := \sigma^2 n\) is a \textbf{threshold} parameter
 that depends on the initialization scale and width.
 
 Verify that this ODE reproduces the two known regimes:
@@ -880,7 +886,7 @@ of \(w_0\)). \(\square\)
 \begin{exercise}[Two-phase dynamics]
 \label{ex:td-5b}
 At initialization, all modes
-start at \(w_\alpha(0) \sim \sigma^2 \ll \tau\) (since
+start at \(w_\alpha(0) \sim \sigma^2\sqrt{n} \ll \tau\) (since
 \(\sqrt{n} \gg 1\)). Observe that:
 
 \begin{itemize}
@@ -899,7 +905,7 @@ and what happens later?
 
 \begin{solution}[ex:td-5b]
 At initialization,
-\(w_\alpha(0) \sim \sigma^2 \ll \tau = \sigma^2\sqrt{n}\) (since
+\(w_\alpha(0) \sim \sigma^2\sqrt{n} \ll \tau = \sigma^2 n\) (since
 \(\sqrt{n} \gg 1\)). So initially all modes satisfy
 \(|w_\alpha| \ll \tau\).
 
@@ -1048,7 +1054,7 @@ The effective temperature is \(T = \eta\sigma^2/2\).
 
 \textbf{Small \(\eta\) (low temperature, \(\beta \to \infty\)):} The
 distribution concentrates sharply on the global minima of
-\(\mathcal{L}\). SGD converges to the lowest-loss minimizer without
+\(\mathcal{L}\). SGD itself converges to a nearby minimizer without
 exploring.
 
 \textbf{Large \(\eta\) (high temperature, \(\beta \to 0\)):} The
@@ -1084,7 +1090,7 @@ varies by direction. The Fokker-Planck current becomes:
 \[\mathbf{j} = -\nabla\mathcal{L}\,p - \frac{\eta}{2}\nabla\cdot(\Sigma(\theta)\,p)\]
 
 The second term introduces an \textbf{Itô drift}
-\(\frac{\eta}{2}\nabla\cdot\Sigma(\theta)\) that depends on the spatial
+\(-\frac{\eta}{2}\nabla\cdot\Sigma(\theta)\) that depends on the spatial
 variation of the noise covariance. In directions where \(\Sigma\) has
 large eigenvalues (high noise), the effective diffusion is strong and
 the system escapes easily from sharp regions of the loss landscape. In
@@ -1119,19 +1125,19 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
   \item The strong default suggestion for everyone is: Saxe et al. \href{https://arxiv.org/abs/1312.6120}{Exact solutions to the nonlinear dynamics of learning in deep linear neural networks}
   \item If you already feel comfortable with the content of Saxe's paper you can read about the alignment phase \href{https://arxiv.org/abs/2111.00034}{Neural Networks as Kernel Learners: The Silent Alignment Effect}
   \item For a more general perspective on the rich regime you can then read \href{https://arxiv.org/abs/2506.06489}{Alternating Gradient Flows: A Theory of Feature Learning in Two-layer Neural Networks}
-  \item For people with a strong algebraic geometry and representation geometry background read: \href{https://arxiv.org/abs/2411.19920}{Geometry of fibers of the multiplication map of deep linear neural networks} Simon Pepin Lehalleur et al. --- Stratifies global minima into orbits using quiver representation theory
+  \item For people with a strong algebraic geometry and representation theory background read: \href{https://arxiv.org/abs/2411.19920}{Geometry of fibers of the multiplication map of deep linear neural networks} Simon Pepin Lehalleur et al. --- Stratifies global minima into orbits using quiver representation theory
   \item For people with a strong dynamical system and differential geometry background read: \href{https://arxiv.org/abs/2411.09004}{The geometry of the deep linear network} Govind Menon --- Beautiful mathematical treatment of gradient flow in DLNs and a surprising mathematical result relating gradient flow and free-energy minimization. Makes implicit regularization explicit (under balanced assumptions)
-  \item For people who are much more empirically minded: \href{https://arxiv.org/abs/2602.07852}{Emergent Misalignment is Easy, Narrow Misalignment is Hard} --- When fine-tuned on data with harmful inputs, the model generalizes in harmful ways on other unrelated datasets. By regularizing, we can mitigate emergent misalignment
+  \item For people who are much more empirically minded: \href{https://arxiv.org/abs/2602.07852}{Emergent Misalignment is Easy, Narrow Misalignment is Hard} --- When fine-tuned on narrowly harmful data, the model generalizes in harmful ways on other unrelated datasets. By regularizing, we can mitigate emergent misalignment
   \item Literature Review: \href{https://arxiv.org/abs/2604.21691}{There Will Be a Scientific Theory of Deep Learning}
 \end{itemize}
 
 \subsection*{Loss landscape geometry}
 \begin{itemize}
-  \item \href{https://arxiv.org/abs/1605.07110}{Deep Learning without Poor Local Minima}, Kenji Kawaguchi --- For non-bottlenecked DLNs, all local minima are global
+  \item \href{https://arxiv.org/abs/1605.07110}{Deep Learning without Poor Local Minima}, Kenji Kawaguchi --- For DLNs with squared loss and any layer widths, all local minima are global
   \item \href{https://arxiv.org/abs/2107.13289}{The loss landscape of deep linear neural networks: a second-order analysis} Achour et al. --- First-order and second-order classification of critical points in DLN loss landscapes. Classifies strict and non-strict saddles.
-  \item \href{https://arxiv.org/abs/1910.01671}{Pure and Spurious Critical Points: a Geometric Study of Linear Networks} Matthew Trager et al. --- Defines spurious minima and counts the number of connected components of the global minima
+  \item \href{https://arxiv.org/abs/1910.01671}{Pure and Spurious Critical Points: a Geometric Study of Linear Networks} Matthew Trager et al. --- Defines spurious critical points and counts the number of connected components of the global minima
   \item \href{https://arxiv.org/abs/2411.19920}{Geometry of fibers of the multiplication map of deep linear neural networks} Simon Pepin Lehalleur et al. --- Stratifies global minima into orbits using quiver representation theory
-  \item \href{https://arxiv.org/abs/1412.0233}{The Loss Surfaces of Multilayer Networks} Anna Choromanska et al --- No-local-minima results in non-linear multilayer networks under some strong assumptions (spin glass models)
+  \item \href{https://arxiv.org/abs/1412.0233}{The Loss Surfaces of Multilayer Networks} Anna Choromanska et al --- Few poor local minima in large non-linear multilayer networks under some strong assumptions (spin glass models)
   \item \href{https://arxiv.org/abs/1802.10026}{Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs}, Timur Garipov et al --- Study the connectedness of global minima of loss landscapes (mode connectivity)
   \item \href{https://arxiv.org/abs/1712.10132}{The Multilinear Structure of ReLU Networks}, Thomas Laurent, James von Brecht --- Show that local minima are typically singular
   \item Classic result: \href{https://www.sciencedirect.com/science/article/abs/pii/0893608089900142}{Neural networks and principal component analysis: Learning from examples without local minima} Pierre Baldi et al. --- Original result that linear network landscapes have no spurious local minima (single hidden layer case)
@@ -1143,7 +1149,7 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
   \item Saxe et al. \href{https://www.pnas.org/doi/10.1073/pnas.1820226116}{A mathematical theory of semantic development in deep neural networks} --- Read the supplementary materials section to understand the exact solution of gradient flow dynamics in deep linear networks
   \item \href{https://arxiv.org/abs/2106.15933}{Saddle-to-Saddle Dynamics in Deep Linear Networks: Small Initialization Training, Symmetry, and Sparsity} Arthur Jacot et al. --- Studies the saddle-to-saddle dynamics in DLNs. Introduces the different regimes (lazy and rich)
   \item \href{https://arxiv.org/abs/2411.09004}{The geometry of the deep linear network} Govind Menon --- Beautiful mathematical treatment of gradient flow in DLNs and a surprising mathematical result relating gradient flow and free-energy minimization. Makes implicit regularization explicit (under balanced assumptions)
-  \item \href{https://arxiv.org/abs/2512.20607}{Saddle-to-Saddle Dynamics Explains A Simplicity Bias Across Neural Network Architectures} Saxe et al. --- Simplicity bias of gradient flow from DLNs extends to non-linear and transformer architectures under small initialization
+  \item \href{https://arxiv.org/abs/2512.20607}{Saddle-to-Saddle Dynamics Explains A Simplicity Bias Across Neural Network Architectures} Yedi Zhang et al. --- Simplicity bias of gradient flow from DLNs extends to non-linear and transformer architectures under small initialization
   \item \href{https://arxiv.org/abs/2307.00144}{Abide by the Law and Follow the Flow: Conservation Laws for Gradient Flows} --- Gives a recipe to exhaustively derive conservation laws through gradient flow
   \item \href{https://arxiv.org/abs/2302.11055}{SGD learning on neural networks: leap complexity and saddle-to-saddle dynamics} --- SGD builds up complex solutions by first learning simpler solutions and then composing them
   \item \href{https://arxiv.org/abs/2405.17580}{Mixed Dynamics In Linear Networks: Unifying the Lazy and Active Regimes} --- Unifies lazy and rich in 2-layer DLNs and gives conditions for the transition between them
@@ -1153,7 +1159,7 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
   \item \href{https://arxiv.org/abs/2506.06489}{Alternating Gradient Flows: A Theory of Feature Learning in Two-layer Neural Networks} Daniel Kunin et al. --- A theory of feature learning as a two-step process between dormant and active neurons
   \item \href{https://arxiv.org/abs/2409.14623}{From Lazy to Rich: Exact Learning Dynamics in Deep Linear Networks} --- Studies the transition between lazy and rich regimes in DLNs with balancedness parameters
   \item \href{https://arxiv.org/abs/2406.06158}{Get rich quick: exact solutions reveal how unbalanced initializations promote rapid feature learning} Daniel Kunin et al. --- (Lack of) balance between layers at initialization is preserved under GF, and influences rich vs lazy and implicit bias
-  \item \href{https://arxiv.org/abs/1705.09280}{Implicit Regularization in Matrix Factorization} --- Gradient descent on matrix factorization converges to the minimum nuclear norm
+  \item \href{https://arxiv.org/abs/1705.09280}{Implicit Regularization in Matrix Factorization} --- Conjectures, and proves in a special case, that gradient descent on matrix factorization from a small initialization converges to the minimum nuclear norm
   \item \href{https://arxiv.org/abs/1906.05890}{Gradient Descent Maximizes the Margin of Homogeneous Neural Networks} --- Implicit bias toward max-margin in classification
   \item \href{https://arxiv.org/abs/1810.02281}{A Convergence Analysis of Gradient Descent for Deep Linear Neural Networks} Sanjeev Arora et al. --- Convergence analysis of SGD
 \end{itemize}
@@ -1162,21 +1168,21 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
 \begin{itemize}
   \item \href{https://arxiv.org/abs/2209.15594}{Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability} --- Shows that curvature stabilizes around twice the inverse of the learning rate (2/eta).
   \item \href{https://arxiv.org/abs/2410.24206}{Understanding Optimization in Deep Learning with Central Flows} --- GD with a discrete learning rate is equivalent to gradient flow on an effective loss
-  \item \href{https://arxiv.org/abs/2410.05192}{Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective} --- Pretraining exhibits a river valley loss landscape and gives intuition about the learning-rate schedule (warm-up, stable, decay)
+  \item \href{https://arxiv.org/abs/2410.05192}{Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective} --- Conjectures that pretraining exhibits a river valley loss landscape and gives intuition about the learning-rate schedule (warm-up, stable, decay)
   \item \href{https://www.nature.com/articles/s41467-025-58532-9}{Optimization on multifractal loss landscapes explains a diverse range of geometrical and dynamical properties of deep learning} --- Models the landscape as multifractal and analyses sub- and super-diffusive behaviour of GD
 \end{itemize}
 
 \subsection*{Stochasticity}
 \begin{itemize}
-  \item \href{https://arxiv.org/abs/2602.12257}{On the implicit regularization of Langevin dynamics with projected noise} --- Makes explicit the implicit bias of stochasticity in deep linear networks with a Langevin model
+  \item \href{https://arxiv.org/abs/2602.12257}{On the implicit regularization of Langevin dynamics with projected noise} --- Makes explicit the implicit bias of stochasticity in models with symmetries, such as deep linear networks, with a Langevin model
   \item \href{https://arxiv.org/abs/2306.08590}{Beyond Implicit Bias: The Insignificance of SGD Noise in Online Learning} --- Golden Path Hypothesis: in the transient regime dominated by drift (typical of pretraining), SGD is simply a noisy deformation of GD (it does not select different basins)
-  \item \href{https://arxiv.org/abs/2306.04251}{Stochastic Collapse: How Gradient Noise Attracts SGD Dynamics Towards Simpler Subnetworks} --- Stochasticity induces a bias toward simpler solutions in deep linear networks
+  \item \href{https://arxiv.org/abs/2306.04251}{Stochastic Collapse: How Gradient Noise Attracts SGD Dynamics Towards Simpler Subnetworks} --- Stochasticity induces a bias toward simpler solutions in deep neural networks
   \item \href{https://arxiv.org/abs/2109.14119}{Stochastic Training is Not Necessary for Generalization} --- Makes the implicit regularization of stochasticity explicit
   \item \href{https://arxiv.org/abs/2106.09524}{Implicit Bias of SGD for Diagonal Linear Networks: a Provable Benefit of Stochasticity} --- Shows that stochasticity has a bias toward sparser solutions relative to GD
   \item \href{https://arxiv.org/abs/1710.11029}{Stochastic gradient descent performs variational inference, converges to limit cycles for deep networks} --- SGD minimizes some free energy and can have circular currents at convergence
   \item \href{https://arxiv.org/abs/1704.04289}{Stochastic Gradient Descent as Approximate Bayesian Inference} --- Classic paper on SGD locally approximating Bayesian inference, although it assumes non-degeneracies
   \item \href{https://arxiv.org/abs/2002.03495}{A Diffusion Theory For Deep Learning Dynamics: Stochastic Gradient Descent Exponentially Favors Flat Minima} --- Implicit bias toward flat minima
-  \item \href{https://arxiv.org/abs/2205.07069}{Implicit Regularization or Implicit Conditioning? Exact Risk Trajectories of SGD in High Dimensions} --- Shows the Golden Path Hypothesis on quadratic loss in a convex setup using an interesting SDE model of SGD.
+  \item \href{https://arxiv.org/abs/2206.07252}{Implicit Regularization or Implicit Conditioning? Exact Risk Trajectories of SGD in High Dimensions} --- Shows the Golden Path Hypothesis on quadratic loss in a convex setup using an interesting SDE model of SGD.
   \item \href{https://arxiv.org/abs/1812.06162}{An Empirical Model of Large-Batch Training} --- Gradient noise scale can be used to decide the optimal batch size
   \item \href{https://arxiv.org/abs/2503.22478}{Almost Bayesian: The Fractal Dynamics of Stochastic Gradient Descent} --- Relates SGD to Bayesian training
   \item \href{https://arxiv.org/abs/2306.04815}{Catapults in SGD: spikes in the training loss and their impact on generalization through feature learning} --- Loss spikes when training with SGD impact generalization
