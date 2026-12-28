@@ -9,6 +9,21 @@
 % float: the Mess3 solution carries a figure inside its box, where a float
 % cannot go; [H] sets it in place.
 \usepackage{float}
+% The drawings of the exercises: colours and styles from the source repo's
+% written-exercises/ (iliad-exercises.sty and the two content files).
+\usepackage{amsmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{iliadInk}{HTML}{20262A}
+\definecolor{iliadAccent}{HTML}{255C6A}
+\definecolor{iliadMuted}{HTML}{525D62}
+\definecolor{iliadTint}{HTML}{EEF3F4}
+\tikzset{
+  state/.style={circle,draw=iliadAccent,fill=iliadAccent!7,
+    line width=0.9pt,minimum size=8mm,inner sep=1pt},
+  flow/.style={-{Stealth[length=2.2mm]},draw=iliadAccent,line width=0.9pt},
+  label text/.style={font=\small,text=iliadInk,fill=white,inner sep=1.5pt}
+}
 
 \title{Computational Mechanics}
 \author{\authorname{Xavier Poncini}\\ \affiliation{Simplex}
@@ -54,7 +69,7 @@ However, students will engage with the material more fluently if they are comfor
 \item
   Compute the belief state of a GHMM.
 \item
-  Explain the difference between the belief state of a HMM and the belief state of a GHMM (that is itself not an HMM).
+  Explain the difference between the belief state of an HMM and the belief state of a GHMM (that is itself not an HMM).
 \item
   Explain the relationship between belief states and next-token observation probabilities for GHMMs.
 \item
@@ -126,6 +141,7 @@ Read \href{https://arxiv.org/pdf/2405.15943}{Transformers represent belief state
 % and reading-guides/CompMechReadingGuidePt4, run through a scripted
 % transform (environment names only; every word and formula is the
 % author's). Part 1 is lecture-only: its deck is the first Slides row.
+% Sheets and decks are the version of 24 Nov 2026 (source commit 43cde77).
 \section{Predicting the future}\label{sec:predicting-the-future}
 \input{part2}
 
@@ -188,7 +204,7 @@ version; they need only NumPy and Matplotlib.
   \item
     LLMs can predict HMM data in-context -- {[}Read: \href{https://arxiv.org/pdf/2506.07298}{Pre-trained Large Language Models Learn Hidden Markov Models In-context}{]}
   \item
-    This suggests that internal representations of LLMs predicting GHMM data in-context, may resemble belief states.
+    This suggests that internal representations of LLMs predicting GHMM data in-context may resemble belief states -- {[}Read: NeurIPS: \href{https://arxiv.org/pdf/2609.17376}{Large Language Models Develop Belief State Geometry In-Context}{]}
   \end{itemize}
 \item
   Processes consisting of GHMMs with richer structure {[}Read: \href{https://arxiv.org/pdf/2602.02385v1}{Transformers learn factored representations}{]}
