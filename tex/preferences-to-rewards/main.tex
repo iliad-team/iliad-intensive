@@ -45,6 +45,7 @@
 \date{\today}
 
 
+\crefname{step}{Step}{Steps}
 \begin{document}
 
 \maketitle
@@ -511,7 +512,8 @@ Therefore
 We now prove the converse direction, namely that the four axioms imply an
 expected-utility representation.
 
-\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*]
+\begin{enumerate}[label=\textbf{\arabic*.}, ref=\arabic*, leftmargin=*]
+\crefalias{enumi}{step}
 \item \emph{Pick best and worst outcomes (completeness and transitivity).}
 Because $X$ is finite and the restriction of $\pref$ to degenerate lotteries is
 complete and transitive, either all outcomes in $X$ are indifferent or there
@@ -524,7 +526,7 @@ b\pref x \pref w
 If all outcomes are indifferent, then the constant utility function already
 represents the preference relation. So we may assume $b\strictpref w$.
 
-\item \emph{Calibrate each outcome against $b$ and $w$ (continuity).}
+\item\label{step:vnm-calibrate} \emph{Calibrate each outcome against $b$ and $w$ (continuity).}
 For $x\indiff b$ set $u(x)=1$, and for $x\indiff w$ set $u(x)=0$. For
 $b\strictpref x \strictpref w$, continuity gives some $u(x)\in(0,1)$ such that
 \[
@@ -533,7 +535,7 @@ x \indiff u(x)b+\big(1-u(x)\big)w.
 Thus every outcome is indifferent to a lottery over the two benchmark outcomes
 $b$ and $w$.
 
-\item \emph{Compare the benchmark lotteries (independence and transitivity).}
+\item\label{step:vnm-compare} \emph{Compare the benchmark lotteries (independence and transitivity).}
 We first show that for $x,x'\in X$,
 \[
 x\pref x'
@@ -563,15 +565,15 @@ Since $b\strictpref C_\beta$ (the case $\alpha=1$), independence gives
 \]
 But the left-hand side is exactly $C_\alpha$, while the right-hand side is
 $C_\beta$. Hence larger values of $\lambda$ yield strictly better benchmark
-lotteries. Together with Step 2 and transitivity, this proves the displayed
+lotteries. Together with \cref{step:vnm-calibrate} and transitivity, this proves the displayed
 equivalence above.
 
-\item \emph{Reduce an arbitrary lottery to a benchmark lottery (independence).}
+\item\label{step:vnm-reduce} \emph{Reduce an arbitrary lottery to a benchmark lottery (independence).}
 Let
 \[
 \mu=\sum_i p_i x_i.
 \]
-By Step 2, each $x_i$ is indifferent to $C_{u(x_i)}$. Replacing each $x_i$ by
+By \cref{step:vnm-calibrate}, each $x_i$ is indifferent to $C_{u(x_i)}$. Replacing each $x_i$ by
 the corresponding $C_{u(x_i)}$ inside $\mu$, one at a time, and using
 independence together with transitivity, yields
 \[
@@ -588,7 +590,7 @@ U(\mu)\coloneqq \sum_i p_i u(x_i).
 \]
 
 \item \emph{Conclude the expected-utility representation.}
-Applying Step 3 to the benchmark lotteries from Step 4, we obtain
+Applying \cref{step:vnm-compare} to the benchmark lotteries from \cref{step:vnm-reduce}, we obtain
 \[
 \mu\pref\nu
 \quad\Longleftrightarrow\quad
@@ -606,7 +608,7 @@ a\coloneqq u'(w),
 \qquad
 c\coloneqq u'(b)-u'(w)>0.
 \]
-For any $x\in X$, Step 2 gives
+For any $x\in X$, \cref{step:vnm-calibrate} gives
 \[
 x \indiff u(x)b+(1-u(x))w.
 \]
@@ -623,8 +625,8 @@ So $u'$ is a positive affine transformation of $u$.
 \label{ex:vnm-theorem}
 Assume $X\subseteq \Hcal^*$ is finite and that $\pref$ on $\Lot(X)$ satisfies
 completeness, transitivity, continuity, and independence.
-\begin{enumerate}[label=(\alph*)]
-\item Show that there exist trajectories $b,w\in X$ such that
+\begin{enumerate}
+\item\label{ex:vnm-theorem-a} Show that there exist trajectories $b,w\in X$ such that
 $b\pref h \pref w$ for every $h\in X$.
 \item Using continuity, show that for every $h\in X$ there exists
 $u(h)\in[0,1]$ such that
@@ -641,7 +643,7 @@ then
 \[
 h\pref h' \quad\Longleftrightarrow\quad u(h)\geq u(h').
 \]
-\item Let
+\item\label{ex:vnm-theorem-d} Let
 \[
 \mu=\sum_i p_i h_i.
 \]
@@ -650,7 +652,7 @@ $u(h_i)b+(1-u(h_i))w$ and show that
 \[
 \mu \indiff \sum_i p_i\bigl(u(h_i)b+(1-u(h_i))w\bigr).
 \]
-\item Reduce the compound lottery in part (d) to a simple lottery and prove
+\item Reduce the compound lottery in \cref{ex:vnm-theorem-d} to a simple lottery and prove
 that
 \[
 \mu \indiff U(\mu)b+(1-U(\mu))w,
@@ -1012,13 +1014,13 @@ section \citep{bowling2023settling}.
 Assume the hypotheses of \cref{ex:vnm-theorem} together with temporal
 $\gamma$-indifference, and let $u$ be a vNM utility representation over
 trajectories.
-\begin{enumerate}[label=(\alph*)]
-\item Apply expected utility to temporal $\gamma$-indifference and show that for
+\begin{enumerate}
+\item\label{ex:markov-reward-a} Apply expected utility to temporal $\gamma$-indifference and show that for
 all lotteries $\mu,\nu\in\Lot(\Hcal^*)$ and all transitions $t\in T$,
 \[
 u(t\cdot \mu)+\gamma(t)u(\nu)=u(t\cdot \nu)+\gamma(t)u(\mu).
 \]
-\item Rearrange part (a) to prove that
+\item Rearrange \cref{ex:markov-reward-a} to prove that
 \[
 u(t\cdot \mu)-\gamma(t)u(\mu)
 \]
@@ -1297,7 +1299,7 @@ u'(h)&=U'\bigl(u(h)b+(1-u(h))w\bigr)=u(h)\,u'(b)+(1-u(h))\,u'(w) \\
 This is the required form $u'=a+b\,u$, with intercept $u'(w)$ and slope
 $u'(b)-u'(w)$, the latter strictly positive because $b\strictpref w$ and
 $u'$ represents $\pref$. (Note the statement's scalars $a,b$ are unrelated
-to the trajectories $b,w$ of part~(a); the letter $b$ does double duty here,
+to the trajectories $b,w$ of \cref{ex:vnm-theorem-a}; the letter $b$ does double duty here,
 so read $u'(b)$ as the utility of the best trajectory throughout.)
 \item Let $\mu\pref\nu\iff \mathbb{E}_\mu[u]\geq\mathbb{E}_\nu[u]$.
 Completeness and transitivity are inherited from the total order on $\R$.
