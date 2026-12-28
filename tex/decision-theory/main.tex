@@ -36,22 +36,22 @@
 \end{learningoutcomes}
 
 \section{Content}
-Slides: Deck I (Decision Theory: CDT to UDT) and Deck II (Open-Source Game Theory, Commitment Races, and Safe Pareto Improvements), linked from the \href{https://iliad.au.pe/sessions/decision-theory/participant-guide.html}{Decision Theory session page}. Tournament handout: \href{https://iliad.au.pe/sessions/decision-theory/handout.html}{Open-Source Prisoner's Dilemma Tournament}.
+Slides: \href{https://iliad-intensive.org/downloads/decision-theory/decision-theory-slides.pdf}{Deck I} (Decision Theory: CDT to UDT) and \href{https://iliad-intensive.org/downloads/open-source-game-theory/open-source-game-theory-slides.pdf}{Deck II} (Open-Source Game Theory, Commitment Races, and Safe Pareto Improvements). Tournament: \href{https://iliad-intensive.org/agency/open-source-game-theory/\#2-the-tournament}{Open-Source Prisoner's Dilemma Tournament}.
 
 \subsection{Fast-track}
 To get the core in about an hour, or to catch up after missing the day:
 
 \begin{itemize}
 \item
-  Read ``The four decision theories'' and ``The multi-agent layer'' below.
+  Read ``Morning lecture'' below and ``Afternoon lecture'' on the page \href{https://iliad-intensive.org/agency/open-source-game-theory/}{Open-Source Game Theory}.
 \item
   Read the \href{https://arxiv.org/abs/1710.05060}{FDT paper} (at least chapters 1-3) for the FDT/UDT picture, and skim \href{https://www.lesswrong.com/posts/de3xjFaACCAk6imzv/towards-a-new-decision-theory}{Towards a new decision theory}.
 \item
-  Read the tournament handout and write a one-paragraph bot (even ``cooperate only if the opponent provably cooperates with me'' is enough to engage with the ideas).
+  Read ``The tournament'' on the Open-Source Game Theory page and write a one-paragraph bot (even ``cooperate only if the opponent provably cooperates with me'' is enough to engage with the ideas).
 \end{itemize}
 
 \subsection{Main content}
-The day has four sub-modules: the \textbf{morning lecture} (single-agent decision theory), the \textbf{reading and discussion} block, the \textbf{afternoon lecture} (multi-agent decision theory), and the \textbf{tournament}, closing with a \textbf{daily checkpoint}.
+The day has four sub-modules: the \textbf{morning lecture} (single-agent decision theory), the \textbf{reading and discussion} block, the \textbf{afternoon lecture} (multi-agent decision theory), and the \textbf{tournament}.
 
 \subsubsection{Morning lecture}
 \textbf{Why decision theory, and why it is hard.} For a \emph{dualistic} agent cleanly separated from the world, the action is a free variable and the rule is just \texttt{a*\ =\ argmax\_a\ E{[}U\ \textbar{}\ do(A=a){]}}. For an \emph{embedded} agent the action is itself a fact about the world (predictors may have modelled it, copies may share it), so ``what happens if I act differently'' is a counterfactual that must be \emph{constructed}. The decision theories differ in how they construct it.
@@ -101,6 +101,6 @@ Readings (arranged roughly chronologically; the FDT paper is the primary referen
 Discussion prompt (transparency and cooperation): consider two agents A1 and A2 whose code, preferences, and decision algorithms become perfectly transparent to each other at time T (state your interpretation of ``transparent'' where it matters). Under these conditions, when might A1 and A2 end up in a \emph{Pareto-inefficient} outcome? Where inefficiency looks plausible but a non-obvious argument rules it out, give that argument. (This prompt is the bridge to the afternoon: it is exactly the open-source-game-theory setting.) Supporting afternoon readings: \href{https://www.lesswrong.com/posts/cLDcKgvM6KxBhqhGq/when-would-agis-engage-in-conflict}{When would AGIs engage in conflict?} and \href{https://www.lesswrong.com/posts/uGfDx9es2pnYWaWJr/individually-incentivized-safe-pareto-improvements-in-open}{Individually incentivized safe Pareto improvements in open-source bargaining}.
 
 \section{Learn more}
-\textbf{Single-agent decision theory.} The reading list above, plus the \href{https://arxiv.org/abs/1710.05060}{FDT paper} for the full treatment; on the CDT-vs-EDT-as-prediction view, the chronological-semimeasure framing follows the algorithmic-thermodynamics line (Ebtekar and Hutter). The 5-and-10 problem and logical counterfactuals are developed in the MIRI decision-theory literature (Demski and Garrabrant).
+\textbf{Single-agent decision theory.} The reading list above, plus the \href{https://arxiv.org/abs/1710.05060}{FDT paper} for the full treatment; on the CDT-vs-EDT-as-prediction view, the chronological-semimeasure framing follows the literature on AIXI (\href{https://arxiv.org/abs/2505.17882}{Wyeth and Hutter}), and the sequential versions of CDT and EDT are due to \href{https://arxiv.org/abs/1506.07359}{Everitt, Leike and Hutter}. The 5-and-10 problem and logical counterfactuals are developed in the MIRI decision-theory literature (Demski and Garrabrant).
 
 \end{document}

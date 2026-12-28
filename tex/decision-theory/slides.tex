@@ -134,7 +134,7 @@
 			\item A \emph{dualistic} agent has clean input/output channels with its environment (the ``cybernetic'' picture: a player optimising a video game). It is \textbf{``larger than''} the world (can hold a full model of it) and \textbf{``outside''} it (need not reason about itself).
 			\item Here the action is a genuine \emph{free variable}: nothing in the world depends on the agent's internal computation except through the downstream consequences of the action. Choosing optimally is conceptually solved:
 			$$a^{*} = \arg\max_{a}\; \mathbb{E}\big[\,U \mid \mathrm{do}(A=a)\,\big].$$
-			\item This is the mature, successful framework of \textbf{expected-utility maximisation}: the von Neumann--Morgenstern / Savage axioms (preferences satisfying coherence are EU-maximisation), Bayesian updating, and \textbf{complete-class theorems} (every admissible decision rule is Bayes-optimal for some prior).
+			\item This is the mature, successful framework of \textbf{expected-utility maximisation}: the von Neumann--Morgenstern / Savage axioms (preferences satisfying coherence are EU-maximisation), Bayesian updating, and \textbf{complete-class theorems} (in finite problems, every admissible decision rule is Bayes-optimal for some prior).
 			\item It underpins modern economics, statistics, and reinforcement learning. The conceptual work is done; only computation remains.
 		\end{itemize}
 		}
@@ -218,7 +218,7 @@
 			\item Pearl's key distinction: \emph{observing} $X{=}x$ (passive evidence, as in EDT) is not the same as \emph{doing} $X{=}x$ (an intervention).
 			\item $\mathrm{do}(X=x)$: \textbf{sever all arrows into $X$} (cut $X$ off from its causes), fix $X=x$, propagate downstream. Adjusting over the direct causes $z=\mathrm{Pa}(X)$:
 			$$P\big(Y \mid \mathrm{do}(X{=}x)\big) = \sum_{z} P(Y\mid x, z)\,P(z).$$
-			\item Sprinkler graph: \emph{seeing} the sprinkler on raises the chance it was cloudy, hence lowers the chance of rain. \emph{Doing} $\mathrm{do}(S{=}\text{on})$ cuts $C\to S$, so it tells you \textbf{nothing} about rain.
+			\item Sprinkler graph: \emph{seeing} the sprinkler on lowers the chance it was cloudy, hence lowers the chance of rain. \emph{Doing} $\mathrm{do}(S{=}\text{on})$ cuts $C\to S$, so it tells you \textbf{nothing} about rain.
 			\item \textbf{CDT:} $a^{*} = \arg\max_a \mathbb{E}[U \mid \mathrm{do}(A=a)]$ -- judge each action by the causal consequences of \emph{intervening} on it, holding the rest of the past fixed.
 			\item The contrast in one line: $\;\mathbb{E}[U\mid \mathrm{do}(A{=}a)]$ (CDT, severs the action's causes) vs.\ $\;\mathbb{E}[U\mid A{=}a]$ (EDT, keeps them as evidence).
 		\end{itemize}
@@ -276,7 +276,7 @@
 			Choosing $a_t$ does \textbf{not} reweight $w_\nu$: \emph{you do not update ``which environment am I in'' by deciding.}
 			\item So the agent evaluates an action by \emph{intervening} and propagating through a \emph{fixed} which-world belief:
 			$$a_t \;=\; \arg\max_{a}\ \sum_{e_t}\xi(e_t\,\|\,h_{<t}\,a)\,\big[r_t+\cdots\big] \;=\; \arg\max_a \mathbb{E}_\xi\big[\,U \,\|\, \mathrm{do}(a)\,\big].$$
-			\item This is exactly \textbf{CDT}: the chronological bar $\|$ \emph{is} the do-operator, lifted to whole histories. (Newcomb: such an agent two-boxes -- the prediction is a fixed past percept, untouched by $\mathrm{do}(a)$.)
+			\item This is exactly \textbf{CDT}: the chronological bar $\|$ \emph{is} the do-operator, lifted to whole histories. (Newcomb: such an agent two-boxes -- the prediction is a fixed past event, untouched by $\mathrm{do}(a)$.)
 		\end{itemize}
 		}
 	\end{block}
@@ -352,7 +352,7 @@
 }
 
 \frame{\frametitle{CDT vs.\ physics: the intervention is a fiction}
-	\begin{block}{Does CDT really ``reflect physical reality''? (following Ebtekar \& Hutter)}
+	\begin{block}{Does CDT really ``reflect physical reality''? (cf.\ Ebtekar \& Hutter, who defend causal interventions)}
 		{\tiny
 		\begin{itemize}
 			\item CDT's $\mathrm{do}(A=a)$ holds the past fixed, \textbf{magically sets the action}, and propagates forward. What licenses cutting the action loose from its causes?
@@ -388,7 +388,7 @@
 			\item Reframe \emph{what you are choosing}. You are not just \emph{this body about to act}; you are running a fixed \textbf{decision function}, and your action is its \emph{output} on the situation you face.
 			\item Many things in the world may depend on that \emph{same} function: a predictor who \textbf{modelled} it, a \textbf{copy} of you running it, a simulation of it. When the function's output changes, all of them change \emph{with} it.
 			\item So FDT does not ask ``what should I do, holding everything else fixed?'' (that is CDT). It asks the question the paper puts at its centre:
-			\begin{center}\emph{``which output of this very decision function -- given everything in the world that depends on it -- would yield the best outcome?''}\end{center}
+			\begin{center}\emph{which output of this very decision function -- given everything in the world that depends on it -- would yield the best outcome?}\end{center}
 			and then \emph{returns that output}. Concretely: score each candidate action $a$ by the outcome in the world where \emph{my decision function outputs $a$} (so the predictor predicted $a$, and every copy outputs $a$), and take the best.
 			\item It acts \emph{as if it controls all instances of the computation at once} -- not by magic, but because they really are the same logical fact.
 			\item This wins the earlier cases for the \emph{right} reason: in Newcomb the prediction tracks the function's output, so FDT \textbf{one-boxes}; the lesion does \emph{not} run the function, so FDT still \textbf{smokes}. FDT shines exactly where embedded agents live -- worlds containing copies of you, or predictors that model your decision procedure.
@@ -510,7 +510,7 @@
 		\end{center}
 		\begin{itemize}
 			\item \textbf{Shift 1 (FDT):} from a physical act to the output of an abstract computation -- captures predictors, copies, simulations.
-			\item \textbf{Shift 2 (UDT 1.0):} from posterior to prior -- keep the value of being predictable, don't discard branches whose payoff your policy controls.
+			\item \textbf{Shift 2 (UDT 1.0):} from posterior to prior -- keep the value of being predictable, don't discard branches whose payoff your policy controls. (The row ``FDT / TDT'' describes TDT. FDT as Yudkowsky \& Soares define it already takes this step: it doesn't condition on the observation.)
 			\item \textbf{Shift 3 (UDT 1.1):} from a single output to a whole policy -- coordinate behaviour across all possible observations.
 		\end{itemize}
 		}
@@ -644,7 +644,7 @@
 		\begin{itemize}
 			\item Without a constraint, a ``world'' could just punish source code: ``if the agent is written in Python, utility $=0$.'' Then \emph{no} decision theory could do well and the criterion would be vacuous.
 			\item \textbf{Fairness:} the world may depend on the agent \emph{only through its input--output behaviour} (its policy), never through implementation details unrelated to its outputs. Equivalently, a fair world is representable as a program that takes the agent's \emph{policy/behaviour} as input.
-			\item Newcomb, the smoking lesion, counterfactual mugging, the twin PD, and the open-source PD are all \textbf{fair}: the predictor/lesion/copy interacts with the agent through its behaviour. This is what makes them legitimate tests.
+			\item Newcomb, the smoking lesion, counterfactual mugging, the twin PD, and the open-source PD (if the opponent uses the source only to predict behaviour) are all \textbf{fair}: the predictor/lesion/copy interacts with the agent through its behaviour. This is what makes them legitimate tests.
 		\end{itemize}
 		}
 	\end{block}

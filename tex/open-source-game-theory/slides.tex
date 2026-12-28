@@ -170,7 +170,7 @@
 			\item \textbf{$\varepsilon$-grounded FairBot:} with small probability $\varepsilon$, cooperate \emph{unconditionally} (``ground out''); with probability $1-\varepsilon$, \emph{run the opponent's program} on your own code and \emph{copy} its action.
 			\item \textbf{Why it terminates:} each level of mutual simulation grounds out with probability $\varepsilon$, so the recursion halts with probability $1$ -- no infinite regress (contrast the naive ``run each other'' that hangs).
 			\item Two $\varepsilon$-grounded FairBots (almost always) cooperate, and this is a \textbf{Nash equilibrium} of the program game. It is \textbf{robust}: programs that \emph{behave} the same are treated the same (unlike syntactic proof-based bots).
-			\item (The $\varepsilon$-grounded $\pi$Bot and its generalisations, arXiv:2412.14570, prove folk theorems for such simulation-based equilibria.)
+			\item (Generalisations of the $\varepsilon$-grounded $\pi$Bot, arXiv:2412.14570, give a folk theorem for such simulation-based equilibria if the programs share a source of randomness.)
 		\end{itemize}
 		}
 	\end{block}
@@ -237,7 +237,7 @@
 		\begin{itemize}
 			\item \textbf{Responder:} run the opponent's program, observe its action, then $\arg\max$ your own utility against that action (a plain \emph{best response}).
 			\item \textbf{Influencer:} \emph{assume the opponent is a responder} (will best-respond to you); $\arg\max$ your utility over that -- i.e.\ pick the point on the Pareto frontier \textbf{best for you and worst for the opponent}, knowing they will cave.
-			\item \textbf{``The best response is not the best response'':} being a naive best-responder is \emph{dominated} by being the influencer. So everyone wants to be the influencer $\Rightarrow$ a race to ``move first in logical time''.
+			\item \textbf{``The best response is not the best response'':} against a responder, being the influencer is \emph{better} than being a naive best-responder. So everyone wants to be the influencer $\Rightarrow$ a race to ``move first in logical time''.
 		\end{itemize}
 		}
 	\end{block}
@@ -314,7 +314,7 @@
 	  \draw[dashed,gray] (0.6,2.6)--(0.6,0);
 	  \node[font=\tiny,align=center] at (1.35,0.2) {my floor\\ $u_1(A')$};
 	\end{tikzpicture}\\[1mm]
-	{\tiny\itshape accept the frontier between $A'$ and $A$, never beyond}
+	{\tiny\itshape I accept points with $u_2\le u_2(A)$, the opponent accepts points with $u_1\le u_1(A')$}
 	\end{center}
 	\end{column}
 	\end{columns}
@@ -359,7 +359,7 @@
 			\item Open-source game: actions $A=A_1\times A_2$, utilities $u_i:A\to\mathbb{R}$, programs $p_i:P_{-i}\to A_i$, joint action $a=\big(p_1(p_2),\,p_2(p_1)\big)$.
 			\item \textbf{Renegotiation function} $rn_i:RN_{-i}\times A\to\mathcal{C}(A)$: conditional on the opponent's renegotiation function, it proposes a \emph{set} of Pareto-improvements on the default outcome $a$. A rule $\mathrm{sel}$ picks one point of the agreed intersection.
 			\item \textbf{Entanglement-free renegotiation program} $en_i:P_{-i}\to RN_i$ reads the opponent's \emph{default} program, outputs a renegotiation function.
-			\item The intersection $I = rn_1(rn_2,a)\cap rn_2(rn_1,a)$ holds the Pareto-improvements \emph{both} agents will make; $\mathrm{sel}(I)$ is the final outcome. (Choosing $\mathrm{sel}$ adds no coordination problem, under mild conditions -- DiGiovanni.)
+			\item The intersection $I = rn_1(rn_2,a)\cap rn_2(rn_1,a)$ holds the Pareto-improvements \emph{both} agents will make; $\mathrm{sel}(I)$ is the final outcome (the default $a$ if $I=\emptyset$). (Choosing $\mathrm{sel}$ adds no bargaining problem, under mild conditions -- DiGiovanni.)
 		\end{itemize}
 		}
 	\end{block}
