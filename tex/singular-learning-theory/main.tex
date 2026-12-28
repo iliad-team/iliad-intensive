@@ -98,6 +98,7 @@
     Pilot, Spring 2026
 }
 
+\crefname{case}{Case}{Cases}
 \begin{document}
 
 % % % 
@@ -723,7 +724,7 @@ perspective (given an appropriate choice of loss function).
     We re-use the notation $X_n$, $Y_n$ from \cref{ex:nll-mse}, and assume
     that labels are sampled independently.
 \begin{enumerate}
-    \item
+    \item\label{ex:nll-energy-a}
         Show that the negative log-likelihood decomposes as
         $$
             -\log p(Y_n \mid X_n, w)
@@ -884,7 +885,7 @@ Note, $Z_n(\W) = Z_n$ and $F_n(\W) = F_n$.
     Let $\pi_n(\U) = \int_{\U} \pi_n(w) \,dw$ denote the posterior mass of
     a neighbourhood. Show the following.
 \begin{enumerate}
-    \item $\displaystyle \pi_n(\U) = \frac{Z_n(\U)}{Z_n}$ (the same holds for $\V$).
+    \item\label{ex:posterior-free-energy-a} $\displaystyle \pi_n(\U) = \frac{Z_n(\U)}{Z_n}$ (the same holds for $\V$).
     \item $\displaystyle \log \frac{\pi_n(\U)}{\pi_n(\V)} = F_n(\V) - F_n(\U)$.
 \end{enumerate}
 In conclusion, the posterior odds ratio of the two regions
@@ -995,13 +996,13 @@ Again, consider a hypothesis class of constants. Consider this time the two-dime
     \item
         Show that this architecture indexes exactly the same hypothesis class
         as the architecture described in \cref{ex:univariate-degeneracy}.
-    \item
+    \item\label{ex:product-degeneracy-b}
         What is the directional derivative of the parameter--function map in
         direction $v = (1, 0)$?
         \begin{hint}
 What kind of derivative does this reduce to?
         \end{hint}
-    \item
+    \item\label{ex:product-degeneracy-c}
         What is the directional derivative of the parameter--function map in
         direction $v = (0, 1)$?
         \begin{hint}
@@ -1143,11 +1144,11 @@ Consider a two-layer MLP (\cref{eg:mlp}) with $\sigma = \relu$, scalar inputs an
     for $x \in \R^m$. Here, $W$ serves simultaneously as encoder ($x \mapsto Wx
     \in \R^h$) and decoder ($z \mapsto W^\top z \in \R^m$).
 \begin{enumerate}
-    \item
+    \item\label{ex:rotation-symmetry-a}
         Show that for any orthogonal matrix $R \in \R^{h \times h}$ (i.e., any
         $h \times h$ matrix such that $R^\top R = I$), the map $T_R(W) = RW$
         is a symmetry.
-    \item
+    \item\label{ex:rotation-symmetry-b}
         Specialise to $h = 2$. Using the rotation matrices
         \begin{equation*}
             R(\theta) = \begin{pmatrix}
@@ -1223,7 +1224,7 @@ non-trivial MLP.
         $\Phi(A,B) = f_{A,B} : \R^m \to \R^m$ such that $f_{A,B}(x) = BAx$
     for $x \in \R^m$.
 \begin{enumerate}
-    \item
+    \item\label{ex:dln-degeneracy-a}
         Let $(\delta\!A, \delta\!B)$ be a unit perturbation in parameter space
         (a unit vector in the underlying parameter space $\R^{2m^2}$, decoded
         into a pair of matrices).
@@ -1448,7 +1449,7 @@ standard definitions.
     each $x$ and $w$, the operations $\nabla_w$ and
     $\int_\Y \cdot\, dy$ may be exchanged.
 \begin{enumerate}
-    \item
+    \item\label{ex:score-properties-a}
         Show that the score function satisfies the following identity:
         for each $x \in \X$, $y \in \Y$, and $w \in \W$,
         \begin{equation}\label{eq:score-identity}
@@ -1515,13 +1516,13 @@ The following exercise shows that singularity of the Fisher information matrix i
                 s_v(x, y, w)^2
               \bigr].
         \end{equation}
-    \item
+    \item\label{ex:fim-degeneracy-b}
         Using \cref{ex:score-properties:b}, show that if $D_v \Psi(w) = 0$
         for some non-zero $v$, then $I(w)$ is not positive definite.
         \begin{hint}
 Check the definition of positive definite.
         \end{hint}
-    \item
+    \item\label{ex:fim-degeneracy-c}
         Using \cref{ex:score-properties:c}, show that if $I(w)$ is not
         positive definite, then there exists a non-zero $v$ for which
         $D_v \Psi(w) = 0$.
@@ -1641,7 +1642,7 @@ therefore classify local minima as follows:
         $L_{k,l}(a,b) = a^{2k} + b^{2l}$
     for non-negative integers $k$ and $l$.
 \begin{enumerate}
-    \item
+    \item\label{ex:loss-landscape-degeneracy-a}
         Show that the origin is a global minimum of $L_{k,l}$ for all
         non-negative $k$ and $l$. For which $k$ and $l$ is it the unique global
         minimum?
@@ -1702,7 +1703,7 @@ degenerate global minimum of the loss landscape.
     Assume that for each $x$, the operations $\nabla_w$ (and $\nabla_w^2$)
     and $\int_\Y \cdot\, dy$ may be exchanged.
 \begin{enumerate}
-    \item
+    \item\label{ex:fim-hessian-a}
         \emph{(Bartlett identity.)}
         Show that for each $x \in \X$ and $w \in \W$,
         \begin{equation}\label{eq:bartlett}
@@ -1730,7 +1731,7 @@ Differentiate the identity
 Compute $H(w)
             = -\E_{x}\, \E_{y \sim p(y \mid x, w_0)}
                 [\nabla_w^2 \log p(y \mid x, w)]$,
-            evaluate at $w = w_0$, and apply part~(a).
+            evaluate at $w = w_0$, and apply \cref{ex:loss-landscape-degeneracy-a}.
         \end{hint}
     \item
         Using the result of \cref{ex:fim-degeneracy}, conclude: if $\Psi$ is
@@ -1899,7 +1900,7 @@ When $\mu(w^*) = 1$, the formula simplifies to $V(\epsilon) = c\epsilon^{\lambda
     In \cref{ex:llc-regular-case}, we saw that $\lambda = d/2$ for regular models. In this exercise, you will prove directly from the volume scaling definition that for any local minimum $w^*$ of the population loss, the local learning coefficient satisfies $\lambda(w^*) \leq d/2$.
 
     \begin{enumerate}
-        \item 
+        \item\label{ex:lambda-upper-bound-a} 
              Let $\Lambda>0$ be an upper bound on the eigenvalues of the Hessian $\nabla^2 L(w)$ for all $w \in B(w^*)$. Using the Lagrange remainder form of Taylor's theorem, show that for all $w \in B(w^*)$,
             \begin{equation*}
                 L(w) - L(w^*) \leq \frac{1}{2} \Lambda \|w - w^*\|^2.
@@ -1908,14 +1909,14 @@ When $\mu(w^*) = 1$, the formula simplifies to $V(\epsilon) = c\epsilon^{\lambda
 For any real symmetric matrix $H\in\R^{n\times n}$ and vector $v\in \R^n$, $v^\top H v \leq \Lambda  \|v\|^2$ where $\Lambda$ is the largest eigenvalue of $H$.
             \end{hint}
             
-        \item 
+        \item\label{ex:lambda-upper-bound-b} 
             Consider the standard Euclidean ball of radius $r$ centred at $w^*$, denoted $B_r(w^*) = \{w \in \W \mid \|w - w^*\| < r\}$. Find a radius $r$ (as a function of $\epsilon$ and $\Lambda$) such that for sufficiently small $\epsilon$,
             \begin{equation*}
                 B_r(w^*) \subseteq B(w^*, \epsilon).
             \end{equation*}
             
-        \item 
-            Recall that the volume of a $d$-dimensional Euclidean ball of radius $r$ is proportional to $r^d$. Use your result from part (b) to show that there exists a constant $C > 0$ such that for sufficiently small $\epsilon$,
+        \item\label{ex:lambda-upper-bound-c} 
+            Recall that the volume of a $d$-dimensional Euclidean ball of radius $r$ is proportional to $r^d$. Use your result from \cref{ex:lambda-upper-bound-b} to show that there exists a constant $C > 0$ such that for sufficiently small $\epsilon$,
             \begin{equation*}
                   C \epsilon^{d/2} \leq V(\epsilon).
             \end{equation*}
@@ -1950,11 +1951,11 @@ We have now shown that the LLC satisfies $\lambda(w^*) \leq d/2$, with equality 
             Show that the cubically-parameterised loss is just as expressive as the ordinary quadratic loss: that is, they both have the same set of achievable minima.
         \item
             Compute the Hessian $L''(\mu_0)$ to show that the loss is degenerate at its minimum when $\mu_0 = 0$, and non-degenerate when $\mu_0 \neq 0$.
-        \item
+        \item\label{ex:cubic-parameterisation-c}
             Give an explicit formula for $V(\epsilon)$ when $\mu_0 = 0$ and $\mu_0 \neq 0$ separately.
         \item
             \label{ex:cubic-parameterisation:d}
-            Use your answer to part~(c) to find the learning coefficient for $\mu_0=0$ and for $\mu_0\neq0$. Given that the model is non-degenerate when $\mu_0 \neq 0$, we expect the learning coefficient to be $d/2$ in that case; compare your answer. How does the cubically-parameterised loss at $\mu_0 = 0$ differ from the ordinary quadratic loss?
+            Use your answer to \cref{ex:cubic-parameterisation-c} to find the learning coefficient for $\mu_0=0$ and for $\mu_0\neq0$. Given that the model is non-degenerate when $\mu_0 \neq 0$, we expect the learning coefficient to be $d/2$ in that case; compare your answer. How does the cubically-parameterised loss at $\mu_0 = 0$ differ from the ordinary quadratic loss?
         \item
             \label{ex:cubic-parameterisation:e}
             Instead of taking $\epsilon \to 0$ to get the learning coefficient, fix a small but nonzero value for $\epsilon$, such as $\epsilon = 0.01$. Plot $V(\epsilon)$ as a function of $\mu_0$. As we saw from (d), the learning coefficient changes discontinuously when $\mu_0 = 0$---what happens with $V(\epsilon)$ as $\mu_0$ gets close to zero? What changes if you make $\epsilon$ smaller or larger?
@@ -2126,13 +2127,14 @@ coefficient at these minima.
     $A \in \R^{H \times M}$, $B \in \R^{N \times H}$, and true parameter
     $(A_0, B_0)$ with $r = \rank(B_0 A_0)$, at any minimum $w^* \in W_0$ the local learning coefficient $\lambda$ and its multiplicity $\mu$ are given by the following cases:
     \begin{enumerate}
-        \item If $N + r \leq M + H$, \; $M + r \leq N + H$, \; and \; $H + r \leq M + N$:
+        \crefalias{enumi}{case}\crefalias{enumii}{case}
+        \item\label{thm:aoyagi-watanabe-balanced} If $N + r \leq M + H$, \; $M + r \leq N + H$, \; and \; $H + r \leq M + N$:
         \begin{enumerate}
-            \item If $M + H + N + r$ is even, then $\mu = 1$ and
+            \item\label{thm:aoyagi-watanabe-even} If $M + H + N + r$ is even, then $\mu = 1$ and
             \[
                 \lambda = \frac{-(H+r)^2 - M^2 - N^2 + 2(H+r)M + 2(H+r)N + 2MN}{8}.
             \]
-            \item If $M + H + N + r$ is odd, then $\mu = 2$ and
+            \item\label{thm:aoyagi-watanabe-odd} If $M + H + N + r$ is odd, then $\mu = 2$ and
             \[
                 \lambda = \frac{-(H+r)^2 - M^2 - N^2 + 2(H+r)M + 2(H+r)N + 2MN + 1}{8}.
             \]
@@ -2214,9 +2216,9 @@ This is an example of \textbf{internal model selection} where there are two equa
     \note{The following exercises are intended to be attempted with a numerical programming framework such as Python or Julia, rather than by hand.}
     %
     \begin{enumerate}
-        \item For $\mu_0 = 0$, numerically compute the free energy $F_n$ for many values of $n$ between $n = 100$ and $n = 10{,}000$. Compare the computed values against the asymptotic estimate $F_n \approx nL_n + \lambda \log n$, using the value of $\lambda$ from \cref{ex:cubic-parameterisation:d}.
-        \item Repeat part~(a) with $\mu_0 = 5$.
-        \item Repeat part~(a) with $\mu_0 = 0.1$. Note that $\mu_0 = 0.1 \neq 0$, so asymptotically $\lambda = 1/2$, as in part~(b). However, observe how for moderate $n$ the free energy behaves more like part~(a) than part~(b). This is another manifestation of the phenomenon from \cref{ex:cubic-parameterisation:e}: the effects of the singularity at $\mu = 0$ extend into a neighbourhood around it.
+        \item\label{ex:fef-numerical-a} For $\mu_0 = 0$, numerically compute the free energy $F_n$ for many values of $n$ between $n = 100$ and $n = 10{,}000$. Compare the computed values against the asymptotic estimate $F_n \approx nL_n + \lambda \log n$, using the value of $\lambda$ from \cref{ex:cubic-parameterisation:d}.
+        \item\label{ex:fef-numerical-b} Repeat \cref{ex:fef-numerical-a} with $\mu_0 = 5$.
+        \item Repeat \cref{ex:fef-numerical-a} with $\mu_0 = 0.1$. Note that $\mu_0 = 0.1 \neq 0$, so asymptotically $\lambda = 1/2$, as in \cref{ex:fef-numerical-b}. However, observe how for moderate $n$ the free energy behaves more like \cref{ex:fef-numerical-a} than \cref{ex:fef-numerical-b}. This is another manifestation of the phenomenon from \cref{ex:cubic-parameterisation:e}: the effects of the singularity at $\mu = 0$ extend into a neighbourhood around it.
     \end{enumerate}
 \end{exercise}
 
@@ -2644,7 +2646,7 @@ For each architecture, we add a bias vector to each layer's output before the ne
             = \int_{\R^m} \exp\!\left(-\ell(u)\right) du.
         \end{equation*}
         The right-hand side is a constant independent of both $x$ and $w$.
-        Therefore, by part~(a), the negative log-likelihood is
+        Therefore, by \cref{ex:nll-energy-a}, the negative log-likelihood is
         \begin{equation*}
             -\log p(Y_n \mid X_n, w)
             = \sum_{i=1}^n L_{x^{(i)},y^{(i)}}(w) + C
@@ -2690,7 +2692,7 @@ For each architecture, we add a bias vector to each layer's output before the ne
         \end{equation*}
 
     \item
-        By part~(a),
+        By \cref{ex:posterior-free-energy-a},
         \begin{equation*}
             \log \frac{\pi_n(\U)}{\pi_n(\V)}
             = \log \frac{Z_n(\U) / Z_n}{Z_n(\V) / Z_n}
@@ -2785,7 +2787,7 @@ For each architecture, we add a bias vector to each layer's output before the ne
         \frac{\partial \Phi}{\partial b} = \frac{\partial}{\partial b}(ab) = a.
     \end{equation*}
 
-    \item From parts (b) and (c), the direction $(1, 0)$ is degenerate at $(a, b)$ if and only if $b = 0$, and the direction $(0, 1)$ is degenerate if and only if $a = 0$. So the parameter--function map is degenerate in at least one of these coordinate directions precisely on the set $\{(a, b) : a = 0 \text{ or } b = 0\}$, i.e.\ the union of the two coordinate axes.
+    \item From \cref{ex:product-degeneracy-b,ex:product-degeneracy-c}, the direction $(1, 0)$ is degenerate at $(a, b)$ if and only if $b = 0$, and the direction $(0, 1)$ is degenerate if and only if $a = 0$. So the parameter--function map is degenerate in at least one of these coordinate directions precisely on the set $\{(a, b) : a = 0 \text{ or } b = 0\}$, i.e.\ the union of the two coordinate axes.
 
     \item The directional derivative in a general direction $v = (v_1, v_2)$ is proportional to
     \begin{equation*}
@@ -2908,7 +2910,7 @@ For each architecture, we add a bias vector to each layer's output before the ne
                 1 & 0 \\ 0 & 1
             \end{pmatrix}.
         \end{equation*}
-        So $f_{R(\theta)W} = f_W$ by part~(a).
+        So $f_{R(\theta)W} = f_W$ by \cref{ex:rotation-symmetry-a}.
         \item Identity: $R(0) = I$, so $T_0(W) = W$.
         \item Differentiability: the entries of $R(\theta)W$ are smooth functions of $\theta$ (they involve $\cos\theta$ and $\sin\theta$ multiplied by entries of $W$).
     \end{enumerate}
@@ -2944,7 +2946,7 @@ For each architecture, we add a bias vector to each layer's output before the ne
     \end{equation*}
     Each independent direction in $O(h)$ at the identity gives rise to a one-parameter continuous symmetry and hence a degenerate direction at each $W$. These directions are the $h \times h$ skew-symmetric matrices $S$ (satisfying $S^\top = -S$), since differentiating $R(t)^\top R(t) = I$ at $t = 0$ gives $R'(0)^\top + R'(0) = 0$. The space of such matrices has dimension $\frac{h(h-1)}{2}$ (the entries strictly above the diagonal are free, and the rest are determined).
 
-    So $O(h)$ contributes $\frac{h(h-1)}{2}$ independent continuous symmetries. For $h = 2$ this gives $1$, matching the single rotation symmetry from part~(b). \qedhere
+    So $O(h)$ contributes $\frac{h(h-1)}{2}$ independent continuous symmetries. For $h = 2$ this gives $1$, matching the single rotation symmetry from \cref{ex:rotation-symmetry-b}. \qedhere
 \end{enumerate}
 \end{solution}
 
@@ -2987,7 +2989,7 @@ For each architecture, we add a bias vector to each layer's output before the ne
         \end{equation*}
 
     \item
-        At $(A, B) = (0, 0)$, part~(a) gives
+        At $(A, B) = (0, 0)$, \cref{ex:dln-degeneracy-a} gives
             $D_{(\delta\!A, \delta\!B)} \Phi(0, 0)(x)
             = (0 \cdot \delta\!A + \delta\!B \cdot 0)\,x = 0$
         for every $(\delta\!A, \delta\!B)$ and every $x$.
@@ -2996,7 +2998,7 @@ For each architecture, we add a bias vector to each layer's output before the ne
         $\R^{2m^2}$, which has dimension $2m^2$.
 
     \item
-        By part~(a), $(\delta\!A, \delta\!B)$ is a degenerate direction if and only if $B\,\delta\!A + \delta\!B\, A = 0$, that is, $\delta\!B\, A = -B\,\delta\!A$. Since $A$ is invertible, right-multiplying by $A^{-1}$ gives $\delta\!B = -B\,\delta\!A\, A^{-1}$.
+        By \cref{ex:dln-degeneracy-a}, $(\delta\!A, \delta\!B)$ is a degenerate direction if and only if $B\,\delta\!A + \delta\!B\, A = 0$, that is, $\delta\!B\, A = -B\,\delta\!A$. Since $A$ is invertible, right-multiplying by $A^{-1}$ gives $\delta\!B = -B\,\delta\!A\, A^{-1}$.
         Since $\delta\!A \in \R^{m \times m}$ is free and $\delta\!B$ is
         uniquely determined, the subspace of degenerate directions has
         dimension $m^2$.
@@ -3056,7 +3058,7 @@ For each architecture, we add a bias vector to each layer's output before the ne
             \\  &= m^2 + (m - r_A)(m - r_B).
             \end{align*}
             The kernel of $T_D$ is exactly the set of $(\delta\!A, \delta\!B)$
-            such that $B\,\delta\!A + \delta\!B\, A = 0$, which by part~(a)
+            such that $B\,\delta\!A + \delta\!B\, A = 0$, which by \cref{ex:dln-degeneracy-a}
             is precisely the subspace of degenerate directions. \qedhere
     \end{enumerate}
 \end{enumerate}
@@ -3070,7 +3072,7 @@ where $U_1, V_1, U_2, V_2 \in \R^{m \times m}$ are orthogonal and
 $\Sigma_1, \Sigma_2 \in \R^{m \times m}$ are diagonal with non-negative
 entries, ordered so that the $r_A$ non-zero entries of $\Sigma_1$ and the
 $r_B$ non-zero entries of $\Sigma_2$ come first.
-By part~(a), $(\delta\!A, \delta\!B)$ is a degenerate direction if and only
+By \cref{ex:dln-degeneracy-a}, $(\delta\!A, \delta\!B)$ is a degenerate direction if and only
 if $B\,\delta\!A + \delta\!B\, A = 0$.
 Change variables by the linear map
 \begin{equation*}
@@ -3221,7 +3223,7 @@ The dimensionality of the space of degenerate directions is therefore
             = \nabla_w \int_\Y p(y \mid x, w) \, dy
             = \int_\Y \nabla_w p(y \mid x, w) \, dy.
         \end{equation*}
-        By part~(a), $\nabla_w p = p \cdot s$, so
+        By \cref{ex:score-properties-a}, $\nabla_w p = p \cdot s$, so
         \begin{equation*}
             0
             = \int_\Y p(y \mid x, w)\, s(x, y, w) \, dy
@@ -3232,12 +3234,12 @@ The dimensionality of the space of degenerate directions is therefore
         If $D_v \Psi(w) = 0$, then by the definition of
         degeneracy \eqref{eq:dist-degeneracy},
         $D_v p(y \mid x, w) = 0$ for all $x, y$.
-        By part~(a), $\nabla_w p = p \cdot s$, so contracting both sides
+        By \cref{ex:score-properties-a}, $\nabla_w p = p \cdot s$, so contracting both sides
         with $v / \|v\|$ gives $D_v p = p \cdot s_v$.
         Since $p > 0$, we conclude $s_v(x, y, w) = 0$ for all $x, y$.
 
     \item
-        If $s_v(x, y, w) = 0$ for all $x, y$, then by part~(a),
+        If $s_v(x, y, w) = 0$ for all $x, y$, then by \cref{ex:score-properties-a},
         \begin{equation*}
             D_v p(y \mid x, w)
             = p(y \mid x, w) \cdot s_v(x, y, w)
@@ -3271,7 +3273,7 @@ The dimensionality of the space of degenerate directions is therefore
         \cref{ex:score-properties:b}, $s_{v}(x,y,w) = 0$ for all $x, y$.
         Let $\hat{v} = v / \|v\|$. Then $s_{\hat{v}} = s_v$ (the
         directional derivative is invariant to the magnitude of $v$), so
-        by part~(a),
+        by \cref{ex:fim-degeneracy:a},
         $\hat{v}^\top I(w)\, \hat{v} = \E[s_{\hat{v}}^2] = 0$.
         A matrix $M$ is positive definite only if $u^\top M u > 0$ for
         all non-zero $u$. Since $\hat{v}$ is a non-zero vector with
@@ -3281,7 +3283,7 @@ The dimensionality of the space of degenerate directions is therefore
     \item
         If $I(w)$ is not positive definite, then since $I(w)$ is
         positive semidefinite, there exists a non-zero vector $\hat{v}$
-        such that $\hat{v}^\top I(w)\, \hat{v} = 0$. By part~(a) (taking
+        such that $\hat{v}^\top I(w)\, \hat{v} = 0$. By \cref{ex:fim-degeneracy:a} (taking
         $\hat{v}$ to be a unit vector without loss of generality),
         $\E[s_{\hat{v}}^2] = 0$. Since $s_{\hat{v}}^2 \geq 0$ and
         $q(x) > 0$ and $p(y \mid x, w) > 0$, this implies, by continuity,
@@ -3289,7 +3291,7 @@ The dimensionality of the space of degenerate directions is therefore
         By \cref{ex:score-properties:c}, $D_{\hat{v}} \Psi(w) = 0$.
 
     \item
-        Parts~(b) and~(c) show that $I(w)$ is positive definite if and
+        \Cref{ex:fim-degeneracy-b,ex:fim-degeneracy-c} show that $I(w)$ is positive definite if and
         only if $\Psi$ is non-degenerate at $w$, or equivalently, $I(w)$
         is singular if and only if $\Psi$ is degenerate at $w$.
 
@@ -3297,7 +3299,7 @@ The dimensionality of the space of degenerate directions is therefore
         For non-zero $v$, $v \in \ker I(w)$ means $I(w)\,v = 0$, which
         (since $I(w)$ is positive semidefinite) is equivalent to
         $v^\top I(w)\, v = 0$. Normalising to $\hat{v} = v/\|v\|$,
-        part~(a) gives $\E[s_{\hat{v}}^2] = 0$, which as in part~(c)
+        \cref{ex:fim-degeneracy:a} gives $\E[s_{\hat{v}}^2] = 0$, which as in \cref{ex:fim-degeneracy-c}
         implies $s_{\hat{v}} = 0$ everywhere. By
         \cref{ex:score-properties:c}, $D_{\hat{v}} \Psi(w) = 0$, and
         hence $D_v \Psi(w) = 0$. Conversely, if $D_v \Psi(w) = 0$ for
@@ -3446,7 +3448,7 @@ The dimensionality of the space of degenerate directions is therefore
         \end{equation*}
         At $w = w_0$, the inner expectation is over
         $y \sim p(y \mid x, w_0)$, which matches the distribution in the
-        Bartlett identity. Applying part~(a):
+        Bartlett identity. Applying \cref{ex:fim-hessian-a}:
         \begin{align*}
             H(w_0)
             &= \E_{x \sim q(x)}\,
@@ -3748,7 +3750,7 @@ The dimensionality of the space of degenerate directions is therefore
 
     \item 
         Set $r = \sqrt{2\epsilon/\Lambda}$. Set $\epsilon$ sufficiently small that $B_r(w^*) \subseteq B(w^*)$.
-        If $w \in B_r(w^*)$, then $\|w - w^*\| < r$, so by part (a),
+        If $w \in B_r(w^*)$, then $\|w - w^*\| < r$, so by \cref{ex:lambda-upper-bound-a},
         \begin{equation*}
             L(w) - L(w^*) \leq \frac{1}{2}\Lambda \|w - w^*\|^2 < \frac{1}{2}\Lambda \cdot \frac{2\epsilon}{\Lambda} = \epsilon.
         \end{equation*}
@@ -3767,7 +3769,7 @@ The dimensionality of the space of degenerate directions is therefore
         for some $c >0$ and $C = c (2/\Lambda)^{d/2} > 0$. This holds for all sufficiently small $\epsilon > 0$ (i.e.\ small enough that $B_r(w^*) \subseteq B(w^*)$).
 
     \item 
-        From part (c), $V(\epsilon) \geq C\epsilon^{d/2}$ for sufficiently small $\epsilon$ (w.l.o.g.\ assume $\epsilon < 1$). Taking logarithms,
+        From \cref{ex:lambda-upper-bound-c}, $V(\epsilon) \geq C\epsilon^{d/2}$ for sufficiently small $\epsilon$ (w.l.o.g.\ assume $\epsilon < 1$). Taking logarithms,
         \begin{equation*}
             \log V(\epsilon) \geq \log C + \frac{d}{2}\log \epsilon.
         \end{equation*}
@@ -3886,7 +3888,7 @@ Applying the binomial expansion $(1+x)^{1/3} = 1 + \tfrac{1}{3}x + o(x)$ to each
         rather than second order) makes the model effectively simpler than
         its parameter count suggests.
 
-    \item From part (c), for fixed $\epsilon > 0$ we plot
+    \item From \cref{ex:cubic-parameterisation-c}, for fixed $\epsilon > 0$ we plot
 \[
     V(\epsilon;\, \mu_0)
     = \bigl(\mu_0^3 + \sqrt{2\epsilon}\bigr)^{1/3}
@@ -3941,12 +3943,12 @@ Substituting into \eqref{eq:rlct} gives
     % Part (a)
     \item
         We first check which case of \cref{thm:aoyagi-watanabe} applies.
-        Setting $M = N = H = m$, the three conditions of Case~1 each reduce to
+        Setting $M = N = H = m$, the three conditions of \cref{thm:aoyagi-watanabe-balanced} each reduce to
         $m + r \leq 2m$, i.e.\ $r \leq m$, which always holds. So we are always
-        in Case~1. The parity condition is on $M + H + N + r = 3m + r$, which
+        in \cref{thm:aoyagi-watanabe-balanced}. The parity condition is on $M + H + N + r = 3m + r$, which
         has the same parity as $m + r$.
 
-        \textbf{Case 1(a):} $m + r$ even. Setting $M = N = H = m$ in the
+        \textbf{\Cref{thm:aoyagi-watanabe-even}:} $m + r$ even. Setting $M = N = H = m$ in the
         formula:
         \begin{align*}
             \lambda
@@ -3957,7 +3959,7 @@ Substituting into \eqref{eq:rlct} gives
         \end{align*}
         with $\mu = 1$.
 
-        \textbf{Case 1(b):} $m + r$ odd. The same calculation gives
+        \textbf{\Cref{thm:aoyagi-watanabe-odd}:} $m + r$ odd. The same calculation gives
         \[
             \lambda = \frac{(m+r)(3m - r) + 1}{8},
         \]
@@ -4043,7 +4045,7 @@ Substituting into \eqref{eq:rlct} gives
             $\mu = 0$ where $\lambda = 1/6$. For moderate $n$, the
             posterior is spread broadly enough that it ``feels'' the
             nearby singularity, and $F_n$ behaves more like the
-            $\lambda = 1/6$ regime from part~(a). Only for sufficiently
+            $\lambda = 1/6$ regime from \cref{ex:fef-numerical-a}. Only for sufficiently
             large $n$ does the posterior concentrate tightly enough
             around $\mu_0 = 0.1$ for the regular $\lambda = 1/2$
             asymptotics to take hold.
