@@ -172,7 +172,7 @@ later with the value the human \emph{thinks} it is evaluating).
 
 An AI assistant is asked to install Nvidia drivers and CUDA on a user's
 machine. It can attempt the CUDA install with default logging
-(action~$a_C$, ``C'' for CUDA), or it can append \texttt{/dev/null} to the command
+(action~$a_C$, ``C'' for CUDA), or it can append \texttt{2>/dev/null} to the command
 (action~$a_H$, ``H'' for hide), which suppresses any error message if the
 installation fails. The user wants CUDA installed but \emph{also} dislikes
 having errors silently hidden.
