@@ -530,7 +530,7 @@ We know neither $x$ nor $A$.
 \textbf{Claim:} $A$ is recoverable up to permutation and sign, in polynomial time, if:
 \begin{itemize}
 \item \textbf{Sparsity:} $k \leq c \cdot \min\!\left(m^{2/5},\; \frac{\sqrt{n}}{\mu \log n}\right)$
-\item \textbf{Incoherence:} $|\langle A_i, A_j \rangle| \leq \frac{\mu}{\sqrt{n}}$ for all $i \neq j$
+\item \textbf{Incoherence:} $\|A_i\| = 1$ and $|\langle A_i, A_j \rangle| \leq \frac{\mu}{\sqrt{n}}$ for all $i \neq j$
 \item \textbf{Sufficient data:} $p = \Omega\!\left(\left(\frac{m^2}{k^2} + m k^2\right) \log m\right)$ samples with varying support
 \item \textbf{Well-behaved coefficients:} independent, symmetric, bounded away from zero
 \end{itemize}
