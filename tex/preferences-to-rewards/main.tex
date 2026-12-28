@@ -45,6 +45,7 @@
 \date{\today}
 
 
+\crefname{step}{Step}{Steps}
 \begin{document}
 
 \maketitle
@@ -327,7 +328,7 @@ how much one trajectory is preferred to another \citep{fishburn1970utility}.
 
 It is also useful to understand what happens when either condition fails.
 
-\subsection*{What if completeness or transitivity fail}
+\subsection*{What if completeness or transitivity fails}
 
 \paragraph{If completeness fails.}
 Then some pairs of trajectories are incomparable. This may be a feature rather
@@ -359,7 +360,7 @@ Suppose an agent currently has $h_1$ and is willing to pay a small fee
 $\varepsilon>0$ each time it moves to a strictly preferred trajectory. The
 cycle above licenses the sequence
 \[
-h_1 \to h_2 \to h_3 \to h_1,
+h_1 \to h_3 \to h_2 \to h_1,
 \]
 with the agent paying $\varepsilon$ at each step. At the end it is back where
 it started, but poorer by $3\varepsilon$. Repeating the cycle pumps away
@@ -385,12 +386,12 @@ Helmholtz--Hodge decomposition, any edge flow can be split into a gradient part,
 which comes from a potential, and a cyclic part, which records genuine loops.
 On the complete comparison graph there is no extra harmonic remainder, so
 inconsistency is entirely captured by the cyclic component
-\citep{jiang2011statistical}. A three-cycle corresponds exactly to a nonzero
+\citep{jiang2011statistical}. A three-cycle always has a nonzero
 discrete curl:
 \[
 X_{ij}+X_{jk}+X_{ki}\neq 0.
 \]
-Thus transitive preferences are precisely the \emph{potential} part of the
+Thus utility differences are precisely the \emph{potential} part of the
 decomposition, with the potential given by the utility, while intransitive
 cycles show up as the rotational or cyclic part. If this language feels
 abstract, the key takeaway is simple: utility means all local comparisons come
@@ -406,7 +407,7 @@ To introduce uncertainty, we expand the domain from trajectories to lotteries
 over trajectories.
 
 Let $\Lot(X)$ for $X\subset\Hcal^*$ denote the set of probability
-distributions over $X$. An element $\mu\in\Lot(X)$ can be expressed
+distributions over $X$ with finite support. An element $\mu\in\Lot(X)$ can be expressed
 as
 \[
 \mu = \sum_{i} p_i \delta_{x_i},
@@ -511,7 +512,8 @@ Therefore
 We now prove the converse direction, namely that the four axioms imply an
 expected-utility representation.
 
-\begin{enumerate}[label=\textbf{\arabic*.}, leftmargin=*]
+\begin{enumerate}[label=\textbf{\arabic*.}, ref=\arabic*, leftmargin=*]
+\crefalias{enumi}{step}
 \item \emph{Pick best and worst outcomes (completeness and transitivity).}
 Because $X$ is finite and the restriction of $\pref$ to degenerate lotteries is
 complete and transitive, either all outcomes in $X$ are indifferent or there
@@ -524,8 +526,8 @@ b\pref x \pref w
 If all outcomes are indifferent, then the constant utility function already
 represents the preference relation. So we may assume $b\strictpref w$.
 
-\item \emph{Calibrate each outcome against $b$ and $w$ (continuity).}
-For $x=b$ set $u(x)=1$, and for $x=w$ set $u(x)=0$. For
+\item\label{step:vnm-calibrate} \emph{Calibrate each outcome against $b$ and $w$ (continuity).}
+For $x\indiff b$ set $u(x)=1$, and for $x\indiff w$ set $u(x)=0$. For
 $b\strictpref x \strictpref w$, continuity gives some $u(x)\in(0,1)$ such that
 \[
 x \indiff u(x)b+\big(1-u(x)\big)w.
@@ -533,7 +535,7 @@ x \indiff u(x)b+\big(1-u(x)\big)w.
 Thus every outcome is indifferent to a lottery over the two benchmark outcomes
 $b$ and $w$.
 
-\item \emph{Compare the benchmark lotteries (independence and transitivity).}
+\item\label{step:vnm-compare} \emph{Compare the benchmark lotteries (independence and transitivity).}
 We first show that for $x,x'\in X$,
 \[
 x\pref x'
@@ -547,7 +549,7 @@ C_\lambda \coloneqq \lambda b +(1-\lambda)w.
 \]
 We claim that if $\alpha>\beta$, then $C_\alpha \strictpref C_\beta$. Indeed,
 if $\alpha=1$, then $C_\alpha=b$, and independence applied to
-$b\strictpref w$ with mixing weight $\beta$ and background lottery $b$ gives
+$b\strictpref w$ with mixing weight $1-\beta$ and background lottery $b$ gives
 \[
 b \strictpref \beta b +(1-\beta)w = C_\beta.
 \]
@@ -555,23 +557,23 @@ So it remains to consider the case $\alpha<1$. Define
 \[
 \rho \coloneqq \frac{\alpha-\beta}{1-\beta}\in(0,1).
 \]
-Since $b\strictpref w$, independence gives
+Since $b\strictpref C_\beta$ (the case $\alpha=1$), independence gives
 \[
 \rho b +(1-\rho)C_\beta
 \strictpref
-\rho w +(1-\rho)C_\beta.
+\rho C_\beta +(1-\rho)C_\beta.
 \]
 But the left-hand side is exactly $C_\alpha$, while the right-hand side is
 $C_\beta$. Hence larger values of $\lambda$ yield strictly better benchmark
-lotteries. Together with Step 2 and transitivity, this proves the displayed
+lotteries. Together with \cref{step:vnm-calibrate} and transitivity, this proves the displayed
 equivalence above.
 
-\item \emph{Reduce an arbitrary lottery to a benchmark lottery (independence).}
+\item\label{step:vnm-reduce} \emph{Reduce an arbitrary lottery to a benchmark lottery (independence).}
 Let
 \[
 \mu=\sum_i p_i x_i.
 \]
-By Step 2, each $x_i$ is indifferent to $C_{u(x_i)}$. Replacing each $x_i$ by
+By \cref{step:vnm-calibrate}, each $x_i$ is indifferent to $C_{u(x_i)}$. Replacing each $x_i$ by
 the corresponding $C_{u(x_i)}$ inside $\mu$, one at a time, and using
 independence together with transitivity, yields
 \[
@@ -588,7 +590,7 @@ U(\mu)\coloneqq \sum_i p_i u(x_i).
 \]
 
 \item \emph{Conclude the expected-utility representation.}
-Applying Step 3 to the benchmark lotteries from Step 4, we obtain
+Applying \cref{step:vnm-compare} to the benchmark lotteries from \cref{step:vnm-reduce}, we obtain
 \[
 \mu\pref\nu
 \quad\Longleftrightarrow\quad
@@ -606,7 +608,7 @@ a\coloneqq u'(w),
 \qquad
 c\coloneqq u'(b)-u'(w)>0.
 \]
-For any $x\in X$, Step 2 gives
+For any $x\in X$, \cref{step:vnm-calibrate} gives
 \[
 x \indiff u(x)b+(1-u(x))w.
 \]
@@ -623,15 +625,15 @@ So $u'$ is a positive affine transformation of $u$.
 \label{ex:vnm-theorem}
 Assume $X\subseteq \Hcal^*$ is finite and that $\pref$ on $\Lot(X)$ satisfies
 completeness, transitivity, continuity, and independence.
-\begin{enumerate}[label=(\alph*)]
-\item Show that there exist trajectories $b,w\in X$ such that
+\begin{enumerate}
+\item\label{ex:vnm-theorem-a} Show that there exist trajectories $b,w\in X$ such that
 $b\pref h \pref w$ for every $h\in X$.
 \item Using continuity, show that for every $h\in X$ there exists
 $u(h)\in[0,1]$ such that
 \[
 h \indiff u(h)b+(1-u(h))w.
 \]
-\item Use transitivity to show that if
+\item Suppose $b\strictpref w$ (if $b\indiff w$, take $u$ constant). Use independence and transitivity to show that if
 \[
 h \indiff u(h)b+(1-u(h))w
 \quad\text{and}\quad
@@ -641,7 +643,7 @@ then
 \[
 h\pref h' \quad\Longleftrightarrow\quad u(h)\geq u(h').
 \]
-\item Let
+\item\label{ex:vnm-theorem-d} Let
 \[
 \mu=\sum_i p_i h_i.
 \]
@@ -650,7 +652,7 @@ $u(h_i)b+(1-u(h_i))w$ and show that
 \[
 \mu \indiff \sum_i p_i\bigl(u(h_i)b+(1-u(h_i))w\bigr).
 \]
-\item Reduce the compound lottery in part (d) to a simple lottery and prove
+\item Reduce the compound lottery in \cref{ex:vnm-theorem-d} to a simple lottery and prove
 that
 \[
 \mu \indiff U(\mu)b+(1-U(\mu))w,
@@ -739,7 +741,7 @@ It is useful to separate the roles of the four vNM axioms:
 		\item As before, completeness and transitivity give us an ordinal utility on deterministic trajectories. 
 		\item Continuity and independence turn that ordinal picture into an \emph{expected} utility theory over uncertain prospects. 
 \end{itemize}
-If completeness or transitivity fail, as discussed in the previous section, we
+If completeness or transitivity fails, as discussed in the previous section, we
 lose hope of describing the preference by a single scalar quantity.
 If continuity or independence fails, the preference will generally no longer
 admit the linear expectation form.
@@ -1012,13 +1014,13 @@ section \citep{bowling2023settling}.
 Assume the hypotheses of \cref{ex:vnm-theorem} together with temporal
 $\gamma$-indifference, and let $u$ be a vNM utility representation over
 trajectories.
-\begin{enumerate}[label=(\alph*)]
-\item Apply expected utility to temporal $\gamma$-indifference and show that for
+\begin{enumerate}
+\item\label{ex:markov-reward-a} Apply expected utility to temporal $\gamma$-indifference and show that for
 all lotteries $\mu,\nu\in\Lot(\Hcal^*)$ and all transitions $t\in T$,
 \[
 u(t\cdot \mu)+\gamma(t)u(\nu)=u(t\cdot \nu)+\gamma(t)u(\mu).
 \]
-\item Rearrange part (a) to prove that
+\item Rearrange \cref{ex:markov-reward-a} to prove that
 \[
 u(t\cdot \mu)-\gamma(t)u(\mu)
 \]
@@ -1041,7 +1043,7 @@ u(t\cdot h)=r(t)+\gamma(t)u(h)
 \]
 for all $t$ and $h$, and if $u$ extends linearly to lotteries, then temporal
 $\gamma$-indifference holds.
-\item Unroll the recursion along a finite trajectory
+\item Under the normalization $u(\emptytraj)=0$, unroll the recursion along a finite trajectory
 $h=(t_1,\dots,t_n)$ and derive
 \[
 u(h)=r(t_1)+\gamma(t_1)r(t_2)+\gamma(t_1)\gamma(t_2)r(t_3)+\cdots+
@@ -1145,7 +1147,7 @@ then
 
 The previous result shows that shaping $r$ into $r_\Phi$ changes utility only by a boundary term. 
 In particular, if all
-compared trajectories share the same start state and terminal potential, then
+compared trajectories share the same start state and terminal potential (and, if $\gamma<1$, the same length), then
 the induced preference ordering is unchanged; if the boundary term vanishes on
 all admissible trajectories, then even the numerical utility is unchanged.
 
@@ -1297,13 +1299,14 @@ u'(h)&=U'\bigl(u(h)b+(1-u(h))w\bigr)=u(h)\,u'(b)+(1-u(h))\,u'(w) \\
 This is the required form $u'=a+b\,u$, with intercept $u'(w)$ and slope
 $u'(b)-u'(w)$, the latter strictly positive because $b\strictpref w$ and
 $u'$ represents $\pref$. (Note the statement's scalars $a,b$ are unrelated
-to the trajectories $b,w$ of part~(a); the letter $b$ does double duty here,
+to the trajectories $b,w$ of \cref{ex:vnm-theorem-a}; the letter $b$ does double duty here,
 so read $u'(b)$ as the utility of the best trajectory throughout.)
 \item Let $\mu\pref\nu\iff \mathbb{E}_\mu[u]\geq\mathbb{E}_\nu[u]$.
 Completeness and transitivity are inherited from the total order on $\R$.
 Continuity: $p\mapsto \mathbb{E}_{p\mu+(1-p)\lambda}[u]
-=p\,\mathbb{E}_\mu[u]+(1-p)\,\mathbb{E}_\lambda[u]$ is continuous, so upper
-and lower contour sets in $p$ are closed. Independence: mixing both sides
+=p\,\mathbb{E}_\mu[u]+(1-p)\,\mathbb{E}_\lambda[u]$ is continuous, so if
+$\mu\pref\nu\pref\lambda$ it equals $\mathbb{E}_\nu[u]$ for some $p\in[0,1]$, that is,
+$\nu\indiff p\mu+(1-p)\lambda$. Independence: mixing both sides
 with $\lambda$ adds the same $(1-p)\mathbb{E}_\lambda[u]$ and scales the
 difference by $p>0$, leaving the comparison unchanged.
 \end{enumerate}
@@ -1348,7 +1351,7 @@ $A\strictpref B\strictpref C$. Extend to lotteries by comparing expected
 attribute vectors lexicographically. Continuity would require some
 $p\in[0,1]$ with $B\indiff pA+(1-p)C$. But that mixture has attribute vector
 $(p,0)$: for every $p>0$ it beats $B$ on the first attribute, and for $p=0$
-it is $C\strictpref$-below $B$. No mixing weight produces indifference.
+it is $C$, which is strictly below $B$. No mixing weight produces indifference.
 \item With $h_5\strictpref h_1\strictpref h_0$ paying $5$, $1$ and $0$
 million, the pattern of \cref{sec:lotteries-vnm} is
 \[
@@ -1462,7 +1465,7 @@ by a single real-valued utility, which is arguably a feature. Weakening
 \emph{independence} allows certainty-favouring (Allais-like) preferences,
 which dampen gambling-for-resources behaviour. Weakening \emph{temporal
 $\gamma$-indifference} removes the local reward representation: goals about
-the shape of a trajectory as a whole (diversity, ``never do X'') stop being
+the shape of a trajectory as a whole (diversity, ``never do X twice'') stop being
 expressible as accumulated reward. The common pattern: each axiom kept buys
 a representation theorem and optimisation pressure; each axiom dropped
 blocks a coherence-based failure mode while making the agent's behaviour

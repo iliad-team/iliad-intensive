@@ -86,7 +86,7 @@
     \pause
     \item What are goals? Hard question.
     \pause
-    \item \textbf{Goal of today}: understand what are preferences.
+    \item \textbf{Goal of today}: understand what preferences are.
 \end{itemize}
 \end{frame}
 
@@ -172,7 +172,7 @@ By choosing the ``wrong type of preference'', an agent can run into three kinds 
     agents take suboptimal choices or plans --- there are better alternatives that are not being taken.
     \pause
     \begin{itemize}
-        \exitem E.g.\ \textbf{dominance}: another policy yields preferred trajectories at least as preferred in every state of the world, and strictly so in at least one.
+        \exitem E.g.\ \textbf{dominance}: another policy yields trajectories at least as preferred in every state of the world, and strictly so in at least one.
     \end{itemize}
     \pause
     \item \textbf{Vulnerability:}
@@ -191,9 +191,9 @@ By choosing the ``wrong type of preference'', an agent can run into three kinds 
         \node[circle, draw=black!65, thick, fill=blue!8, minimum size=1.1cm] (h1) at (0,2.2) {$h_1$};
         \node[circle, draw=black!65, thick, fill=blue!8, minimum size=1.1cm] (h2) at (-2,0) {$h_2$};
         \node[circle, draw=black!65, thick, fill=blue!8, minimum size=1.1cm] (h3) at (2,0) {$h_3$};
-        \draw[arrow, red!75!black] (h1) -- node[left, font=\scriptsize] {pay $\epsilon$} (h2);
-        \draw[arrow, red!75!black] (h2) -- node[below, font=\scriptsize] {pay $\epsilon$} (h3);
-        \draw[arrow, red!75!black] (h3) -- node[right, font=\scriptsize] {pay $\epsilon$} (h1);
+        \draw[arrow, red!75!black] (h2) -- node[left, font=\scriptsize] {pay $\epsilon$} (h1);
+        \draw[arrow, red!75!black] (h3) -- node[below, font=\scriptsize] {pay $\epsilon$} (h2);
+        \draw[arrow, red!75!black] (h1) -- node[right, font=\scriptsize] {pay $\epsilon$} (h3);
     \end{tikzpicture}
     
     \vspace{0.35cm}
@@ -272,7 +272,7 @@ Transitivity says comparisons fit together:
     h_2\strictpref h_3,\qquad
     h_3\strictpref h_1.
     $$
-    \item Similar to Helmholtz-Hodge decomposition: transitivity is equivalent to requiring no rotational component.
+    \item Similar to Helmholtz-Hodge decomposition: no rotational component implies transitivity.
 \end{itemize}
 \end{frame}
 
@@ -303,7 +303,7 @@ Transitivity says comparisons fit together:
 
 \begin{frame}
 \frametitle{Beyond Ordinal Utility}
-Ordinal utility ranks outcomes, but gives a structure to mixtures of them.
+Ordinal utility ranks outcomes, but gives no structure to mixtures of them.
 \vspace{0.4cm}
 \begin{itemize}
     \item Example:
@@ -321,7 +321,7 @@ Ordinal rank doesn't say how to rank mixtures, which can arise naturally out of 
 \begin{frame}
 \frametitle{Lotteries Over Trajectories}
 \begin{itemize}
-    \item Let $\Lot(X)$ be the set of probability distributions over
+    \item Let $\Lot(X)$ be the set of probability distributions with finite support over
     $X\subseteq \Hcal^*$.
     \pause
     \item A lottery is written
@@ -393,7 +393,7 @@ the last two axioms make the utility an expected value.
 \vspace{0.4cm}
 Classic counter-examples are lexicographic preferences, in which even the slimmest
 chance of a catastrophically bad outcome is worse than a slightly bad outcome
-with certianty, no matter how low the odds are.
+with certainty, no matter how low the odds are.
 \vspace{0.4cm}
 
 \textit{Example}: $\mu$ is eating chocolate, $\nu$ is eating potatoes, and $\xi$ is accepting genocide.
@@ -469,7 +469,7 @@ the four axioms hold.
     \item Lotteries (probabilistic mixtures)
     \item Preserves risky choices
     \item Only affine transforms are okay
-    \item Incommensurable gaps can exist
+    \item Can display `meaningful gaps'
 \end{itemize}
 \end{column}
 \end{columns}
@@ -509,7 +509,7 @@ vNM utility further refines ordinal utility (it is not just a relabeling).
 
 
 \begin{frame}
-\frametitle{Axiom 5: Temporal equanimity}
+\frametitle{Axiom 5: Temporal $\gamma$-indifference}
 Let $T=\Ofin\times\Afin$ be the transition set.
 \begin{itemize}
     \item The fifth axiom says there is a function $\gamma:T\to[0,1]$ such that

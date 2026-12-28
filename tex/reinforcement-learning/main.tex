@@ -76,7 +76,7 @@ An MDP \textbf{environment} is specified by a pair $(T, R)$:
 \begin{itemize}\itemsep=2pt
     \item $T : \cS \times \cA \to \Delta \cS$ is the \textbf{transition kernel}: given state $s$ and action $a$, the next state is drawn $s' \sim T(\cdot \mid s, a)$.
     \item $R : \cS \times \cA \times \cS \to \mathbb{R}$ is the \textbf{reward function}: on a transition from $s$ to $s'$ under action $a$, the agent receives reward $R(s, a, s')$.
-    \footnote{Noting that $\cS \times \cA \times \cS$ is a finite set, this implies that the rewards are bounded above by $R_\text{max} = \max_{s,a,s'} R(s,a,s')$.}
+    \footnote{Noting that $\cS \times \cA \times \cS$ is a finite set, this implies that the rewards are bounded in absolute value by $R_\text{max} = \max_{s,a,s'} |R(s,a,s')|$.}
 \end{itemize}
 \end{definition}
 
@@ -465,7 +465,7 @@ We have
 &= V_\pi(s),
 \end{align*}
 where we used the Bellman equation in the last step.
-If equality holds at every state $s$, then $V_\pi$ is a fixed point of $\mathcal{B}$, which by uniqueness (\cref{prob:V_star_exists}) means $V_\pi = V^* = V_{\pi^*}$, i.e.\ $\pi$ is already optimal by \cref{prob:optimality}.
+If equality holds at every state $s$, then $V_\pi$ is a fixed point of $\mathcal{B}$, which by uniqueness (\cref{prob:V_star_exists}) means $V_\pi = V^* = V_{\pi^*}$, i.e.\ $\pi$ is already optimal by \cref{prob:optimality}. Conversely, if $\pi$ is optimal, then $V_\pi = V_{\pi^*} = V^*$, so equality holds because $\mathcal{B} V^* = V^*$.
 \end{solution}
 
 \begin{exercise}
@@ -485,7 +485,7 @@ By \cref{prob:Bpi_contraction}, $\mathcal{B}_{\pi'}^n V_\pi \to V_{\pi'}$ as $n 
 \end{solution}
 
 \begin{exercise}
-\label{prob:policy_iteration} The \textbf{policy iteration} algorithm generates a sequence of policies $\pi_0, \pi_1, \pi_2, \ldots$ where each $\pi_{k+1}$ is the greedy policy with respect to $V_{\pi_k}$. Show that this sequence converges to an optimal policy $\pi^*$ in a finite number of steps.
+\label{prob:policy_iteration} The \textbf{policy iteration} algorithm generates a sequence of policies $\pi_0, \pi_1, \pi_2, \ldots$ where each $\pi_{k+1}$ is the greedy policy with respect to $V_{\pi_k}$. Show that this sequence reaches an optimal policy $\pi^*$ in a finite number of steps.
 
 \begin{hint}
 How many deterministic policies are there?
@@ -493,7 +493,7 @@ How many deterministic policies are there?
 \end{exercise}
 
 \begin{solution}[prob:policy_iteration]
-By \cref{prob:policy_improvement_thm}, the sequence of value functions is monotonically improving: $V_{\pi_{k+1}}(s) \ge V_{\pi_k}(s)$ for all $s$ and all $k$. Since each $\pi_k$ is a deterministic policy and there are only $|\cA|^{|\cS|}$ deterministic policies, the sequence must eventually revisit a policy. If $\pi_{k+1} = \pi_j$ for some $j \le k$, then $V_{\pi_{k+1}} = V_{\pi_j}$, and by monotonicity $V_{\pi_j} = V_{\pi_{j+1}} = \cdots = V_{\pi_{k+1}}$. In particular $V_{\pi_k} = V_{\pi_{k+1}}$.
+By \cref{prob:policy_improvement_thm}, the sequence of value functions is monotonically improving: $V_{\pi_{k+1}}(s) \ge V_{\pi_k}(s)$ for all $s$ and all $k$. Since each $\pi_k$ with $k \ge 1$ is a deterministic policy and there are only $|\cA|^{|\cS|}$ deterministic policies, the sequence must eventually revisit a policy. If $\pi_{k+1} = \pi_j$ for some $j \le k$, then $V_{\pi_{k+1}} = V_{\pi_j}$, and by monotonicity $V_{\pi_j} = V_{\pi_{j+1}} = \cdots = V_{\pi_{k+1}}$. In particular $V_{\pi_k} = V_{\pi_{k+1}}$.
 
 It remains to show this implies optimality. Since $\pi_{k+1}$ is greedy with respect to $V_{\pi_k}$, \cref{prob:greedy_equals_B} gives $\mathcal{B} V_{\pi_k} = \mathcal{B}_{\pi_{k+1}} V_{\pi_k}$. Since $V_{\pi_{k+1}}$ is the fixed point of $\mathcal{B}_{\pi_{k+1}}$ and $V_{\pi_k} = V_{\pi_{k+1}}$, we get $\mathcal{B}_{\pi_{k+1}} V_{\pi_k} = V_{\pi_k}$. Combining: $\mathcal{B} V_{\pi_k} = V_{\pi_k}$, so $\pi_k$ is optimal by \cref{prob:when_equality}.
 \end{solution}
@@ -708,7 +708,7 @@ so the bound of \cref{prob:concrete_bound} is attained with equality. No bound i
 % The dependence on $\delta$ is \emph{only} through $\log(1/\delta)$: halving $\delta$ (doubling precision) costs a constant $\frac{\log 2}{1-\gamma} \approx \frac{0.7}{1-\gamma}$ extra iterations, regardless of how small $\delta$ already is. This is geometric convergence: each iteration buys a fixed multiplicative improvement in the error. The expensive part of the bound is the $\frac{1}{1-\gamma}$ prefactor --- the \textbf{effective horizon} --- which blows up as $\gamma \to 1$. So the true cost driver is $\gamma$ near $1$, not $\delta$ near $0$.
 
 \begin{remark}
-Combining \cref{prob:a_posteriori_bound,prob:a_priori_bound,prob:concrete_bound} gives a chain of progressively weaker but increasingly upfront-computable bounds:
+Combining \cref{prob:a_posteriori_bound,prob:a_priori_bound,prob:a_posteriori_tighter,prob:concrete_bound} gives a chain of progressively weaker but increasingly upfront-computable bounds:
 \end{remark}
 
 \begin{callout}[note]
@@ -969,7 +969,7 @@ So $C = 8\max(R_{\max}^2, \gamma^2)$ works. For $(s,a) \neq (s_t, a_t)$, we have
 \begin{exercise}
 \label{prob:q_learning_converge} Conclude: state the conditions on the learning rate schedule and the exploration policy under which Q-learning converges, i.e.\ $Q_t \to Q^*$ with probability $1$.
 \begin{remark}
-The ARENA implementation uses a constant learning rate $\alpha$, which does not satisfy $\sum_t \alpha_t(s,a)^2 < \infty$. In practice, constant-rate Q-learning does not converge exactly but oscillates in a neighbourhood of $Q^*$ whose size shrinks with $\alpha$.
+The ARENA implementation uses a constant learning rate $\alpha$, which does not satisfy $\sum_t \alpha_t(s,a)^2 < \infty$. In practice, if the transitions are random, constant-rate Q-learning does not converge exactly but oscillates in a neighbourhood of $Q^*$ whose size shrinks with $\alpha$.
 \end{remark}
 \end{exercise}
 
