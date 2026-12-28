@@ -218,11 +218,11 @@ This is a difficult question! Let's say you study a model and reverse engineer p
 >
 >Thus we ended up using a combination of several additional metrics to guide our investigations[...]
 >
->Interpreting or measuring some of these signals can be difficult, though. For instance, at various points we thought we saw features which at first didn’t make any sense, but with deeper inspection we could understand.
+>Interpreting or measuring some of these signals can be difficult, though. For instance, at various points we thought we saw features which at first didn’t make any sense, but with deeper inspection we could understand.[...]
 >
 >We think it would be very helpful if we could identify better metrics for dictionary learning solutions from sparse autoencoders trained on transformers.
 
-See also Section 5 of this review [*Mechanistic Interpretability for AI Safety -- A Review*](https://arxiv.org/abs/2404.14082) for more references on the difficulty of evaluating interpretability results.
+See also Section 8.2 of this review [*Mechanistic Interpretability for AI Safety -- A Review*](https://arxiv.org/abs/2404.14082) for more references on the difficulty of evaluating interpretability results.
 '''
 
 # ! CELL TYPE: markdown
@@ -234,7 +234,7 @@ r'''
 
 Having quantitative methods would not only make mechanistic interpretability research more rigorous. If we want to scale up methods to huge models, we will need to automate parts of the process and we won't be able to have a human in the loop at every crucial point. A lack of quantitative benchmarks makes this task seem almost impossible. To spoil the punchline: Compact proofs provide such a quantitative benchmark, although they currently are infeasible for larger models.
 
-Before getting into the details, let's nail down two things that we want to quantify. The following two points are taken from the [Compact proofs blog post](https://www.alignmentforum.org/posts/bRsKimQcPTX3tNNJZ/compact-proofs-of-model-performance-via-mechanistic#Introduction), see also this [comment](https://www.lesswrong.com/posts/LNA8mubrByG7SFacm/against-almost-every-theory-of-impact-of-interpretability-1?commentId=7fNRMke9Gc4QghYyf) by Ryan Greenblatt.
+Before getting into the details, let's nail down two things that we want to quantify. The following two points are adapted from the [Compact proofs blog post](https://www.alignmentforum.org/posts/bRsKimQcPTX3tNNJZ/compact-proofs-of-model-performance-via-mechanistic#Introduction), see also this [comment](https://www.lesswrong.com/posts/LNA8mubrByG7SFacm/against-almost-every-theory-of-impact-of-interpretability-1?commentId=7fNRMke9Gc4QghYyf) by Ryan Greenblatt.
 
 >1. Correspondence (or faithfulness): How well our explanation reflects the model's internals.
 >2. Compression: Explanations compress the particular behavior of interest. Not just so that it fits in our heads, but also so that it generalizes well and is feasible to find and check.
