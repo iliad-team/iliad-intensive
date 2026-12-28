@@ -1054,7 +1054,7 @@ The effective temperature is \(T = \eta\sigma^2/2\).
 
 \textbf{Small \(\eta\) (low temperature, \(\beta \to \infty\)):} The
 distribution concentrates sharply on the global minima of
-\(\mathcal{L}\). SGD converges to the lowest-loss minimizer without
+\(\mathcal{L}\). SGD itself converges to a nearby minimizer without
 exploring.
 
 \textbf{Large \(\eta\) (high temperature, \(\beta \to 0\)):} The
@@ -1135,9 +1135,9 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
 \begin{itemize}
   \item \href{https://arxiv.org/abs/1605.07110}{Deep Learning without Poor Local Minima}, Kenji Kawaguchi --- For DLNs with squared loss and any layer widths, all local minima are global
   \item \href{https://arxiv.org/abs/2107.13289}{The loss landscape of deep linear neural networks: a second-order analysis} Achour et al. --- First-order and second-order classification of critical points in DLN loss landscapes. Classifies strict and non-strict saddles.
-  \item \href{https://arxiv.org/abs/1910.01671}{Pure and Spurious Critical Points: a Geometric Study of Linear Networks} Matthew Trager et al. --- Defines spurious minima and counts the number of connected components of the global minima
+  \item \href{https://arxiv.org/abs/1910.01671}{Pure and Spurious Critical Points: a Geometric Study of Linear Networks} Matthew Trager et al. --- Defines spurious critical points and counts the number of connected components of the global minima
   \item \href{https://arxiv.org/abs/2411.19920}{Geometry of fibers of the multiplication map of deep linear neural networks} Simon Pepin Lehalleur et al. --- Stratifies global minima into orbits using quiver representation theory
-  \item \href{https://arxiv.org/abs/1412.0233}{The Loss Surfaces of Multilayer Networks} Anna Choromanska et al --- No-local-minima results in non-linear multilayer networks under some strong assumptions (spin glass models)
+  \item \href{https://arxiv.org/abs/1412.0233}{The Loss Surfaces of Multilayer Networks} Anna Choromanska et al --- Few poor local minima in large non-linear multilayer networks under some strong assumptions (spin glass models)
   \item \href{https://arxiv.org/abs/1802.10026}{Loss Surfaces, Mode Connectivity, and Fast Ensembling of DNNs}, Timur Garipov et al --- Study the connectedness of global minima of loss landscapes (mode connectivity)
   \item \href{https://arxiv.org/abs/1712.10132}{The Multilinear Structure of ReLU Networks}, Thomas Laurent, James von Brecht --- Show that local minima are typically singular
   \item Classic result: \href{https://www.sciencedirect.com/science/article/abs/pii/0893608089900142}{Neural networks and principal component analysis: Learning from examples without local minima} Pierre Baldi et al. --- Original result that linear network landscapes have no spurious local minima (single hidden layer case)
@@ -1168,7 +1168,7 @@ The readings are roughly ordered in a way that makes sense for learning. Discuss
 \begin{itemize}
   \item \href{https://arxiv.org/abs/2209.15594}{Self-Stabilization: The Implicit Bias of Gradient Descent at the Edge of Stability} --- Shows that curvature stabilizes around twice the inverse of the learning rate (2/eta).
   \item \href{https://arxiv.org/abs/2410.24206}{Understanding Optimization in Deep Learning with Central Flows} --- GD with a discrete learning rate is equivalent to gradient flow on an effective loss
-  \item \href{https://arxiv.org/abs/2410.05192}{Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective} --- Pretraining exhibits a river valley loss landscape and gives intuition about the learning-rate schedule (warm-up, stable, decay)
+  \item \href{https://arxiv.org/abs/2410.05192}{Understanding Warmup-Stable-Decay Learning Rates: A River Valley Loss Landscape Perspective} --- Conjectures that pretraining exhibits a river valley loss landscape and gives intuition about the learning-rate schedule (warm-up, stable, decay)
   \item \href{https://www.nature.com/articles/s41467-025-58532-9}{Optimization on multifractal loss landscapes explains a diverse range of geometrical and dynamical properties of deep learning} --- Models the landscape as multifractal and analyses sub- and super-diffusive behaviour of GD
 \end{itemize}
 
