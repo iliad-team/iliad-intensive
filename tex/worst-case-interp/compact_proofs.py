@@ -1041,8 +1041,8 @@ r'''
 <details>
   <summary>Proof</summary>
 
-First, we decompose our input set $\{[t_1,t_2,t_3]\}$ into four disjoint subsets:
-- $\{[t_1,t_1,t_1]\}$ , $\{[t_1,t_1,t_2] \mid t_1 \neq t_2 \}$ , $\{[t_1,t_2,t_2] \mid t_1 \neq t_2 \}$ 
+First, we decompose our input set $\{[t_1,t_2,t_3]\}$ into four disjoint subsets, up to the order of the tokens:
+- $\{[t_1,t_1,t_1]\}$ , $\{[t_1,t_1,t_2] \mid t_1 < t_2 \}$ , $\{[t_1,t_2,t_2] \mid t_1 < t_2 \}$ 
 - $\{[t_1,t_2,t_3]\mid t_i\neq t_j \textrm{ for } i\neq j\}$ 
 
 Since our neural network is invariant under permutations, i.e. $f_\theta(t_1,t_2,t_3)= f_\theta(t_{\sigma(1)},t_{\sigma(2)},t_{\sigma(3)})$, we can decompose our loss into four terms as written above.
