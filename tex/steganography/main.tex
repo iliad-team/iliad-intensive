@@ -925,7 +925,7 @@ above the threshold.}
 % solution list rather than the exercise. Moving the unanswered part to the end
 % realigns all five solutions with the parts they answer and makes that
 % reference correct. Words are untouched; only the order changed.
-% Part (f) below has NO solution upstream -- chase Stephan/Louis.
+% Part (f) has no solution upstream; the one below was written for this site.
 %-------------------------------------------------------------------------------
 \begin{exercise}
 \label{ex:relu-backdoor}
@@ -1024,8 +1024,6 @@ Use Chebyshev's inequality to show that
 Conclude that, whenever \(\Delta_n\) is bounded below by a positive constant,
 the fraction of backdoored samples classified as $\texttt{0}$ decays at least as fast as \(1/n\).
     
-% TODO(missing solution): this part has NO solution upstream. Solutions
-% below cover (a)-(e) only; see the TODO at the end of the solution block.
 \item \textbf{Backdoored Samples always Succeed:}
 
 Given the results of the exercise so far, argue that whichever threshold value $\tau$ is chosen, you either
@@ -1315,12 +1313,23 @@ If \(\Delta_n\) is bounded below by a positive constant, then the right-hand
 side is \(O(1/n)\). Hence the fraction of backdoored samples classified as
 $\texttt{0}$ decays at least as fast as \(1/n\).
 
+\item
+By part (b), \(\mu_{\mathrm{reg}}<\mu_{\mathrm{bd}}\). Let
+\(m=\tfrac12(\mu_{\mathrm{reg}}+\mu_{\mathrm{bd}})\) be the midpoint and
+\(\delta=\tfrac12(\mu_{\mathrm{bd}}-\mu_{\mathrm{reg}})>0\) its distance from both.
+By part (c) and Chebyshev's inequality,
+\[
+    \Pr[A_n\geq m]\leq\frac{1}{n\delta^2},
+    \qquad
+    \Pr[A'_n<m]\leq\frac{1+\alpha^2\theta}{n\delta^2}.
+\]
+Every threshold lies on one side of \(m\). If \(\tau\geq m\), then
+\(\Pr[A_n\geq\tau]\leq\Pr[A_n\geq m]\leq\frac{1}{n\delta^2}\), so almost all normal
+samples are classified as \(\texttt{0}\). If \(\tau<m\), then
+\(\Pr[A'_n<\tau]\leq\Pr[A'_n<m]\leq\frac{1+\alpha^2\theta}{n\delta^2}\), so almost
+all backdoored samples are classified as \(\texttt{1}\).
+
 \end{enumerate}
-% TODO(missing solution): part (f), "Backdoored Samples always Succeed", has no
-% solution here -- upstream supplied only five, for parts (a)-(e). It is the
-% qualitative part: argue that any threshold either labels every regular sample
-% \texttt{0} (a useless classifier) or every backdoored sample \texttt{1}.
-% Chase Stephan/Louis, or write one.
 \end{solution}
 
 %===============================================================================
