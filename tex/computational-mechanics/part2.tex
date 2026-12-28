@@ -158,9 +158,9 @@
           $x\sim x''$.
       \end{enumerate}
 
-    \item Prove that $\epsilon$ is sufficient for prediction.
+    \item\label{ex:p2-2-b} Prove that $\epsilon$ is sufficient for prediction.
 
-    \item Let $R:\mathcal X_+^*\to\mathcal R$ be any sufficient statistic.
+    \item\label{ex:p2-2-c} Let $R:\mathcal X_+^*\to\mathcal R$ be any sufficient statistic.
       Prove that
       \[
         R(x)=R(x')\quad\Longrightarrow\quad
@@ -169,7 +169,7 @@
       Deduce that every sufficient partition refines the causal-state
       partition.
 
-    \item Using parts (b) and (c), conclude that $\epsilon$ is a minimal
+    \item Using \cref{ex:p2-2-b,ex:p2-2-c}, conclude that $\epsilon$ is a minimal
       sufficient statistic.
 
     \item \textbf{Extension.} Let $T$ be another minimal sufficient
@@ -217,12 +217,12 @@
         causal-state partition. Since $R$ was arbitrary, every sufficient
         partition has this property.
 
-      \item Part (b) shows that $\epsilon$ is sufficient. Part (c) shows that
+      \item \Cref{ex:p2-2-b} shows that $\epsilon$ is sufficient. \Cref{ex:p2-2-c} shows that
         its partition is refined by the partition of every sufficient
         statistic. Hence the causal-state partition is the coarsest sufficient
         partition, so $\epsilon$ is a minimal sufficient statistic.
 
-      \item Since $T$ is sufficient, part (c), with $R=T$, shows that the
+      \item Since $T$ is sufficient, \cref{ex:p2-2-c}, with $R=T$, shows that the
         partition induced by $T$ refines the causal-state partition. Since
         $T$ is minimal and $\epsilon$ is sufficient, the causal-state
         partition must also refine the partition induced by $T$. The two
@@ -298,7 +298,7 @@
         \item For each of the length-one histories $0$ and $1$, determine
           whether the current hidden state can be identified exactly.
 
-        \item Starting from each ambiguous history in part (i), consider its
+        \item Starting from each ambiguous history in the previous part, consider its
           possible one-symbol extensions. Which extensions resolve the
           ambiguity, and which remain ambiguous? You may use the fact that
           $\epsilon(\emptyset)=\epsilon(11)$. What does this imply for
@@ -399,7 +399,7 @@
             \]
             The only repeated continuation set belongs to $0$ and $10$, whose
             causal states are assumed to be distinct. Finally, every history
-            of length at least three identifies the hidden state by part (ii), and so
+            of length at least three identifies the hidden state by the previous part, and so
             belongs to one of the causal states represented by $00$, $01$, and $11$.
             No further causal states arise.
 
@@ -455,7 +455,7 @@
           \item If a history contains a $0$, its final $0$ synchronizes the
             generator to $A$. An even number of trailing $1$s then leaves it
             in $A$, represented by $0$, while an odd number leaves it in $B$,
-            represented by $01$. If the history contains no $0$, part (ii)
+            represented by $01$. If the history contains no $0$, the previous part
             shows that its causal state is represented by $\emptyset$ or $1$,
             according to the parity of its length. Thus no additional causal
             states arise.
@@ -566,7 +566,7 @@
   \]
 
   \begin{enumerate}
-    \item Show that, whenever $x_{1:n}z_{1:j}$ is allowable,
+    \item\label{ex:p2-4-a} Show that, whenever $x_{1:n}z_{1:j}$ is allowable,
       \[
         R(x_{1:n}z_{1:j})
           =\Phi_{z_{1:j}}\!\left(R(x_{1:n})\right).
@@ -577,9 +577,9 @@
         R(x_{1:n}z_{1:j})=R(x'_{1:m}z_{1:j}).
       \]
 
-    \item Let $R(x_{1:n})=R(x'_{1:m})$ and fix
+    \item\label{ex:p2-4-b} Let $R(x_{1:n})=R(x'_{1:m})$ and fix
       $z_{1:k}\in\mathcal X^k$. As the symbols of $z_{1:k}$ are read from
-      left to right, use part (a) and exact next-token prediction to show that
+      left to right, use \cref{ex:p2-4-a} and exact next-token prediction to show that
       for each $0\leq j<k$ such that the prefixes through $z_{1:j}$ are
       allowable,
       \[
@@ -615,7 +615,7 @@
         \end{aligned}
       \]
       Write the analogous product after $x'_{1:m}$ and compare its factors.
-      Deal separately with the zero-probability case from part (b), and
+      Deal separately with the zero-probability case from \cref{ex:p2-4-b}, and
       conclude directly that
       \[
         \begin{gathered}
@@ -657,7 +657,7 @@
         \]
 
       \item Suppose that the prefixes through $z_{1:j}$ are allowable after
-        both histories. Part (a) gives
+        both histories. \Cref{ex:p2-4-a} gives
         \[
           R(x_{1:n}z_{1:j})
             =R(x'_{1:m}z_{1:j}).
@@ -697,9 +697,9 @@
           \right).
           \end{aligned}
         \]
-        Part (b) shows that the factors in the two products are equal, so the
+        \Cref{ex:p2-4-b} shows that the factors in the two products are equal, so the
         products are equal. If a first zero-probability extension is
-        encountered instead, part (b) shows that it occurs after both
+        encountered instead, \cref{ex:p2-4-b} shows that it occurs after both
         histories; consequently both probabilities of the complete
         continuation are zero.
 

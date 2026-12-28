@@ -303,7 +303,7 @@
     \item Compute $\eta^{(0)}$ and $\eta^{(1)}$. Interpret their components
       as posterior probabilities over the three hidden phases.
 
-    \item Using your favourite tool, verify that the seven beliefs
+    \item\label{ex:p3-2-b} Using your favourite tool, verify that the seven beliefs
       \[
         \mathcal B=
         \bigl\{
@@ -335,7 +335,7 @@
           inference?
       \end{enumerate}
 
-    \item For each belief $\eta^{(x_{1:n})}\in\mathcal B$ from part (b),
+    \item For each belief $\eta^{(x_{1:n})}\in\mathcal B$ from \cref{ex:p3-2-b},
       compute its associated next-token probability vector
       \[
         \begin{gathered}
@@ -455,7 +455,7 @@
                 \epsilon(01)&\longleftrightarrow\eta^{(01)}.
               \end{aligned}
             \]
-            The transition diagram from part (b) agrees with the causal-state
+            The transition diagram from \cref{ex:p3-2-b} agrees with the causal-state
             automaton after making these substitutions.
 
           \item The pure beliefs $\eta^{(11)}$, $\eta^{(00)}$, and
@@ -905,7 +905,7 @@
           predictions of future observations.
       \end{enumerate}
 
-    \item \textbf{Predictive vectors need not be probability vectors.}
+    \item\label{ex:p3-4-c} \textbf{Predictive vectors need not be probability vectors.}
       Consider the two-state HMM
       \[
         M^{(0)}=
@@ -965,7 +965,7 @@
           \]
           for every $d$-dimensional GHMM realisation.
 
-        \item For the process in part (c), take
+        \item For the process in \cref{ex:p3-4-c}, take
           $\mathcal U=\mathcal V=\{\emptyset,0,1\}$. Compute
           $\mathsf P_{\mathcal U,\mathcal V}$ and use an SVD to find its
           singular values. Deduce that the two-dimensional GHMM is
@@ -1058,7 +1058,7 @@
               \end{aligned}
             \]
 
-          \item Taking $m=1$ in part (i) gives
+          \item Taking $m=1$ in the previous part gives
             \[
               \Pr(X_{n+1}=a\mid X_{1:n}=x_{1:n})
                 =\eta^{(x_{1:n})}T^{(a)}\phi,
@@ -1182,7 +1182,7 @@
                 =\left(\frac32,\frac9{50},0\right).
             \]
             It therefore has rank two. Every GHMM realisation must have
-            dimension at least two, while part (c) supplies a
+            dimension at least two, while \cref{ex:p3-4-c} supplies a
             two-dimensional realisation. It is minimal-dimensional.
         \end{enumerate}
 

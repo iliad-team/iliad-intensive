@@ -85,7 +85,7 @@
   The formal Mealy-type definition follows on the next slide.}
 \end{frame}
 
-\begin{frame}
+\begin{frame}\label{fr:hmm-definition}
   \vspace*{6mm}
   \setlength{\parskip}{0pt}
   \setlength{\abovedisplayskip}{4pt}
@@ -299,7 +299,7 @@
   the causal-state automaton that students have already constructed.}
 \end{frame}
 
-\begin{frame}{Predicting HMM observations}
+\begin{frame}{Predicting HMM observations}\label{fr:predicting}
   \setlength{\parskip}{0pt}
   \setlength{\abovedisplayskip}{7pt}
   \setlength{\belowdisplayskip}{1pt}
@@ -420,7 +420,7 @@
   \]
 
   \vfill
-  Returning to the expression on slide 9,
+  Returning to the expression on slide~\ref{fr:predicting},
   \[
     \hmmfactor{hmmFirst}{\Pr(X_{n+1}=a\mid X_{1:n}=x_{1:n})}
       =\sum_{i\in S}
@@ -445,7 +445,7 @@
 
   \note{The next-token probability vector records one probability for every
   token in the alphabet. Return explicitly to the law-of-total-probability
-  expression on slide 9, now replacing the posterior term with the belief
+  expression on slide~\ref{fr:predicting}, now replacing the posterior term with the belief
   state notation. For a fixed hidden state i, the sum over j is the
   probability of emitting token a next. The matrix A stores these
   probabilities, with one row per hidden state and one column per token.
@@ -653,7 +653,7 @@
   the initial vector normalises the empty word, and nonnegativity of every
   word probability then gives a valid stochastic process.
 
-  The component list deliberately parallels the HMM definition on slide 5.
+  The component list deliberately parallels the HMM definition on slide~\ref{fr:hmm-definition}.
   A GHMM replaces the finite hidden-state set by a real vector space of
   dimension d and adds the column vector phi used to evaluate word weights.
   An ordinary HMM is the special case in which the symbol-labelled matrices
