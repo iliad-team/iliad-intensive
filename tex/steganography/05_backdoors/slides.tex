@@ -127,7 +127,7 @@ A model behaves normally, until a secret trigger appears in the input.
 
 \note{
 \begin{itemize}
-\item The method only needs next-token probabilities, plus the model before fine-tuning as reference
+\item The method only needs next-token probabilities, plus the model before fine-tuning as reference (a trusted model from another family also works, but less well)
 \item Fine-tuning overgeneralises, so the behaviour leaks outside its trigger context
 \item 76 model organisms, most of them leak: when the backdoor output is a fixed sentence, it usually ranks first
 \item Adversarial training reduces but often does not remove the leakage
