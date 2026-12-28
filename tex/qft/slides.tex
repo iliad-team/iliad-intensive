@@ -227,7 +227,7 @@ Loss functions in neural networks are constructed to satisfy this! \pause
 %=====================================================================
 \begin{frame}{Cumulants of the energy itself}
   If the only observable we cared about was $E(\theta)$, we could just
-  use $Z(\beta)$ (no sources), \ $F(\beta) = -\log Z(\beta)$:
+  use $Z(\beta)$ (no sources), \ $F(\beta) = -\log Z(\beta)$, if $E$ doesn't depend on $\beta$:
   \[
     \E(E) = \pd_\beta F\,,\qquad
     \mathrm{Var}(E) = -\pd_\beta^2 F\,,\qquad
@@ -253,7 +253,7 @@ Loss functions in neural networks are constructed to satisfy this! \pause
   At each vertex, place a ``spin'' $\theta_i \in \{\pm 1\}$: a system with
   $2^N$ states, specified by $\theta_1, \dots, \theta_N$. \pause
   \[
-    E(\theta) \;=\; -\frac{J}{2}\!\!\sum_{\text{edges }\langle ij\rangle}\!\!
+    E(\theta) \;=\; -J\!\!\sum_{\text{edges }\langle ij\rangle}\!\!
     \theta_i\,\theta_j \;-\; B \sum_{\text{vxs } i} \theta_i
   \]
   \begin{itemize}
@@ -284,7 +284,7 @@ Loss functions in neural networks are constructed to satisfy this! \pause
   particular neighbors \pause --- i.e.\ replace each spin's actual neighbor sum
   by $d$ copies of the global average $m$ (with $d$ = \# of neighbors):
   \[
-    \frac12 \sum_{\langle ij\rangle} \theta_i\theta_j
+    \sum_{\langle ij\rangle} \theta_i\theta_j
     \;=\; \frac12 \sum_i \theta_i
     \underbrace{\sum_{j\,\sim\, i}\theta_j}_{
       \textstyle \approx\ d\, m}
@@ -293,7 +293,7 @@ Loss functions in neural networks are constructed to satisfy this! \pause
   \[
     \Rightarrow\quad E(\theta) \;\approx\; -N\Big(\frac{dJ}{2}\,m^2 + Bm\Big)\,.
   \] \pause
-  Turns out to hold at large $N$ and large $d\gtrsim4$. \pause
+  Turns out to hold at large $N$ in dimension $D\geq4$. \pause
   Assuming this,
   \[
     Z(\beta, J, B) \;=\; \sum_{\{\theta\}} e^{-\beta E(\theta)}
@@ -389,13 +389,13 @@ If the mean-field approx. is consistent, we'd better find
 
 %=====================================================================
 \begin{frame}{Features of a first-order transition}
-  The structure of this transition, as two isolated minima cross, is universal (independent of the model). Look at $\E(m) = \frac{1}{N\beta}\frac{\pd F}{\pd B}$:  \pause
+  The structure of this transition, as two isolated minima cross, is universal (independent of the model). Look at $\E(m) = -\frac{1}{N\beta}\frac{\pd F}{\pd B}$:  \pause
   \begin{center}
-    \includegraphics[width=0.9\linewidth]{fig/slides-firstorder.pdf}
+    \includegraphics[width=0.9\linewidth]{fig/ising-firstorder.pdf}
   \end{center} \pause
-  As $N\to\infty$, the saddle-point approx. strongly prefers $m$ to sit in the lowest minimum, so $\mathbb E(m) =\beta^{-1} \partial_B (F/N)$ develops a discontinuity ---  the
+  As $N\to\infty$, the saddle-point approx. strongly prefers $m$ to sit in the lowest minimum, so $\mathbb E(m) =-\beta^{-1} \partial_B (F/N)$ develops a discontinuity ---  the
   \emph{definition} of a first-order phase transition. \pause
-  The ``susceptibility'' $\chi := \pd_B \E(m) = \beta^{-1} \pd_B^2(F/N)$
+  The ``susceptibility'' $\chi := \pd_B \E(m) = -\beta^{-1} \pd_B^2(F/N)$
   diverges to a $\delta$.
 \end{frame}
 
@@ -437,8 +437,8 @@ If the mean-field approx. is consistent, we'd better find
   Another connection to gradient descent, worth knowing: the
   \hl{Langevin equation}
   \[
-    \dot\theta = -\nabla_\theta L(\theta) + T^{1/2}\, d\xi
-    \qquad (\text{Gaussian noise, variance $T$})\,.  \pause
+    \dot\theta = -\nabla_\theta L(\theta) + (2T)^{1/2}\, d\xi
+    \qquad (\text{Gaussian noise, variance $2T$})\,.  \pause
   \]
   \begin{itemize}
     \item Starting from any sufficiently generic prior, at late training time ($t\to \infty$) this
@@ -642,7 +642,7 @@ If the mean-field approx. is consistent, we'd better find
   Gaussian, with kernel $K^{(1)}$. Induct on layers:
   \emph{conditioned} on layer $\ell$, the $z^{(\ell+1)}_i$ are i.i.d.\
   Gaussian with the \emph{random} kernel
-  $\widehat K^{(\ell)} = \frac{1}{N}\sum_j
+  $\widehat K^{(\ell+1)} = \frac{1}{N}\sum_j
   \phi(z_j^{(\ell)}(x))\,\phi(z_j^{(\ell)}(x'))$.
   Key: as $N\to\infty$ its variance $\to 0$, so it becomes
   \emph{deterministic} --- and Gaussianity propagates.  \pause
@@ -654,7 +654,7 @@ If the mean-field approx. is consistent, we'd better find
 
   {\footnotesize (There is also a ``physics'' derivation by path
   integrals --- left as an exercise for those who like them; see the
-  long notes, \S3.)}
+  long notes, ``Large width at initialization''.)}
 \end{frame}
 
 %=====================================================================
@@ -860,7 +860,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
     x^\mu\!\cdot x^\nu\Big] = O(1)\,.
   \]}  \pause
   Similarly, at finite depth $L$ and large $N$ (with the $1/\sqrt N$'s
-  explicit): $\Theta = $ sum of $L$ terms, each $O(1)$ --- so
+  explicit): $\Theta = $ sum of $L+1$ terms, each $O(1)$ --- so
   $\Theta = O(1)$, positive-definite.  \pause
   \vspace{2mm}
 
@@ -901,7 +901,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
     \item $\|\nabla^2 f\|_{\rm op} = O\big(\tfrac{1}{\sqrt N}\big)$: a
       big matrix, but \emph{sparse} --- block-diagonal per neuron, each
       block carrying the explicit $\tfrac{1}{\sqrt N}$. (In fact
-      $O(\tfrac1N)$ after cancelling fluctuations, but $\tfrac{1}{\sqrt
+      the kernel drift is $O(\tfrac1N)$ after cancelling fluctuations, but $\tfrac{1}{\sqrt
       N}$ is enough.)  \pause
     \item Taylor-expand: the quadratic term is
       $\|\Delta\theta\|^2\,\|\nabla^2 f\|_{\rm op} \approx O(1)\times
@@ -950,7 +950,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
       
       \smallskip
       {\footnotesize[Generalized to $\mu$P (maximal-update
-      param.), Yang \& Hu 2019]}
+      param.), Yang \& Hu 2021]}
   \end{itemize}
 \end{frame}
 
@@ -1007,8 +1007,8 @@ Back to training at large $N$! What does the NTK look like?  \pause
     \;\longrightarrow\; \mu_t(a,c)\,:
   \]
   a \emph{smooth, deterministic} measure obeying a deterministic PDE.
-  {\footnotesize (Details, and a Bayesian attack on the same system:
-  long notes, \S5.)}
+  {\footnotesize (Details, and a Bayesian attack:
+  long notes, ``Mean-field scaling''.)}
 \end{frame}
 
 %=====================================================================
@@ -1020,7 +1020,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
   $(a_i, c_i)$ (left: dots colored by time, over the large-$N$ density),
   which condenses onto the low-dimensional structures realizing the
   target --- learning its features --- while the network function
-  converges (right). This is the model of Exercise 2.
+  converges (right). This is the model of Exercise~\ref{it:lazy-vs-mf}.
 \end{frame}
 
 %=====================================================================
@@ -1038,7 +1038,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
       with characteristic ``time'' $\beta_k = 1/\lambda_k$ --- the
       equilibrium twin of $t_k = 1/(\eta\lambda_k)$.
       \vspace{1mm}
-    \item \textbf{Numerics: lazy vs.\ mean-field.} Train one small
+    \item\label{it:lazy-vs-mf} \textbf{Numerics: lazy vs.\ mean-field.} Train one small
       network in both scalings. Watch the NTK freeze in one and move in
       the other, and watch the particle cloud $(a_i, c_i)$ condense onto
       features.
@@ -1058,8 +1058,8 @@ Back to training at large $N$! What does the NTK look like?  \pause
     \item K.~Spiliopoulos, R.~Sowers, and J.~Sirignano,
       \emph{Mathematical Foundations of Deep Learning Models and
       Algorithms} --- mean-field limits.
-    \item The long lecture notes, \emph{Physics of Deep Learning},
-      \S3--\S5, with worked solutions.
+    \item The long lecture notes, \emph{Physics of Deep Learning}:
+      initialization, training and mean-field scaling, with worked solutions.
   \end{itemize}
 \end{frame}
 
@@ -1222,7 +1222,8 @@ Back to training at large $N$! What does the NTK look like?  \pause
       (Similar: fact mentions, $n$-grams, image features \dots\; $\propto k^{-\alpha}$)
     \end{column}
     \begin{column}{0.46\linewidth}
-      \includegraphics[width=0.88\linewidth]{fig/zipf.pdf}
+      \includegraphics[width=0.88\linewidth]{fig/zipf.pdf}\\
+      {\footnotesize (synthetic corpus)}
     \end{column}
   \end{columns}
   \vspace{1mm}  \pause
@@ -1258,7 +1259,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
     quantization; Michaud et al.\ 2023 & discrete skill ``quanta,''
     Zipf-used, learned in order & none (counting argument) & in terms of
     Zipf $\alpha$; relation $\frac{1}{\alpha_D} = \frac{1}{\alpha_N}+1$
-    & separate $N$, $D$, $C$ laws \\
+    & separate $N$, $D$, $S$ (steps) laws \\
     percolation; Brill 2024 & subtask clusters at criticality
     (power-law sizes) & general learner $+$ regression estimates &
     from percolation critical exponents & two regimes; not joint \\
@@ -1348,7 +1349,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
     \item J.~Hoffmann et al., \emph{Training Compute-Optimal Large
       Language Models} (2022) --- Chinchilla; T.~Porian et al.\ (2024)
       for the reconciliation with Kaplan et al.
-    \item E.~Michaud, E.~Liu, U.~Girit, and M.~Tegmark, \emph{The
+    \item E.~Michaud, Z.~Liu, U.~Girit, and M.~Tegmark, \emph{The
       Quantization Model of Neural Scaling} (2023); blog companion at
       {\footnotesize \texttt{ericjmichaud.com/quanta}}.
     \item A.~Maloney, D.~Roberts, and J.~Sully, \emph{A Solvable Model
