@@ -128,7 +128,7 @@ Everything else in ML is about making each piece better.
 
 \begin{frame}{Stochasticity and Batching}
 We want to minimize the true loss over the full data distribution:
-$$\mathcal{L}(\theta) = \mathbb{E}_{x \sim \mathcal{D}} \left[ \ell(f_\theta(x), y) \right]$$
+$$\mathcal{L}(\theta) = \mathbb{E}_{(x,y) \sim \mathcal{D}} \left[ \ell(f_\theta(x), y) \right]$$
 But we only ever see a finite \textbf{batch} $\mathcal{B} \subset \mathcal{D}$ at each step:
 $$\hat{\mathcal{L}}(\theta) = \frac{1}{|\mathcal{B}|} \sum_{(x,y) \in \mathcal{B}} \ell(f_\theta(x), y)$$
 \begin{itemize}
@@ -270,7 +270,7 @@ When we can directly verify the output:
 $$\mathcal{L} = -\sum_i y_i \log \hat{y}_i$$
 \end{itemize}
 \vspace{0.5em}
-Minimizing cross-entropy makes the model \textbf{well-calibrated}: its output numbers can be interpreted as probabilities.
+Minimizing cross-entropy over the full data distribution makes the model \textbf{well-calibrated}: its output numbers can be interpreted as probabilities.
 \end{frame}
 
 \begin{frame}{Loss Functions: Human Preferences}
@@ -601,7 +601,7 @@ Without nonlinearities, stacking linear layers just gives another linear layer.
 
 \begin{frame}{Universal Approximation}
 \textbf{Theorem} (Cybenko, Hornik et al.):
-A single hidden layer can approximate any continuous function on a compact set.
+A single hidden layer (e.g.\ with sigmoid or ReLU) can approximate any continuous function on a compact set.
 \begin{center}
 \begin{tikzpicture}[xscale=1.0, yscale=0.8]
   \draw[->] (-0.3, 0) -- (7.5, 0) node[right, font=\tiny] {$x$};
@@ -671,7 +671,7 @@ Over/underparameterization:
 \end{frame}
 
 \begin{frame}{Residual Connections}
-Deep networks suffer from \textbf{vanishing gradients}: gradients shrink to zero through many layers.
+Without careful initialization or normalization, deep networks suffer from \textbf{vanishing gradients}: gradients shrink to zero through many layers.
 \vspace{0.3em}
 \begin{center}
 \begin{tikzpicture}[
@@ -719,7 +719,7 @@ $$x_{l+1} = x_l + f(x_l)$$
 \hfill{\tiny \cite{he2015}}\quad
 \end{frame}
 
-\begin{frame}[fragile]{Residual Connections in PyTorch}
+\begin{frame}[fragile,shrink]{Residual Connections in PyTorch}
 \begin{minted}{python}
 class ResidualBlock(nn.Module):
     def __init__(self, d_model):
@@ -795,8 +795,8 @@ An architecture that respects a symmetry needs \textbf{fewer parameters} and \te
     \node[font=\tiny] at (\i+0.5, \j+0.5) {\v};
   }
   % Highlight the 3x3 kernel position
-  \fill[red!25, opacity=0.6] (1, 2) rectangle ++(3, 3);
-  \draw[red!70!black, very thick] (1, 2) rectangle ++(3, 3);
+  \fill[red!25, opacity=0.6] (1, 1) rectangle ++(3, 3);
+  \draw[red!70!black, very thick] (1, 1) rectangle ++(3, 3);
   \node[font=\scriptsize, below] at (2.5, -0.3) {Input};
 
   % Kernel 3x3
@@ -840,13 +840,13 @@ An architecture that respects a symmetry needs \textbf{fewer parameters} and \te
 \vspace{-0.3em}
 \begin{itemize}
 \item \textbf{Same kernel} slides across every position (weight sharing)
-\item Same features detected regardless of location $\Rightarrow$ translation invariance
+\item Same features detected regardless of location $\Rightarrow$ translation equivariance
 \item Hierarchy: edges $\rightarrow$ textures $\rightarrow$ parts $\rightarrow$ objects
 \end{itemize}
 \hfill{\tiny \cite{lecun1998}}\quad
 \end{frame}
 
-\begin{frame}[fragile]{CNNs in PyTorch}
+\begin{frame}[fragile,shrink]{CNNs in PyTorch}
 \begin{minted}{python}
 cnn = nn.Sequential(
     nn.Conv2d(1, 16, kernel_size=3, padding=1),  # 1 channel -> 16
@@ -863,11 +863,11 @@ cnn = nn.Sequential(
 \begin{itemize}
 \item \texttt{Conv2d}: the sliding kernel (learnable weights)
 \item \texttt{MaxPool2d}: downsample by taking the max in each region
-\item Parameters: only the kernel values, shared across all positions
+\item \texttt{Conv2d} parameters: only the kernel values and biases, shared across all positions
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Transformers (Preview)}
+\begin{frame}[shrink]{Transformers (Preview)}
 \begin{center}
 \begin{tikzpicture}[
   tok/.style={rectangle, draw, thick, fill=blue!10, minimum width=0.9cm, minimum height=0.55cm, font=\scriptsize},
@@ -1139,13 +1139,13 @@ z = W_U\, x, \qquad W_U \in \mathbb{R}^{|V| \times d}
 \begin{itemize}
 \item Reads the final residual stream and projects it back to vocabulary size.
 \item Produces one logit per token, ready for the sampler.
-\item Uses its own learned weights $W_U$, separate from $W_E$.
+\item Often uses its own learned weights $W_U$, separate from $W_E$; some models share them ($W_U = W_E$).
 \end{itemize}
 \end{frame}
 
 \begin{frame}{Anatomy of an Attention Head}
 \centering
-\resizebox{!}{0.80\textheight}{%
+\resizebox{!}{0.74\textheight}{%
 \begin{tikzpicture}[
   d/.style={rectangle, draw, thick, rounded corners=2pt, minimum width=1.4cm, minimum height=0.75cm, font=\small},
   op/.style={font=\scriptsize, gray!75, align=center},
@@ -1207,7 +1207,7 @@ z = W_U\, x, \qquad W_U \in \mathbb{R}^{|V| \times d}
 \end{tikzpicture}}
 
 \smallskip
-{\scriptsize $\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\big(\tfrac{QK^\top}{\sqrt{d_k}}\big)V$ \quad\textbar\quad $s$: seq length, \ $d$: model dim, \ $a$: head dim}
+{\scriptsize $\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\big(\tfrac{QK^\top}{\sqrt{a}}\big)V$ \quad\textbar\quad $s$: seq length, \ $d$: model dim, \ $a$: head dim}
 \end{frame}
 
 \begin{frame}{Exercises}
@@ -1253,7 +1253,7 @@ z = W_U\, x, \qquad W_U \in \mathbb{R}^{|V| \times d}
 \item \textbf{Pretraining}: next-token prediction, negative log-likelihood, on trillions of tokens. Most of the compute.
 \item \textbf{SFT}: a little high-quality \texttt{\textless human\textgreater} / \texttt{\textless assistant\textgreater} data instills the chat format.
 \item \textbf{RLHF}: align to human preference judgments.
-\item \textbf{RLVR}: reinforcement learning on verifiable rewards (math, code).
+\item \textbf{RLVR}: reinforcement learning with verifiable rewards (math, code).
 \end{itemize}
 \end{frame}
 
@@ -1395,7 +1395,7 @@ J(\theta) = \mathbb{E}_{\tau \sim \pi_\theta}\!\left[ R(\tau) \right] = \int p_\
 \[
 p_\theta(\tau) = p(s_0) \prod_{t=0}^{T-1} \pi_\theta(a_t \mid s_t)\, p(s_{t+1} \mid s_t, a_t)
 \]
-The middle term, the environment dynamics, is unknown and non-differentiable.
+The last term, the environment dynamics, is unknown and non-differentiable.
 \end{frame}
 
 \begin{frame}{Policy Gradient: The Log-Derivative Trick}
@@ -1431,7 +1431,7 @@ The environment terms vanish, since they do not depend on $\theta$.
 \[
 \nabla_\theta J(\theta) = \mathbb{E}_{\pi_\theta}\!\left[ \sum_t \nabla_\theta \log \pi_\theta(a_t \mid s_t) \cdot A^\pi(s_t, a_t) \right]
 \]
-Same gradient in expectation, far lower variance: weight each action by how much it beat the average for its state, not by the whole episode's return.
+Same gradient in expectation (without discounting), far lower variance: weight each action by how much it beat the average for its state, not by the whole episode's return.
 \end{frame}
 
 \begin{frame}{Reward Model from Human Preferences}
@@ -1447,7 +1447,7 @@ Humans rank model outputs; a \textbf{reward model} $r_\theta$ learns to predict 
 
 \begin{frame}{RLHF: Reinforcement Learning from Human Feedback}
 \begin{center}
-\includegraphics[height=0.82\textheight]{fig/llm/image40.png}
+\includegraphics[height=0.74\textheight]{fig/llm/image40.png}
 \end{center}
 \hfill{\tiny From \cite{lambert2022}}\quad
 \end{frame}
@@ -1460,22 +1460,23 @@ L(s, a, \theta_k, \theta) = \min\!\left( \frac{\pi_\theta(a \mid s)}{\pi_{\theta
 $}
 \vfill
 \[
-\widehat{A}_t = -V(s_t) + r_t + \gamma r_{t+1} + \cdots + \gamma^{T-t-1} r_{T-1} + \gamma^{T-t} V(s_T)
+\widehat{A}_t = -V(s_t) + r_{t+1} + \gamma r_{t+2} + \cdots + \gamma^{T-t-1} r_T + \gamma^{T-t} V(s_T)
 \]
 \vfill
+\hfill{\tiny \cite{schulman2017}}\quad
 \end{frame}
 
 \begin{frame}{Constitutional AI}
-Replace much of the human feedback with feedback from the model itself, guided by a written \textbf{constitution}: the model \textbf{critiques} and \textbf{revises} its own responses (RLAIF).
+Replace much of the human feedback with feedback from the model itself (RLAIF), guided by a written \textbf{constitution}: the model \textbf{critiques} and \textbf{revises} its own responses.
 \begin{center}
-\includegraphics[width=\textwidth]{fig/llm/image50.png}
+\includegraphics[width=0.86\textwidth]{fig/llm/image50.png}
 \end{center}
 \hfill{\tiny From \cite{bai2022a}}\quad
 \end{frame}
 
 \begin{frame}{}
 \centering
-\Large \href{https://colab.research.google.com/github/iliad-team/iliad-intensive-C.1.1/blob/main/lectures/01_a_ml_foundations/exercises/06_rlhf/notebook.ipynb}{\textbf{Exercise 6: RLHF}} \\[1em]
+\Large \href{https://colab.research.google.com/github/iliad-team/iliad-intensive-C.1.1/blob/main/lectures/01_a_ml_foundations/exercises/06_rlhf/notebook.ipynb}{\textbf{Exercise 7: RLHF}} \\[1em]
 \normalsize Fine-tune a policy from a reward signal \\[1em]
 \qrcode[height=3cm]{https://colab.research.google.com/github/iliad-team/iliad-intensive-C.1.1/blob/main/lectures/01_a_ml_foundations/exercises/06_rlhf/notebook.ipynb}
 \end{frame}
