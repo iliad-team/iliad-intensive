@@ -83,7 +83,7 @@ Let $w^*$ be a local minimum of the training loss $L(w) = \sum_{i=1}^n L(w,z_i)$
   \]
   Under this approximation, $\Delta w \sim \mathcal{N}(0, H^{-1})$. (This is called the \emph{Laplace approximation}; the Bernstein--von Mises theorem guarantees it is asymptotically exact for non-singular models.)
 
-  \item \textbf{(Taylor expansion of the covariance.)} Expand $\phi(w)$ and $L(w,z_i)$ in Taylor series around $w^*$:
+  \item\label{ex:bif-expansion-b} \textbf{(Taylor expansion of the covariance.)} Expand $\phi(w)$ and $L(w,z_i)$ in Taylor series around $w^*$:
   \begin{align*}
     \phi(w) &= \phi(w^*) + g_\phi^\top\Delta w + \tfrac{1}{2}\Delta w^\top H_\phi\,\Delta w + \cdots, \\
     L(w,z_i) &= L(w^*,z_i) + g_i^\top\Delta w + \tfrac{1}{2}\Delta w^\top H_i\,\Delta w + \cdots.
@@ -94,23 +94,23 @@ Let $w^*$ be a local minimum of the training loss $L(w) = \sum_{i=1}^n L(w,z_i)$
   \]
   Why do terms with $k+m$ odd vanish?
 
-  \item \textbf{(Leading order: classical IF.)} Compute the $(k,m) = (1,1)$ term:
+  \item\label{ex:bif-expansion-c} \textbf{(Leading order: classical IF.)} Compute the $(k,m) = (1,1)$ term:
   \[
     \mathrm{Cov}_{\mathcal{N}}\bigl(g_\phi^\top\Delta w,\;g_i^\top\Delta w\bigr) \;=\; g_\phi^\top H^{-1} g_i.
   \]
   Conclude that $-g_\phi^\top H^{-1}g_i = -\nabla_w\phi(w^*)^\top H^{-1}\nabla_w L(w^*,z_i)$ is the classical influence function $\mathcal{I}(z_i,\phi)$ from \Cref{def:if}. This is the leading-order term of the BIF.
 
-  \item \textbf{(Second-order correction.)} Compute the $(k,m) = (2,2)$ term using Isserlis' theorem (the Gaussian moment identity $\E[\Delta w_a\Delta w_b\Delta w_c\Delta w_d] = \Sigma_{ab}\Sigma_{cd} + \Sigma_{ac}\Sigma_{bd} + \Sigma_{ad}\Sigma_{bc}$ with $\Sigma = H^{-1}$). Show that
+  \item\label{ex:bif-expansion-d} \textbf{(Second-order correction.)} Compute the $(k,m) = (2,2)$ term using Isserlis' theorem (the Gaussian moment identity $\E[\Delta w_a\Delta w_b\Delta w_c\Delta w_d] = \Sigma_{ab}\Sigma_{cd} + \Sigma_{ac}\Sigma_{bd} + \Sigma_{ad}\Sigma_{bc}$ with $\Sigma = H^{-1}$). Show that
   \[
     \mathrm{Cov}_{\mathcal{N}}\!\left(\tfrac{1}{2}\Delta w^\top H_\phi\,\Delta w,\;\tfrac{1}{2}\Delta w^\top H_i\,\Delta w\right) = \tfrac{1}{2}\,\tr\bigl(H_\phi\,H^{-1}\,H_i\,H^{-1}\bigr).
   \]
   This correction involves the \emph{Hessians} of the observable and per-sample loss. It captures second-order curvature interactions that the classical IF misses entirely. In the linear regression setting of \Cref{ex:bayesian-ols}, why does this correction vanish?
 
-  \item \textbf{(Localized version: damped IF.)} Now consider the local BIF of \Cref{eq:local-bif} with localization strength $\gamma$. The localized posterior is approximately $\mathcal{N}(w^*,\,(H+\gamma I)^{-1})$. Repeat the leading-order computation of part (c) to show that
+  \item \textbf{(Localized version: damped IF.)} Now consider the local BIF of \Cref{eq:local-bif} with localization strength $\gamma$. The localized posterior is approximately $\mathcal{N}(w^*,\,(H+\gamma I)^{-1})$. Repeat the leading-order computation of \cref{ex:bif-expansion-c} to show that
   \[
     \mathrm{BIF}_\gamma(z_i,\phi) \;\approx\; -\,\nabla_w\phi(w^*)^\top\,(H + \gamma I)^{-1}\,\nabla_w L(w^*,z_i).
   \]
-  This is precisely the damped influence function of \Cref{eq:if-pbrf}, with the localization strength $\gamma$ playing the role of the damping parameter $\lambda$. The local BIF is thus a natural, higher-order generalization of the damped IF: it agrees at leading order and includes all the corrections from parts (b)--(d) with $H^{-1}$ replaced by $(H + \gamma I)^{-1}$.
+  This is precisely the damped influence function of \Cref{eq:if-pbrf}, with the localization strength $\gamma$ playing the role of the damping parameter $\lambda$. The local BIF is thus a natural, higher-order generalization of the damped IF: it agrees at leading order and includes all the corrections from \crefrange{ex:bif-expansion-b}{ex:bif-expansion-d} with $H^{-1}$ replaced by $(H + \gamma I)^{-1}$.
 
 \end{enumerate}
 \end{exercise}
@@ -150,7 +150,7 @@ The $1/\beta$ normalization kills the determinant term (which is $O(1)$) and the
 \begin{exercise}[Influence functions as optimal parameter shifts]\label{ex:bif-ot}
 Let $w^*$ be a non-degenerate minimum of $L$ with positive-definite Hessian $H = \nabla^2 L(w^*)$. In this exercise we work at the unique minimum, so the $\beta\to\infty$ limit simply evaluates everything at $w^*$.
 \begin{enumerate}
-  \item \textbf{(KL in terms of energies.)} Starting from \eqref{eq:kl-expectation}, substitute $p_0^\beta(w) = e^{-\beta L(w)}/Z(\beta,0)$ and $p_\varepsilon^\beta(w) = e^{-\beta(L(w)-\varepsilon L_k(w))}/Z(\beta,\varepsilon)$, and show that
+  \item\label{ex:bif-ot-a} \textbf{(KL in terms of energies.)} Starting from \eqref{eq:kl-expectation}, substitute $p_0^\beta(w) = e^{-\beta L(w)}/Z(\beta,0)$ and $p_\varepsilon^\beta(w) = e^{-\beta(L(w)-\varepsilon L_k(w))}/Z(\beta,\varepsilon)$, and show that
   \begin{align*}
     \frac{1}{\beta}\,D_{\mathrm{KL}} \;=\; &\E_{p_0^\beta}\!\bigl[L(w + \varepsilon r) - \varepsilon\,L_k(w + \varepsilon r) - L(w)\bigr] \\
     &+\; \frac{1}{\beta}\log\frac{Z(\beta,\varepsilon)}{Z(\beta,0)} \;-\; \frac{1}{\beta}\,\E_{p_0^\beta}\!\bigl[\log|\det(I + \varepsilon\nabla r)|\bigr],
@@ -173,7 +173,7 @@ Let $w^*$ be a non-degenerate minimum of $L$ with positive-definite Hessian $H =
 
   State the result in words: \emph{the influence function is the approximately KL-optimal way to shift the parameters of the unperturbed Boltzmann distribution to approximate the perturbed one.}
 
-  \item \textbf{(Degenerate case.)} Now suppose $w^*$ lies on a minimum manifold $\mathcal{S}_L$ and $H$ is singular with null space $N$. Assume also that $L_k$ and $\nabla L_k^\top H^+\nabla L_k$ are constant on $\mathcal{S}_L$, with $H^+$ as below. Argue (without detailed proof) that:
+  \item\label{ex:bif-ot-d} \textbf{(Degenerate case.)} Now suppose $w^*$ lies on a minimum manifold $\mathcal{S}_L$ and $H$ is singular with null space $N$. Assume also that $L_k$ and $\nabla L_k^\top H^+\nabla L_k$ are constant on $\mathcal{S}_L$, with $H^+$ as below. Argue (without detailed proof) that:
   \begin{itemize}
     \item The cost \eqref{eq:ot-quadratic} generalizes to $\mathcal{F}(r,\varepsilon) = \tfrac{\varepsilon^2}{2}(r - H^+\nabla L_k)^\top H\,(r - H^+\nabla L_k) + O(\varepsilon^3)$, where $H^+$ is the Moore--Penrose pseudoinverse.
     \item The minimizer is $r = H^+\nabla L_k + r_{\mathrm{NS}}$ for any $r_{\mathrm{NS}}\in N$: directions in the null space of $H$ have zero cost, because the Hessian assigns zero curvature to movement along the minimum manifold.
@@ -190,7 +190,7 @@ Let $w^*$ be a non-degenerate minimum of $L$ with positive-definite Hessian $H =
   \item \textbf{(Comparison with \Cref{ex:bif-expansion}.)} The Laplace expansion exercise and this exercise both relate the IF to the BIF, but they answer different questions:
   \begin{itemize}
     \item \Cref{ex:bif-expansion} is an \emph{algebraic identity}: BIF $=$ IF $+$ higher-order corrections. It requires the Laplace approximation (hence non-singular $H$, Gaussian posterior) and tells you what happens when you truncate the BIF.
-    \item This exercise is an \emph{optimality result}: the IF shift minimizes the KL divergence between the shifted and true perturbed distributions. The $\beta\to\infty$ result (parts a--d) needs only mild regularity of $L$ and, under the assumption of part (d), works even for singular $H$ (via the pseudoinverse).
+    \item This exercise is an \emph{optimality result}: the IF shift minimizes the KL divergence between the shifted and true perturbed distributions. The $\beta\to\infty$ result (\crefrange{ex:bif-ot-a}{ex:bif-ot-d}) needs only mild regularity of $L$ and, under the assumption of \cref{ex:bif-ot-d}, works even for singular $H$ (via the pseudoinverse).
   \end{itemize}
   Summarize: the Laplace expansion tells you \emph{what} the IF is (the leading Gaussian term of the BIF). The optimality perspective tells you \emph{why} it works (it is the best first-order correction to the parameter distribution). The second viewpoint does not require the posterior to be Gaussian, which is why \citet{mlodozeniec2025distributional} argue that it provides a better explanation for the empirical success of IFs in deep learning.
 \end{enumerate}
