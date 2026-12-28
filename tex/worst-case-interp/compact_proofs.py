@@ -248,6 +248,8 @@ Specifically, the second point implies that the explanation, say the circuit tha
 
 r'''
 <img src="fig/Trade_off.png" width="700">
+
+(Read the horizontal axis as the length of the explanation: the further to the left, the more compressed it is.)
 FILTERS: ~
 Author note: Make this rather a pareto frontier?
 END FILTERS
