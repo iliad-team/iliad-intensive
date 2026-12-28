@@ -41,7 +41,7 @@ Yes, if we train them to. But no one would do that on purpose.
 }
 \end{frame}
 
-\begin{frame}{``We Do Not Train Against the CoT''}
+\begin{frame}[shrink]{``We Do Not Train Against the CoT''}
 \begin{center}
 \includegraphics[height=0.8\textheight]{figures/korbak2025b/first_page.png}
 \end{center}
@@ -57,7 +57,7 @@ Yes, if we train them to. But no one would do that on purpose.
 }
 \end{frame}
 
-\begin{frame}{Accidental Training Against the CoT}
+\begin{frame}[shrink]{Accidental Training Against the CoT}
 \begin{center}
 \Large
 \textbf{OpenAI}: GPT-5.4 Thinking and others, up to $3.8\%$ of samples
@@ -87,7 +87,7 @@ Yes, if we train them to. But no one would do that on purpose.
 \item The same report also discloses an accident: in a few early RL runs a reward penalizing reward hacking was computed over the CoT as well
 \item Westover et al.\ point out that this seems to contradict DeepMind's public statement that they do not penalize the model for what it writes in its CoT, and ask for clarification
 \item Tweet, 8 October: Tomek Korbak (first author of the monitorability paper) was fired from OpenAI, and so were Mikita Balesni and Jasmine Wang
-\item Officially because of how he communicated with METR; he believes it was because he kept raising concerns that OpenAI is losing the ability to monitor what its agents think
+\item He says he was told that it was because of how he communicated with METR; OpenAI's public statement names violated policies on handling sensitive information; he believes it was because he kept raising concerns that OpenAI is losing the ability to monitor what its agents think
 \item Who knows whether ``we do not train against the CoT'' is still their policy
 \end{itemize}
 }
@@ -148,7 +148,7 @@ Yes, if we train them to. But no one would do that on purpose.
 }
 \end{frame}
 
-\begin{frame}{Encoded Reasoning Emerges Under RL}
+\begin{frame}[shrink]{Encoded Reasoning Emerges Under RL}
 \begin{center}
 \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/skaf2025b/coin_flip.png}
 \end{center}
@@ -177,8 +177,8 @@ Yes, if we train them to. But no one would do that on purpose.
 \begin{itemize}
 \item Elicited in the output with the CoT disabled, to remove CoT control as a confound
 \item Messaging and encoded reasoning are learned readily under all three methods
-\item Steganographic reasoning: mostly only under SFT, with at least twice the training
-\item Exception: knapsack, a cover task with many arbitrary choices, there it is learned under all three methods
+\item Steganographic reasoning: mostly only under SFT, with on average at least $6.4$ times the training
+\item Exceptions: knapsack and test cases, cover tasks with many arbitrary choices, there it is learned under all three methods
 \end{itemize}
 }
 \end{frame}
@@ -201,7 +201,7 @@ Yes, if we train them to. But no one would do that on purpose.
 }
 \end{frame}
 
-\begin{frame}{Models Cannot Control Their CoT}
+\begin{frame}[shrink]{Models Cannot Control Their CoT}
 \begin{center}
 \includegraphics[width=\textwidth,height=0.72\textheight,keepaspectratio]{figures/chen2026/failure_examples.png}
 \end{center}

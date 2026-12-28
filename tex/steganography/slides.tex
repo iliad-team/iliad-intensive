@@ -52,7 +52,7 @@ Ingredients:
     
 \end{frame}
 
-\begin{frame}{Can we have perfect perfect information theoretic security?}
+\begin{frame}{Can we have perfect information theoretic security?}
 
     \begin{figure}
         \includegraphics[width=0.4\textwidth]{fig/Message_entropy.png}
@@ -108,9 +108,9 @@ where
     k\sim\mathcal{U}\left(\{0,1\}^{|k|}\right) \quad \text{and}\quad
     f\sim\mathcal{U}\left(\{0,1\}^{|x|}\to\{0,1\}^{|y|}\right)
 \]
-is negligable, i.e., 
+is negligible, i.e., 
 \[
-\operatorname{Adv}^{\mathrm{PRF}}_{F,D}(|k|) < \frac{1}{\text{poly}(k)}
+\operatorname{Adv}^{\mathrm{PRF}}_{F,D}(|k|) < \frac{1}{\text{poly}(|k|)}
 \]
 \end{itemize}
 
@@ -198,7 +198,7 @@ is negligable, i.e.,
 \begin{frame}{Error Correction}
     
     \begin{itemize}
-        \item \textbf{Scenario 1:} LLM and prompt are known $\rightarrow$. Receiver can decode perfectly
+        \item \textbf{Scenario 1:} LLM and prompt are known $\rightarrow$ Receiver can decode perfectly
         \item \textbf{Scenario 2:} Only tokenizer is known: Receiver can still decode probabilistically with error correction ($\leftarrow$ symbol)
         \item Receiver aggregates score for every symbol 
         \item Once score exceeds threshold $t$, symbol is accepted
