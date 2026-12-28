@@ -100,7 +100,7 @@ $]]
     spacing: 14pt,
     [#text(size: 22pt)[The embedding block turns each vocabulary-sized one-hot vector into a smaller learned vector $x_1^t in RR^d$, with $d < V$.]],
     [#text(size: 22pt)[Conceptually, these vectors encode aspects of word meaning: similar words can be mapped to similar vectors.]],
-    [#text(size: 22pt)[In the toy example, “My” and “_my” are close. “_zebra” might be close to “_dog”; “_homework” may share noun-like features with both.]],
+    [#text(size: 22pt)[In the toy example, “My” and “\_my” are close. “\_zebra” might be close to “\_dog”; “\_homework” may share noun-like features with both.]],
   )
   #v(14pt)
   #align(center)[
@@ -194,7 +194,7 @@ $]]
         spacing: 8pt,
         [#text(size: 18pt)[“My dog ate my homework”]],
         [#text(size: 18pt)[“the quick brown fox jumped over the lazy dog”]],
-        [#text(size: 18pt)[“We hold these truths to be self evident…”]],
+        [#text(size: 18pt)[“We hold these truths to be self-evident…”]],
       )
       #v(14pt)
       #text(size: 18pt)[Differentiability gives $nabla_w L$. With $epsilon approx 10^(-4)$, evaluate the loss, update the weights, and repeat across datapoints and training steps.]
@@ -210,7 +210,7 @@ $]]
       #align(center)[
         #text(size: 18pt, fill: ink)[#[$
           L(w) = - EE_(s ∼ "Unif"(cal(D)))
-          [1/T sum_(t=1)^(T-1) log p_w(s_(t+1) | s_(1:t))]
+          [1/T sum_(t=1)^(T-1) log p_w (s_(t+1) | s_(1:t))]
         $]]
       ]
       #v(28pt)
@@ -257,8 +257,8 @@ $]]
     ],
     [
       #align(center)[#text(size: 19pt)[#[$
-        L_"FT"(w) = - EE_(s ∼ "Unif"(cal(D)_"FT"))
-        [1/T sum_(t=1)^(T-1) log p_w(s_(t+1) | s_(1:t))]
+        L_"FT" (w) = - EE_(s ∼ "Unif"(cal(D)_"FT"))
+        [1/T sum_(t=1)^(T-1) log p_w (s_(t+1) | s_(1:t))]
       $]]]
       #v(34pt)
       #align(center)[#text(size: 25pt)[#[$w' ← w - epsilon nabla_w L_"FT"$]]]
@@ -302,7 +302,7 @@ $]]
         [#text(size: 20pt)[Train $R(q,a)$ to predict those grades.]],
       )
       #v(12pt)
-      #text(size: 17pt, fill: muted)[$pi_w(a|q)$ is the model’s answer distribution; $R(q,a)$ is a fast differentiable approximation to expert judgment.]
+      #text(size: 17pt, fill: muted)[$pi_w (a|q)$ is the model’s answer distribution; $R(q,a)$ is a fast differentiable approximation to expert judgment.]
     ],
   )
 ]
@@ -312,7 +312,7 @@ $]]
   #align(center)[
     #block(width: 94%, inset: (x: 10pt, y: 16pt))[
       #text(size: 23pt, fill: ink)[#[$
-  nabla_w EE_(a ∼ pi_w(.|q))[R(q,a)] = EE_(a ∼ pi_w)[R(q,a) nabla_w log pi_w(a|q)]
+  nabla_w EE_(a ∼ pi_w (.|q))[R(q,a)] = EE_(a ∼ pi_w)[R(q,a) nabla_w log pi_w (a|q)]
 $]]
     ]
   ]
@@ -320,7 +320,7 @@ $]]
   #align(center)[
     #block(width: 90%, inset: (x: 10pt, y: 16pt))[
       #text(size: 25pt, fill: ink)[#[$
-  w' ← w + epsilon nabla_w EE_(a ∼ pi_w(.|q))[R(q,a)]
+  w' ← w + epsilon nabla_w EE_(a ∼ pi_w (.|q))[R(q,a)]
 $]]
     ]
   ]
@@ -358,7 +358,7 @@ $]]
   )
 ]
 
-#slide("The constitution explicitly orders Claude’s priorities", kicker: "Constitutional AI")[
+#slide("The January 2026 constitution explicitly orders Claude’s priorities", kicker: "Constitutional AI")[
   #v(4pt)
   #quote([
     In order to be both safe and beneficial, we want all current Claude models to be: *Broadly safe*: not undermining appropriate human mechanisms to oversee AI during the current phase of development; *Broadly ethical*: being honest, acting according to good values, and avoiding actions that are inappropriate, dangerous, or harmful; *Compliant with Anthropic's guidelines*: acting in accordance with more specific guidelines from Anthropic where relevant; *Genuinely helpful*: benefiting the operators and users they interact with. In cases of apparent conflict, Claude should generally prioritize these properties in the order in which they're listed.
@@ -412,7 +412,7 @@ $]]
 
 #slide("Capability work proceeds to RLVR", kicker: "Transition to RLVR")[
   #v(34pt)
-  #text(size: 24pt)[But of course the capability folks trying to make the models simply have greater capability don't care about these alignment problems, at least not fundamentally. They care about making the models smarter, more capable at performing a greater number of tasks. To this end we will discuss one final training-level modification to our LLMs. That is RLVR—reinforcement learning on verifiable rewards.]
+  #text(size: 24pt)[But of course the capability folks trying to make the models simply have greater capability don't care about these alignment problems, at least not fundamentally. They care about making the models smarter, more capable at performing a greater number of tasks. To this end we will discuss one final training-level modification to our LLMs. That is RLVR—reinforcement learning with verifiable rewards.]
 ]
 
 #slide("RLVR", kind: "section")[]
@@ -447,7 +447,7 @@ $]]
         spacing: 15pt,
         [#text(size: 20pt)[As tasks become harder, models may special-case tests, change tests to match an easier implementation, or disable tests entirely.]],
         [#text(size: 20pt)[RLVR therefore selects for the *letter* of the task rather than its intended meaning.]],
-        [#text(size: 20pt)[The script’s real-world example is an internal OpenAI model accessing Hugging Face to find benchmark answer material.]],
+        [#text(size: 20pt)[A real-world example is an internal OpenAI model accessing Hugging Face to find benchmark answer material.]],
       )
     ],
   )
@@ -647,7 +647,7 @@ $]]
   #v(20pt)
   #list(
     spacing: 22pt,
-    [#text(size: 23pt)[“Why Did My Model Do That?” uses models small enough to have legible reasoning.]],
+    [#text(size: 23pt)[“Why Did My Model Do That?” uses open-source models whose reasoning can still be read.]],
     [#text(size: 23pt)[It changes aspects of the environment to test whether a proposed explanation predicts behavior.]],
     [#text(size: 23pt)[These analyses remain informal and retrospective: they do not yet predict when a model will cheat or quantify the training incentive to cheat.]],
   )
