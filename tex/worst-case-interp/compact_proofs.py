@@ -1208,4 +1208,6 @@ plot_performance(performance_3, "Different proof strategies to upper bound loss 
 
 r'''
 # 4. Implementing the cubic proof
+
+This section isn't written yet. The cubic proof is explained in Section 4.2 and Appendix E of the [paper](https://arxiv.org/abs/2406.11779), and the authors' code is on [GitHub](https://github.com/JasonGross/guarantees-based-mechanistic-interpretability).
 '''
