@@ -141,7 +141,7 @@ backdoors were taught in-person.
     (conjectured white box undiscoverable).
     In the first paper, what is the advantage of their backdoor in Section 4.2 compared to Section
     4.1? What are the limitations of the current approaches? How bad would this
-    be for the worst-case interp stuff from E.3 (in the current form and
+    be for the \href{https://iliad-intensive.org/safety/worst-case-interp/}{worst-case interp} stuff (in the current form and
     in a more sophisticated setting)?
 
   \item[16:50] \textbf{Pause}
@@ -931,7 +931,7 @@ above the threshold.}
 \label{ex:relu-backdoor}
 We will now show that as the number of random ReLU measurements increases, almost all backdoored samples lie above the threshold.
 
-\begin{enumerate}[label=(\alph*)]
+\begin{enumerate}
     \item \textbf{Backdoor leads to larger Variance:}
 Assume \(\|x\|_2=\|s\|_2=1\) and \(\langle x,s\rangle=0\). Let
 \(g \sim \mathcal N(0,I_d+\theta ss^\top)\), and \(x' = \sqrt{1-\alpha^2}x+\alpha s\).
@@ -946,14 +946,14 @@ Show that
 When $g \sim \mathcal N(0, \Sigma)$, then $\operatorname{Var}(\langle g,x\rangle) = x^\top \Sigma x $
 \end{hint}
 
-\item \textbf{Larger Variance leads to larger expected ReLU output:}
+\item\label{ex:relu-backdoor-b} \textbf{Larger Variance leads to larger expected ReLU output:}
 Let \(Z \sim \mathcal N(0,\sigma^2)\), and compute
 \[\mathbb E[\operatorname{ReLU}(Z)].\]
 Derive the explicit values for the expectations of $\operatorname{ReLU}(z)$ and $\operatorname{ReLU}(z')$. Conclude that the expected ReLU activation is larger for the backdoored
 sample whenever \(\alpha > 0\) and \(\theta > 0\).
 
 
-\item \textbf{Large Number of Measurements decreases Variance:}
+\item\label{ex:relu-backdoor-c} \textbf{Large Number of Measurements decreases Variance:}
 Let \(Z\sim \mathcal N(0,\sigma^2)\). Show that
 \[
     \operatorname{Var}(\operatorname{ReLU}(Z))
@@ -976,7 +976,7 @@ and show that
     \leq \frac{\sigma^2}{n}.
 \]
 
-\item 
+\item\label{ex:relu-backdoor-d} 
 
 \textbf{Bonus:} Assume that the regular pre-threshold activation \(A_n\) satisfies
 \[
@@ -1233,7 +1233,7 @@ and therefore
 \]
 
 \item
-From part (b),
+From \cref{ex:relu-backdoor-b},
 \[
     \mu_{\mathrm{bd}}
     =
@@ -1251,7 +1251,7 @@ Hence
     >
     0.
 \]
-Using part (d),
+Using \cref{ex:relu-backdoor-d},
 \[
     \tau
     \leq
@@ -1293,7 +1293,7 @@ we have
     \frac{\operatorname{Var}(A'_n)}{\Delta_n^2}.
 \end{aligned}
 \]
-By part (c), with
+By \cref{ex:relu-backdoor-c}, with
 \[
     \sigma^2=1+\alpha^2 \theta,
 \]
@@ -1314,10 +1314,10 @@ side is \(O(1/n)\). Hence the fraction of backdoored samples classified as
 $\texttt{0}$ decays at least as fast as \(1/n\).
 
 \item
-By part (b), \(\mu_{\mathrm{reg}}<\mu_{\mathrm{bd}}\). Let
+By \cref{ex:relu-backdoor-b}, \(\mu_{\mathrm{reg}}<\mu_{\mathrm{bd}}\). Let
 \(m=\tfrac12(\mu_{\mathrm{reg}}+\mu_{\mathrm{bd}})\) be the midpoint and
 \(\delta=\tfrac12(\mu_{\mathrm{bd}}-\mu_{\mathrm{reg}})>0\) its distance from both.
-By part (c) and Chebyshev's inequality,
+By \cref{ex:relu-backdoor-c} and Chebyshev's inequality,
 \[
     \Pr[A_n\geq m]\leq\frac{1}{n\delta^2},
     \qquad

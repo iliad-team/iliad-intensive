@@ -314,11 +314,11 @@ Same metadata setup, but the hint \textbf{needs computation}:
 \begin{columns}[T]
 \begin{column}{0.5\textwidth}
 \begin{enumerate}
-\item The model has \textbf{no dangerous capabilities without its CoT}
-\item Any dangerous capability \textbf{enabled by the CoT} is detectable by CoT monitoring
+\item\label{it:case-no-cot} The model has \textbf{no dangerous capabilities without its CoT}
+\item\label{it:case-monitoring} Any dangerous capability \textbf{enabled by the CoT} is detectable by CoT monitoring
 \end{enumerate}
 \vspace{0.5em}
-Part 2 breaks if the model can hide reasoning in its CoT:
+Part~\ref{it:case-monitoring} breaks if the model can hide reasoning in its CoT:
 \begin{itemize}
 \item \textbf{Linguistic drift}
 \item \textbf{Steganography}
@@ -334,9 +334,9 @@ Part 2 breaks if the model can hide reasoning in its CoT:
 
 \note{
 \begin{itemize}
-\item Part 1 is an inability argument for single forward passes
-\item Part 2 relies on necessity: whatever extra capability the CoT gives, it has to pass through the CoT, so the monitor sees it
-\item Figure: example for self-exfiltration, C1.2 is part 1, C1.1 is part 2
+\item Part~\ref{it:case-no-cot} is an inability argument for single forward passes
+\item Part~\ref{it:case-monitoring} relies on necessity: whatever extra capability the CoT gives, it has to pass through the CoT, so the monitor sees it
+\item Figure: example for self-exfiltration, C1.2 is part~\ref{it:case-no-cot}, C1.1 is part~\ref{it:case-monitoring}
 \item C2.2 is where steganography enters: the AI must not be able to encode its reasoning to hide it from the monitor
 \item That only works if the CoT means what it says
 \item Linguistic drift: the CoT drifts into a language humans cannot read
