@@ -248,7 +248,7 @@ $u_2 = 0.25 \leq 0.43 \Rightarrow$ bit $1$
 \item At each node, $p_i$ is the probability that the next bit is $1$, computed from the LLM's token probabilities
 \item The sender uses $u_i = F_k(r, i, \sigma)$ as the random number, where $\sigma$ is the symbol currently being sent
 \item Because $u_i$ looks uniform, \texttt{dog} still comes out with probability $0.7 \cdot \frac{3}{7} = 0.3$
-\item Real vocabularies have about $32{,}000$ tokens, so about $15$ bits per token
+\item Real vocabularies have from $32{,}000$ tokens (Llama 2, as in the paper) to about $200{,}000$ (gpt-oss), so $15$ to $18$ bits per token
 \item The numbers are my own toy example
 \end{itemize}
 }
