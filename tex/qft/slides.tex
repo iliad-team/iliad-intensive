@@ -654,7 +654,7 @@ If the mean-field approx. is consistent, we'd better find
 
   {\footnotesize (There is also a ``physics'' derivation by path
   integrals --- left as an exercise for those who like them; see the
-  long notes, \S3.)}
+  long notes, ``Large width at initialization''.)}
 \end{frame}
 
 %=====================================================================
@@ -1007,8 +1007,8 @@ Back to training at large $N$! What does the NTK look like?  \pause
     \;\longrightarrow\; \mu_t(a,c)\,:
   \]
   a \emph{smooth, deterministic} measure obeying a deterministic PDE.
-  {\footnotesize (Details, and a Bayesian attack on the same system:
-  long notes, \S5.)}
+  {\footnotesize (Details, and a Bayesian attack:
+  long notes, ``Mean-field scaling''.)}
 \end{frame}
 
 %=====================================================================
@@ -1020,7 +1020,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
   $(a_i, c_i)$ (left: dots colored by time, over the large-$N$ density),
   which condenses onto the low-dimensional structures realizing the
   target --- learning its features --- while the network function
-  converges (right). This is the model of Exercise 2.
+  converges (right). This is the model of Exercise~\ref{it:lazy-vs-mf}.
 \end{frame}
 
 %=====================================================================
@@ -1038,7 +1038,7 @@ Back to training at large $N$! What does the NTK look like?  \pause
       with characteristic ``time'' $\beta_k = 1/\lambda_k$ --- the
       equilibrium twin of $t_k = 1/(\eta\lambda_k)$.
       \vspace{1mm}
-    \item \textbf{Numerics: lazy vs.\ mean-field.} Train one small
+    \item\label{it:lazy-vs-mf} \textbf{Numerics: lazy vs.\ mean-field.} Train one small
       network in both scalings. Watch the NTK freeze in one and move in
       the other, and watch the particle cloud $(a_i, c_i)$ condense onto
       features.
@@ -1058,8 +1058,8 @@ Back to training at large $N$! What does the NTK look like?  \pause
     \item K.~Spiliopoulos, R.~Sowers, and J.~Sirignano,
       \emph{Mathematical Foundations of Deep Learning Models and
       Algorithms} --- mean-field limits.
-    \item The long lecture notes, \emph{Physics of Deep Learning},
-      \S3--\S5, with worked solutions.
+    \item The long lecture notes, \emph{Physics of Deep Learning}:
+      initialization, training and mean-field scaling, with worked solutions.
   \end{itemize}
 \end{frame}
 
