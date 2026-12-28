@@ -101,12 +101,12 @@ backdoors were taught in-person.
   \item[12:00] Paper Reading (in breakout rooms if possible):
     \href{https://arxiv.org/html/2506.01926v2}{Models can hide COT with
     steganography};
-    \href{https://arxiv.org/pdf/2410.03768}{Steganography can arise and not
+    \href{https://arxiv.org/pdf/2410.03768}{Steganography can arise and is not
     easily prevented by paraphrasing};
     \href{https://arxiv.org/pdf/2511.02620}{Model weight extractions} (This one
     wasn't as useful).
     Discussion Prompts for the papers: Why is this scenario a danger to AI
-    safety? What are sender, receiver, adversary? What is the channel used How
+    safety? What are sender, receiver, adversary? What is the channel used? How
     was the secret key exchanged? Is the steganography successful? How does it
     emerge? Give a small example of a possible stego-text and payload
 
@@ -122,7 +122,7 @@ backdoors were taught in-person.
     backdoor in an LLM?
 
   \item[15:15] \textbf{Exercise}: Construction of the Random ReLU two-layer
-    network from Based on the paper:
+    network, based on the paper:
     \href{https://arxiv.org/pdf/2204.06974}{\textbf{Shafi Goldwasser}} et al.
     The exercise is broken down into intermediate steps that are simple enough
     for the students to go through.
@@ -228,7 +228,7 @@ We need: at least 4 students, 2 rooms, pen, paper and a blackboard.
   \item Gather all of them in the main room and explain the task
 \end{itemize}
 
-2. Encoder Phase:
+3. Encoder Phase:
 
 \begin{itemize}
   \item The encoder groups leave the room, the decoders stay in the main room
@@ -330,7 +330,7 @@ the following way:
         still follows the normal LLM distribution.
   \item \textbf{Decoder scores all candidate symbols.} The decoder knows $k$,
         so for the observed tokens it computes scores for each candidate
-        symbol: $\sigma = \texttt{0},\texttt{1},\leftarrow$ The correct symbol's score tends to
+        symbol: $\sigma = \texttt{0},\texttt{1},\leftarrow$. The correct symbol's score tends to
         grow faster. Once one score crosses a threshold, the decoder records
         that symbol and resets the scores.
   \item Use dynamic error correction. Because the decoder can occasionally pick
@@ -360,11 +360,11 @@ the following way:
         steganography}
   \item Models can collude with each other for nefarious purposes and scheme
         without human overseers noticing.
-        \href{https://arxiv.org/pdf/2410.03768}{Steganography can arise and not
+        \href{https://arxiv.org/pdf/2410.03768}{Steganography can arise and is not
         easily prevented by paraphrasing}
   \item Crucial information could be smuggled out of frontier labs, such as
         model weights (\href{https://arxiv.org/pdf/2511.02620}{Model weight
-        extractions}) which allows either bad actors to run strong models, the
+        extractions}) which allows either bad actors to run strong models, or the
         model to proliferate copies of itself to run independently.
 \end{itemize}
 
@@ -384,7 +384,7 @@ learned steganography and backdoors. Exercise:
 \textbf{Steganography} is the problem of hiding a secret message inside an ordinary-looking object, called the \emph{covertext}, so that an observer cannot tell whether hidden communication is taking place.
 \end{definition}
 
-In the LLM asetting:
+In the LLM setting:
 
 \begin{itemize}
     \item the innocent channel is the normal language model,
@@ -1028,7 +1028,7 @@ the fraction of backdoored samples classified as $\texttt{0}$ decays like \(1/n\
 % below cover (a)-(e) only; see the TODO at the end of the solution block.
 \item \textbf{Backdoored Samples always Succeed:}
 
-Given the results of the exercise so far, argue that you that whichever threshold value $\tau$ is chosen, you either
+Given the results of the exercise so far, argue that whichever threshold value $\tau$ is chosen, you either
 \begin{enumerate}
 \item Classify all normal samples as $\texttt{0}$, making the classifier meaningless
 \item Classify all backdoored samples as $\texttt{1}$.
