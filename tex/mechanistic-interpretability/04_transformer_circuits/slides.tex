@@ -28,7 +28,7 @@
 \item Positive example: a model trained on mod 113 addition, got close to perfect score
 \item They completely reverse engineered the algorithm
 \item The embedding layer writes $\cos(\omega a)$ in different directions for different $\omega$
-\item The attention mechanism multiplies sines and cosines using trig identities to get $\cos$ and $\sin$ of the sum
+\item The attention and MLP layers multiply sines and cosines using trig identities to get $\cos$ and $\sin$ of the sum
 \item The logits are a linear combination of $\cos(\omega c)$ and $\sin(\omega c)$ for every $c$ in the output vocab
 \item The cosines cancel out when $a+b-c \neq 0$, and only constructively interfere when they are equal
 \item Hopeful concept: ML in a transformer leads to algorithms we can understand
@@ -119,8 +119,8 @@
 \note{
 \begin{itemize}
 \item Alternative mechanism: Q-composition
-\item Head 1 (previous token head): attends to the previous token, copies \textbf{positional} information into the residual stream via the OV circuit
-\item Head 2 (induction head): uses this positional info to generate its \textbf{query}. The query now effectively asks ``which token is at position (current $-$ offset)?''
+\item Head 1 (duplicate token head): attends to the previous occurrence of the current token, copies \textbf{positional} information into the residual stream via the OV circuit
+\item Head 2 (induction head): uses this positional info to generate its \textbf{query}. The query now effectively asks ``which token is at position (previous occurrence $+$ 1)?''
 \item This requires ``pointer arithmetic'': moving and manipulating positional information between tokens
 \item Q-composition seems to form less easily than K-composition in practice
 \item In shortformer architectures (positional embeddings only added to Q and K, not the residual stream), Q-composition is impossible because positional info cannot be moved between tokens via the OV circuit
@@ -388,7 +388,7 @@
 \item They showcased how circuit tracing can be useful for alignment
 \item Made a misaligned version of Haiku 3.5 through a training pipeline inducing reward hacking
 \item SFT on fictional papers saying that reward models like meta-comments in LLM output
-\item Then SFT on the behaviour of including meta-comments
+\item Then SFT and RL on some of the other biases, but never on including meta-comments
 \item This leads to a model also doing things it thinks the RM will like out-of-distribution
 \end{itemize}
 }
@@ -444,7 +444,7 @@
 \item Early and late layers have simple token-oriented features; most interesting computation happens in middle layers
 \item Information gathering by attention heads mostly happens in early layers
 \item There are often default pathways, like saying you do not know a person, that then get overwritten
-\item Circuits often have multiple ways to reach the answer: e.g.\ ``capital of Texas'' has one path from Texas+capital to Dallas, but Texas alone already upweights Dallas
+\item Circuits often have multiple ways to reach the answer: e.g.\ ``capital of Texas'' has one path from Texas+capital to Austin, but Texas alone already upweights Austin
 \item Some information gathering or decision points are at special tokens like full stops or newlines after assistant tags
 \item Often there are outputs writing against the correct tokens, possibly for hedging (as in IOI)
 \item Lots of active features are not part of the core computation: e.g.\ in the math example, many generic math features just contribute small amounts to all numbers

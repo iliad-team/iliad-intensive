@@ -38,7 +38,7 @@ contributors:
 
 Mechinterp is a central field within AI safety. I think everyone should have a rough understanding of the current state of MechInterp, to have an idea where it intersects with their own research direction.
 
-For example: how whitebox methods are useful for AI controls, or how mechinterp findings compare with devinterp findings.
+For example: how whitebox methods are useful for AI control, or how mechinterp findings compare with devinterp findings.
 
 I hope that some participants will take this day as a kickoff point to pursue a project or a career in MechInterp. For these participants, this day should give them enough of a taste of what MechInterp looks like to wake their interest and an overview to orient them towards currently active research directions and open problems.
 
@@ -48,7 +48,7 @@ We go through a long lecture, getting to know the major developments in MechInte
 
 We take turns between lectures, and technical exercises, ending the day in a discussion if the time suffices.
 
-Lecture notes and materials are self-contained within this repository: [https://github.com/iliad-team/iliad-intensive-C.2](https://github.com/iliad-team/iliad-intensive-C.2)
+The exercise notebooks are in this repository: [https://github.com/iliad-team/iliad-intensive-C.2](https://github.com/iliad-team/iliad-intensive-C.2)
 
 ## Content
 
@@ -60,7 +60,7 @@ Go through the slides below.
 
 Material:
 
-[Slides](https://raw.githubusercontent.com/iliad-team/iliad-intensive-C.2/main/lectures/output/main.pdf)
+[Slides](https://iliad-intensive.org/downloads/mechanistic-interpretability/mechanistic-interpretability-slides.pdf)
 
 Exercises and external links (in lecture order)
 
@@ -76,23 +76,23 @@ Discussion reading
 
 * Nanda et al., [A Pragmatic Vision for Interpretability](https://www.alignmentforum.org/posts/StENzDcD3kpfGJssR/a-pragmatic-vision-for-interpretability)
 * Ségerie, [Against Almost Every Theory of Impact of Interpretability](https://www.lesswrong.com/posts/LNA8mubrByG7SFacm/against-almost-every-theory-of-impact-of-interpretability-1)
-* Hendrycks, [The Misguided Quest for Mechanistic AI Interpretability](https://ai-frontiers.org/articles/the-misguided-quest-for-mechanistic-ai-interpretability)
-* Chughtai, [Activation Space Interpretability May Be Doomed](https://www.alignmentforum.org/posts/gYfpPbww3wQRaxAFD/activation-space-interpretability-may-be-doomed)
+* Hendrycks & Hiscott, [The Misguided Quest for Mechanistic AI Interpretability](https://ai-frontiers.org/articles/the-misguided-quest-for-mechanistic-ai-interpretability)
+* Chughtai & Bushnaq, [Activation Space Interpretability May Be Doomed](https://www.alignmentforum.org/posts/gYfpPbww3wQRaxAFD/activation-space-interpretability-may-be-doomed)
 
 Intent:
 
 * The lecture gives an overview of the current state of MechInterp, developments over the last years, and commonly used methods
-* The technical exercises are intended to deepen the understanding of the techniques and give a flavour for how mechinterp work looks like
+* The technical exercises are intended to deepen the understanding of the techniques and give a flavour for what mechinterp work looks like
 * The Neuronpedia exercises are supposed to de-cherrypick mechinterp results and give a flavour for the average feature/circuit/NLA-output and show that a lot of the mechinterp results are still confusing, hard to interpret, and noisy
 
 Content:
 
 * Complex features and circuits (the car detector circuit)
-* Universality in image models (curve and high-frequency detectors)
+* Universality in image models (curve and high-low frequency detectors)
 * Natural abstractions discourse (why certain features might be universal)
 * Polysemanticity in CNNs
 * Features in language models and the lack of a privileged basis
-* Word embeddings encoding human concepts (word2vec gender direction)
+* Word embeddings encoding human concepts (gender direction)
 * Linear probes for classifying text properties
 * Probing world models (Othello-GPT board state)
 * Intervening on world models
@@ -119,10 +119,10 @@ Content:
 * Matryoshka SAEs
 * Staircase SAEs
 * Comparing/evaluating SAE architectures (loss recovered, auto-interp, absorption, SCR, k-sparse probing, RAVEL)
-* SAEs scaling to production models (Sonnet 3.5)
+* SAEs scaling to production models (Claude 3 Sonnet)
 * Bigger models yielding more specific features (golden gate bridge feature)
 * Reading Claude's mind / safety-relevant feature steering (eval-awareness features)
-* Transcoders and cross-layer transcoders (expanding SAEs)
+* Transcoders and crosscoders (expanding SAEs)
 * Model diffing
 * Transformer circuits
 * Reverse-engineering modular addition (the grokking / mod-113 circuit)

@@ -59,7 +59,7 @@
 
 \vspace{0.5em}
 \textbf{Linear probe:} \quad {\small $x_i$: sample activation, $y_i \in \{+1, -1\}$: label}
-\[ r = \arg\max_{\|r\|=1} \sum_i y_i \cdot r^\top x_i \]
+\[ r = \arg\min_{r} \sum_i \log\!\left(1 + e^{-y_i \cdot r^\top x_i}\right) \]
 
 \vspace{0.5em}
 \textbf{CAA:} \quad {\small $x_i^{(+)}, x_i^{(-)}$: positive/negative example of a property}
@@ -109,7 +109,7 @@
 
 \note{
 \begin{itemize}
-\item We can extract an English vs Spanish feature by embedding the words, subtracting them, and projecting on that direction
+\item We can extract a French vs Spanish feature by embedding the words, subtracting them, and projecting on that direction
 \item Doing that with a random word pair does not give you this distinction
 \item This gives us evidence that human-understandable features exist in LLMs, and it seems somewhat easy to guess what they are
 \item However, this just shows us we can extract a feature of the text
@@ -187,7 +187,7 @@
 \item We can of course also train probes on the activations of LLMs
 \item Here we see probes trained on the O values of the attention heads
 \item Some heads can separate the activations on true vs false statements
-\item They separate quite well on the first principal components
+\item They separate only partly along the top two probe directions
 \end{itemize}
 }
 \end{frame}
@@ -351,7 +351,7 @@
 \begin{frame}{Johnson--Lindenstrauss Lemma}
 In $N$ dimensions, we can pack
 \[ m \geq e^{c \cdot \varepsilon^2 \cdot N} \]
-vectors with pairwise dot product at most $\varepsilon$.
+unit vectors with pairwise dot product at most $\varepsilon$.
 
 \vspace{1em}
 Features scale \textbf{exponentially} with dimensions, given overlap $\varepsilon$.
@@ -385,7 +385,7 @@ Features scale \textbf{exponentially} with dimensions, given overlap $\varepsilo
 % elhage2022: fig20 = loss function
 \begin{frame}{Demonstrating Superposition}
 \[ h = Wx \qquad \hat{x} = \text{ReLU}(W^\top h + b) \]
-\[ L = \mathbb{E}_x\!\left[\,\|I\,(x - \hat{x})\|^2\,\right] \]
+\[ L = \mathbb{E}_x\!\left[\,\|I^{1/2}(x - \hat{x})\|^2\,\right] \]
 
 \vspace{0.5em}
 {\small $I = \mathrm{diag}(I_i)$: per-feature importance \quad Sparsity $S$: probability that $x_i = 0$}
@@ -457,7 +457,7 @@ On average, how many hidden dimensions does the network use per feature?
 \end{frame}
 
 \begin{frame}{Feature Dimensionality}
-\[ D_i = \frac{1}{\sum_j \frac{(W_i \cdot W_j)^2}{\|W_i\|^2 \|W_j\|^2}} \]
+\[ D_i = \frac{\|W_i\|^2}{\sum_j \frac{(W_i \cdot W_j)^2}{\|W_i\|^2}} \]
 
 \vspace{0.5em}
 How many dimensions does the network allocate to encoding feature $i$?
@@ -487,7 +487,7 @@ How many dimensions does the network allocate to encoding feature $i$?
 \item Features cluster around certain dimensionalities and take specific geometric shapes
 \item Feature geometry has phases: equidistant points on an $n$-dimensional sphere
 \item Anti-correlated features are opposite to each other
-\item Correlated features are close to each other
+\item Correlated features prefer to be orthogonal; if there is no room for that, they are close to each other
 \item Extremely correlated features just share one direction
 \end{itemize}
 }
@@ -530,8 +530,8 @@ We know neither $x$ nor $A$.
 \textbf{Claim:} $A$ is recoverable up to permutation and sign, in polynomial time, if:
 \begin{itemize}
 \item \textbf{Sparsity:} $k \leq c \cdot \min\!\left(m^{2/5},\; \frac{\sqrt{n}}{\mu \log n}\right)$
-\item \textbf{Incoherence:} $|\langle A_i, A_j \rangle| \leq \frac{\mu}{\sqrt{n}}$ for all $i \neq j$
-\item \textbf{Sufficient data:} $p = \Omega\!\left(\frac{m^2}{k^2} \log m\right)$ samples with varying support
+\item \textbf{Incoherence:} $\|A_i\| = 1$ and $|\langle A_i, A_j \rangle| \leq \frac{\mu}{\sqrt{n}}$ for all $i \neq j$
+\item \textbf{Sufficient data:} $p = \Omega\!\left(\left(\frac{m^2}{k^2} + m k^2\right) \log m\right)$ samples with varying support
 \item \textbf{Well-behaved coefficients:} independent, symmetric, bounded away from zero
 \end{itemize}
 
@@ -570,7 +570,7 @@ recovers $x$ exactly.
 \vspace{0.5em}
 $\ell_1$ minimization finds the sparse solution; $\ell_2$ minimization does not.
 
-\source{candes2004,donoho2006}
+\source{candes2005,donoho2006}
 
 \note{
 \begin{itemize}
@@ -752,11 +752,11 @@ $\ell_1$ minimization finds the sparse solution; $\ell_2$ minimization does not.
 Hard threshold $\theta$: features are either fully on or off.
 Sparsity penalty approximates L0 --- no shrinkage on active features.
 
-\source{rajamanoharan2024}
+\source{rajamanoharan2024a,ameisen2025}
 
 \note{
 \begin{itemize}
-\item A third approach to feature shrinkage, also from the gated SAE paper
+\item A third approach to feature shrinkage, from a follow-up to the gated SAE paper
 \item Hard threshold $\theta$: if pre-activation is above $\theta$, it passes through at true value; if below, hard-zeroed
 \item The sparsity penalty $\tanh(c \cdot \|w\| \cdot a)$ approximates counting active features (L0 proxy) for large $c$
 \item Once a feature is clearly active, $\tanh$ saturates to 1 and gradient vanishes --- no pressure to shrink magnitude
@@ -773,7 +773,7 @@ Sparsity penalty approximates L0 --- no shrinkage on active features.
 Set all but the top $K$ feature activations to zero.
 No L1 penalty needed.
 
-\source{bussmann2024}
+\source{gao2024,bussmann2024}
 
 \note{
 \begin{itemize}
@@ -819,7 +819,7 @@ No L1 penalty needed.
 \item We actually want them to be a good interpretability tool, and that is hard to quantify
 \item Loss recovered: what percentage of the transformer performance is recovered when we replace activations with the SAE reconstruction vs.\ delete the activations
 \item Auto interpretability: give an LLM examples of when the feature was active/not active, it proposes an explanation, then predicts feature activation on a test set
-\item Mean absorption score: for hierarchical features like starting letters and words, how much are rarer features absorbed into more common ones?
+\item Mean absorption score: for hierarchical features like starting letters and words, how much are more common features absorbed into rarer ones?
 \item SCR top 20: train a classification probe on data with spurious correlations (e.g.\ profession and gender), then ablate the gender feature --- does the bias decrease?
 \item K-sparse probing: take a concept like sentiment, train a probe on the single most relevant feature --- what is the probe's performance?
 \item Extremely mixed results: different SAE architectures have different strengths and weaknesses
@@ -863,6 +863,8 @@ No L1 penalty needed.
 \begin{center}
 \includegraphics[width=0.7\textwidth,height=0.75\textheight,keepaspectratio]{figures/golden_gate_claude.png}
 \end{center}
+
+\source{anthropic2024}
 
 \note{
 \begin{itemize}
@@ -914,7 +916,7 @@ In the Claude Opus 4.5 system card:
 \note{
 \begin{itemize}
 \item The chain of thought said less things like ``I know this is a test''
-\item The model behaves less aligned, but not in the most egregious cases of previous models (blackmail, sabotage)
+\item The model behaves less aligned, but hardly in the most egregious cases of previous models (slightly more blackmail, no more sabotage)
 \item Some of the effect is just the model being pushed out of distribution, since random features also cause changes
 \item They used both contrastive vectors (subtracting activations on eval vs.\ non-eval prompts) and SAE features identified by discriminating eval-aware vs.\ non-eval-aware transcripts
 \end{itemize}
