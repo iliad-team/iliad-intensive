@@ -10,7 +10,7 @@ slides: https://drive.google.com/file/d/1ZEkjSSQ6MzrrW3ULLjvbNrQgzkZUgZ0S/view
 
 * Basic awareness of Solomonoff induction and the high-level ideas behind it
 * Basic understanding of deep learning, sufficient to read non-specialist ML papers
-* Knowledge of mechanistic interpretability (Day C.2) is very helpful motivation but not logically necessary
+* Knowledge of [mechanistic interpretability](/interpretability/mechanistic-interpretability/) is very helpful motivation but not logically necessary
 
 <LearningOutcomes>
 
@@ -31,7 +31,7 @@ Charles Renshaw-Whitman taught this day in the October 2026 run and compiled his
 
 ## Fast-track
 
-The content is already attempting to compress a somewhat disjointed research field, so it may be difficult to compress further. At a minimum, read the lecture slides for the overall framing, then read "Deep Learning as Program Synthesis" (skimming any sections one is already familiar with, and optionally deferring the "path forward" section). This gives a high level overview of various empirical mysteries. Then skim as many papers on the list as you have time/interest (possibly none).
+The content is already attempting to compress a somewhat disjointed research field, so it may be difficult to compress further. At a minimum, read the lecture slides for the overall framing, then read "Deep Learning as Program Synthesis" (skimming any sections one is already familiar with, and optionally deferring the "path forward" section). This gives a high-level overview of various empirical mysteries. Then skim as many papers on the list as you have time/interest for (possibly none).
 
 ## Reading guide
 
@@ -235,13 +235,13 @@ Answer: They're fully compatible - Zhang et al. is a negative result and Wilson 
 
 ### Optimization
 
-[Understanding Machine Learning: From Theory to Algorithms](https://www.cambridge.org/core/books/understanding-machine-learning/3059695661405D25673058E43C8BE2A6), Section 8.4 (Hardness of learning)
+[Understanding Machine Learning: From Theory to Algorithms](https://www.cambridge.org/core/books/understanding-machine-learning/3059695661405D25673058E43C8BE2A6) ([free copy](https://www.cs.huji.ac.il/~shais/UnderstandingMachineLearning/)), Section 8.4 (Hardness of learning)
 
 *Discussion questions:*
 
 <Exercise>
 
-These cryptographic hardness arguments apply to neural networks, since neural networks can implement one-way functions. What does this imply about how long SGD will take to learn such functions? By contrast, how will Bayesian learning behave in such a scenario (and why are hardness arguments vacuous for Bayes)? What does this imply about how approximation and generalization come apart from optimization?
+These cryptographic hardness arguments apply to neural networks, since neural networks can implement the inverses of trapdoor one-way functions. What does this imply about how long SGD will take to learn such functions? By contrast, how will Bayesian learning behave in such a scenario (and why are hardness arguments vacuous for Bayes)? What does this imply about how approximation and generalization come apart from optimization?
 
 </Exercise>
 
@@ -330,7 +330,7 @@ An induction head is a circuit implementing the rule \[A\]\[B\] … \[A\] → \[
 * [Getting aligned on representational alignment](https://arxiv.org/abs/2310.13018)
   * A broader overview of the representational alignment phenomenon
 * [Exact solutions to the nonlinear dynamics of learning in deep linear neural networks](https://arxiv.org/abs/1312.6120)
-  * Classic paper which finds stagewise learning in neural networks with linear activation function; will be covered later in the course
+  * Classic paper which finds stagewise learning in neural networks with linear activation functions; will be covered later in the course
 * [Stagewise Development in Neural Networks](https://www.lesswrong.com/posts/Zza9MNA7YtHkzAtit/stagewise-development-in-neural-networks)
   * A nice paper investigating stagewise learning in small LLMs. Requires some SLT knowledge
 * [Emergent Misalignment: Narrow finetuning can produce broadly misaligned LLMs](https://arxiv.org/abs/2502.17424)
