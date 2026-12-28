@@ -719,7 +719,7 @@ $$x_{l+1} = x_l + f(x_l)$$
 \hfill{\tiny \cite{he2015}}\quad
 \end{frame}
 
-\begin{frame}[fragile]{Residual Connections in PyTorch}
+\begin{frame}[fragile,shrink]{Residual Connections in PyTorch}
 \begin{minted}{python}
 class ResidualBlock(nn.Module):
     def __init__(self, d_model):
@@ -846,7 +846,7 @@ An architecture that respects a symmetry needs \textbf{fewer parameters} and \te
 \hfill{\tiny \cite{lecun1998}}\quad
 \end{frame}
 
-\begin{frame}[fragile]{CNNs in PyTorch}
+\begin{frame}[fragile,shrink]{CNNs in PyTorch}
 \begin{minted}{python}
 cnn = nn.Sequential(
     nn.Conv2d(1, 16, kernel_size=3, padding=1),  # 1 channel -> 16
@@ -867,7 +867,7 @@ cnn = nn.Sequential(
 \end{itemize}
 \end{frame}
 
-\begin{frame}{Transformers (Preview)}
+\begin{frame}[shrink]{Transformers (Preview)}
 \begin{center}
 \begin{tikzpicture}[
   tok/.style={rectangle, draw, thick, fill=blue!10, minimum width=0.9cm, minimum height=0.55cm, font=\scriptsize},
@@ -1145,7 +1145,7 @@ z = W_U\, x, \qquad W_U \in \mathbb{R}^{|V| \times d}
 
 \begin{frame}{Anatomy of an Attention Head}
 \centering
-\resizebox{!}{0.80\textheight}{%
+\resizebox{!}{0.74\textheight}{%
 \begin{tikzpicture}[
   d/.style={rectangle, draw, thick, rounded corners=2pt, minimum width=1.4cm, minimum height=0.75cm, font=\small},
   op/.style={font=\scriptsize, gray!75, align=center},
@@ -1207,7 +1207,7 @@ z = W_U\, x, \qquad W_U \in \mathbb{R}^{|V| \times d}
 \end{tikzpicture}}
 
 \smallskip
-{\scriptsize $\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\big(\tfrac{QK^\top}{\sqrt{d_k}}\big)V$ \quad\textbar\quad $s$: seq length, \ $d$: model dim, \ $a$: head dim}
+{\scriptsize $\mathrm{Attention}(Q,K,V)=\mathrm{softmax}\!\big(\tfrac{QK^\top}{\sqrt{a}}\big)V$ \quad\textbar\quad $s$: seq length, \ $d$: model dim, \ $a$: head dim}
 \end{frame}
 
 \begin{frame}{Exercises}
@@ -1447,7 +1447,7 @@ Humans rank model outputs; a \textbf{reward model} $r_\theta$ learns to predict 
 
 \begin{frame}{RLHF: Reinforcement Learning from Human Feedback}
 \begin{center}
-\includegraphics[height=0.82\textheight]{fig/llm/image40.png}
+\includegraphics[height=0.74\textheight]{fig/llm/image40.png}
 \end{center}
 \hfill{\tiny From \cite{lambert2022}}\quad
 \end{frame}
@@ -1468,7 +1468,7 @@ $}
 \begin{frame}{Constitutional AI}
 Replace much of the human feedback with feedback from the model itself (RLAIF), guided by a written \textbf{constitution}: the model \textbf{critiques} and \textbf{revises} its own responses.
 \begin{center}
-\includegraphics[width=\textwidth]{fig/llm/image50.png}
+\includegraphics[width=0.86\textwidth]{fig/llm/image50.png}
 \end{center}
 \hfill{\tiny From \cite{bai2022a}}\quad
 \end{frame}
