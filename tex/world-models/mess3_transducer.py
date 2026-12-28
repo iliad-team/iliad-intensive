@@ -60,11 +60,11 @@ def generate_word(L, p0=0.5):
 # ---------------------------------------------------------------------------
 
 # EXERCISE
-#EXERCISE 1: Produce the MSP for a L=50,000 sequence for three different input
+#EXERCISE 1: Produce the MSP for an L=50,000 sequence for three different input
 #probabilities
 
-#Note: The MSP must be a length-L array of length-3 arrays that each encode
-#latent distribution
+#Note: The MSP must be a length-(L+1) array of length-3 arrays that each encode
+#a latent distribution
 # END EXERCISE
 # SOLUTION
 def msp_from_word(X, Y):
@@ -105,11 +105,11 @@ def plot_beliefs(beliefs):
 # END EXERCISE
 # SOLUTION
 L  = 50_000
-p0 = .2         # P(input = 0) -- tune me
 
-X, Y = generate_word(L, p0=p0)
-beliefs = msp_from_word(X, Y)
-plot_beliefs(beliefs)
+for p0 in (.2, .5, .8):         # P(input = 0) -- tune me
+    X, Y = generate_word(L, p0=p0)
+    beliefs = msp_from_word(X, Y)
+    plot_beliefs(beliefs)
 # END SOLUTION
 
 # ! CELL TYPE: code
