@@ -549,7 +549,7 @@ r'''
   <summary>Proof</summary>
   
   This is a consequence of the following equalities 
-  $$f_\theta(t_1,t_2)= g_\theta(t_1.E+t_2.E)= g_\theta(t_2.E+t_1.E)=f_\theta(t_2,t_1).$$
+  $$f_\theta(t_1,t_2)= L(g_\theta(t_1.E+t_2.E), max(t_1,t_2))= L(g_\theta(t_2.E+t_1.E), max(t_2,t_1))=f_\theta(t_2,t_1).$$
   
 </details>
 '''
