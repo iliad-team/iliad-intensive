@@ -1,0 +1,15 @@
+{
+  "pr": "241",
+  "full": false,
+  "changed": [
+    {
+      "slug": "steganography",
+      "title": "Steganography & Backdoors",
+      "code": "E.2",
+      "path": "/safety/steganography/"
+    }
+  ],
+  "published": [
+    "steganography"
+  ]
+}

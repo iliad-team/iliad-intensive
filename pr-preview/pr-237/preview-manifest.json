@@ -1,0 +1,22 @@
+{
+  "pr": "237",
+  "full": false,
+  "changed": [
+    {
+      "slug": "decision-theory",
+      "title": "Decision Theory",
+      "code": "D.5.1",
+      "path": "/agency/decision-theory/"
+    },
+    {
+      "slug": "open-source-game-theory",
+      "title": "Open-Source Game Theory",
+      "code": "D.5.2",
+      "path": "/agency/open-source-game-theory/"
+    }
+  ],
+  "published": [
+    "decision-theory",
+    "open-source-game-theory"
+  ]
+}

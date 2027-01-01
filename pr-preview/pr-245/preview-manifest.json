@@ -1,0 +1,15 @@
+{
+  "pr": "245",
+  "full": false,
+  "changed": [
+    {
+      "slug": "debate",
+      "title": "Scalable Oversight and Debate",
+      "code": "E.1",
+      "path": "/safety/debate/"
+    }
+  ],
+  "published": [
+    "debate"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pr": "238",
+  "full": false,
+  "changed": [
+    {
+      "slug": "power-seeking",
+      "title": "Instrumental Convergence",
+      "code": "D.6",
+      "path": "/agency/power-seeking/"
+    }
+  ],
+  "published": [
+    "power-seeking"
+  ]
+}

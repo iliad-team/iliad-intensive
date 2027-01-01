@@ -1,0 +1,22 @@
+{
+  "pr": "236",
+  "full": false,
+  "changed": [
+    {
+      "slug": "agent-foundations",
+      "title": "Agent Foundations",
+      "code": "D.4.1",
+      "path": "/agency/agent-foundations/"
+    },
+    {
+      "slug": "optimization-thermodynamics",
+      "title": "Optimization and Thermodynamics",
+      "code": "D.4.2",
+      "path": "/agency/optimization-thermodynamics/"
+    }
+  ],
+  "published": [
+    "agent-foundations",
+    "optimization-thermodynamics"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "pr": "229",
+  "full": false,
+  "changed": [
+    {
+      "slug": "computational-mechanics",
+      "title": "Computational Mechanics",
+      "code": "C.3",
+      "path": "/interpretability/computational-mechanics/"
+    }
+  ],
+  "published": [
+    "computational-mechanics"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "pr": "235",
+  "full": false,
+  "changed": [
+    {
+      "slug": "solomonoff-induction",
+      "title": "Solomonoff Induction",
+      "code": "D.3.1",
+      "path": "/agency/solomonoff-induction/"
+    },
+    {
+      "slug": "aixi",
+      "title": "AIXI",
+      "code": "D.3.2",
+      "path": "/agency/aixi/"
+    }
+  ],
+  "published": [
+    "solomonoff-induction",
+    "aixi"
+  ]
+}

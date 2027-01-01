@@ -1,0 +1,15 @@
+{
+  "pr": "234",
+  "full": false,
+  "changed": [
+    {
+      "slug": "policy-gradients-misgeneralization",
+      "title": "Policy Gradients and Misgeneralization",
+      "code": "D.2",
+      "path": "/agency/policy-gradients-misgeneralization/"
+    }
+  ],
+  "published": [
+    "policy-gradients-misgeneralization"
+  ]
+}

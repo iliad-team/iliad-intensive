@@ -1,0 +1,15 @@
+{
+  "pr": "215",
+  "full": false,
+  "changed": [
+    {
+      "slug": "prerequisites",
+      "title": "Prerequisites",
+      "code": "0",
+      "path": "/foundations/prerequisites/"
+    }
+  ],
+  "published": [
+    "prerequisites"
+  ]
+}

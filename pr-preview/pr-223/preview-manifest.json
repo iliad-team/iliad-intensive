@@ -1,0 +1,15 @@
+{
+  "pr": "223",
+  "full": false,
+  "changed": [
+    {
+      "slug": "data-attribution",
+      "title": "Data Attribution",
+      "code": "B.5",
+      "path": "/learning/data-attribution/"
+    }
+  ],
+  "published": [
+    "data-attribution"
+  ]
+}

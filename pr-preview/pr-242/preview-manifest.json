@@ -1,0 +1,15 @@
+{
+  "pr": "242",
+  "full": false,
+  "changed": [
+    {
+      "slug": "worst-case-interp",
+      "title": "Worst-Case Interpretability",
+      "code": "E.3",
+      "path": "/safety/worst-case-interp/"
+    }
+  ],
+  "published": [
+    "worst-case-interp"
+  ]
+}

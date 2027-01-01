@@ -1,0 +1,15 @@
+{
+  "pr": "224",
+  "full": false,
+  "changed": [
+    {
+      "slug": "qft",
+      "title": "Physics of Deep Learning",
+      "code": "B.6",
+      "path": "/learning/qft/"
+    }
+  ],
+  "published": [
+    "qft"
+  ]
+}

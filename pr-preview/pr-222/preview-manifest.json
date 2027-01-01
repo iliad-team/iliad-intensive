@@ -1,0 +1,15 @@
+{
+  "pr": "222",
+  "full": false,
+  "changed": [
+    {
+      "slug": "training-dynamics",
+      "title": "Training Dynamics",
+      "code": "B.4",
+      "path": "/learning/training-dynamics/"
+    }
+  ],
+  "published": [
+    "training-dynamics"
+  ]
+}

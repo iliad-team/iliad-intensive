@@ -1,0 +1,15 @@
+{
+  "pr": "221",
+  "full": false,
+  "changed": [
+    {
+      "slug": "singular-learning-theory",
+      "title": "Singular Learning Theory",
+      "code": "B.3",
+      "path": "/learning/singular-learning-theory/"
+    }
+  ],
+  "published": [
+    "singular-learning-theory"
+  ]
+}

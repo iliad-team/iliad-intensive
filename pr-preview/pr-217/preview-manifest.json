@@ -1,0 +1,15 @@
+{
+  "pr": "217",
+  "full": false,
+  "changed": [
+    {
+      "slug": "alignment-in-practice",
+      "title": "Alignment in Practice",
+      "code": "A.2",
+      "path": "/alignment/alignment-in-practice/"
+    }
+  ],
+  "published": [
+    "alignment-in-practice"
+  ]
+}

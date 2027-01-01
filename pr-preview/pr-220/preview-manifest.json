@@ -1,0 +1,15 @@
+{
+  "pr": "220",
+  "full": false,
+  "changed": [
+    {
+      "slug": "mysteries-of-deep-learning",
+      "title": "Mysteries of Deep Learning",
+      "code": "B.2",
+      "path": "/learning/mysteries-of-deep-learning/"
+    }
+  ],
+  "published": [
+    "mysteries-of-deep-learning"
+  ]
+}

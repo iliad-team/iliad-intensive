@@ -1,0 +1,15 @@
+{
+  "pr": "227",
+  "full": false,
+  "changed": [
+    {
+      "slug": "mechanistic-interpretability",
+      "title": "Mechanistic Interpretability",
+      "code": "C.2",
+      "path": "/interpretability/mechanistic-interpretability/"
+    }
+  ],
+  "published": [
+    "mechanistic-interpretability"
+  ]
+}

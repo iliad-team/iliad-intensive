@@ -1,0 +1,15 @@
+{
+  "pr": "216",
+  "full": false,
+  "changed": [
+    {
+      "slug": "ai-alignment-intro",
+      "title": "AI Alignment Introduction",
+      "code": "A.1",
+      "path": "/alignment/ai-alignment-intro/"
+    }
+  ],
+  "published": [
+    "ai-alignment-intro"
+  ]
+}

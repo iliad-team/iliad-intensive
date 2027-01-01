@@ -1,0 +1,15 @@
+{
+  "pr": "219",
+  "full": false,
+  "changed": [
+    {
+      "slug": "reward-learning-theory",
+      "title": "Reward Learning Theory",
+      "code": "A.4",
+      "path": "/alignment/reward-learning-theory/"
+    }
+  ],
+  "published": [
+    "reward-learning-theory"
+  ]
+}

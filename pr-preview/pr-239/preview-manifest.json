@@ -1,0 +1,15 @@
+{
+  "pr": "239",
+  "full": false,
+  "changed": [
+    {
+      "slug": "world-models",
+      "title": "World Models",
+      "code": "D.7",
+      "path": "/agency/world-models/"
+    }
+  ],
+  "published": [
+    "world-models"
+  ]
+}
