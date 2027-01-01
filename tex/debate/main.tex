@@ -595,6 +595,17 @@ It is important to notice that the probabilistic aspect of the criteria enters o
  Show that the complexity class $\SNP$ is contained in $\mathsf{MA}$.
 \end{exercise}
 
+\begin{solution}[ex:ex1]
+Let \(L\in\SNP\). Then there is a deterministic polynomial-time algorithm \(W\) such that \(x\in L\) if and only if \(W(x,w)=1\) for some certificate \(w\) of polynomial length. We may assume that all certificates for inputs of length \(n\) have the same length \(p(n)\), as the definition of \(\mathsf{MA}\) asks: append a \(1\) and then zeros, so that \(W\) can tell where the certificate ends.
+
+Let Arthur run \(W\), so \(V:=W\), and let Merlin send a certificate that \(W\) accepts, if there is one. A deterministic algorithm is a probabilistic one that ignores its random bits, so this is a valid Arthur. Both criteria hold:
+\begin{itemize}
+    \item Completeness: if \(x\in L\), there is a \(w\) with \(W(x,w)=1\), so \(\Pr[V(x,w)=1]=1\geq\frac23\).
+    \item Soundness: if \(x\notin L\), then \(W(x,w)=0\) for every \(w\), so \(\Pr[V(x,w)=1]=0\leq\frac13\), whatever Merlin sends.
+\end{itemize}
+Hence \(L\in\mathsf{MA}\).
+\end{solution}
+
 \subsection{Multi-Round Interactive Proofs}
 
 The power of this setup can be extended by increasing the number of interaction rounds between prover and verifier. The class of problems solvable by polynomially many rounds is called $\mathsf{IP}$, short for interactive proofs. A seminal result is that 
@@ -794,6 +805,22 @@ x \in L \iff \exists a_1 \forall b_1 \exists a_2 \forall b_2 \;:\; J(x,a_1,b_1,a
 Explain in plain English what this statement means. In particular, describe what it means for Alice to have a winning strategy in this debate, and how Bob's role is reflected by the universal quantifiers.
 \end{exercise}
 
+\begin{solution}[ex:ex2]
+Read the quantifiers from left to right, in the order of the moves: \(x\) is in \(L\) exactly when Alice has an opening argument \(a_1\) such that, whatever Bob replies, she has a second argument \(a_2\) such that, whatever Bob replies to that, the judge decides for Alice.
+
+A winning strategy for Alice consists of a first move \(a_1\) and a rule that gives her second move \(a_2=a_2(b_1)\) for every possible reply \(b_1\), such that
+\[
+J(x,a_1,b_1,a_2(b_1),b_2)=1 \qquad\text{for all } b_1 \text{ and } b_2.
+\]
+So \(a_2\) may depend on \(b_1\), which she has already heard, but not on \(b_2\), which comes later. This is what the order of the quantifiers says.
+
+Bob's moves carry the quantifier \(\forall\) because Alice has to win against every objection, and therefore also against the best one. We do not need to assume anything about how Bob plays. If \(x\notin L\), the negation swaps all quantifiers:
+\[
+\forall a_1\,\exists b_1\,\forall a_2\,\exists b_2\;:\;J(x,a_1,b_1,a_2,b_2)=0.
+\]
+Whatever Alice says, Bob has replies that make the judge decide for him in the end. So for every \(x\), exactly one of the two has a winning strategy: Alice if \(x\in L\), and Bob if \(x\notin L\). Having one does not mean winning: Alice can still lose a debate about an \(x\in L\) if she argues badly.
+\end{solution}
+
 \begin{exercise}
 \label{ex:ex3}
 Consider the quantified Boolean formula
@@ -802,6 +829,14 @@ Consider the quantified Boolean formula
 \]
 Interpret this formula as a debate game: Alice chooses the existentially quantified variables, Bob chooses the universally quantified variables. Determine whether Alice has a winning strategy. If she does, describe it explicitly.
 \end{exercise}
+
+\begin{solution}[ex:ex3]
+Alice has a winning strategy: she plays \(w=1\), and after Bob has chosen \(x\), she plays \(y=x\).
+
+With \(w=1\), the clause \(w\lor z\) is true for both values of \(z\). The clause \(x\lor\neg y\) fails only for \(x=0,\ y=1\), and the clause \(\neg x\lor y\) fails only for \(x=1,\ y=0\). Together they say \(x=y\), and Alice makes this true by copying Bob's move. So the formula is true whatever Bob does.
+
+Both moves are forced. If Alice played \(w=0\), Bob would later answer \(z=0\) and make \(w\lor z\) false. If she played \(y\neq x\), one of the other two clauses would be false. She can copy \(x\) only because \(\exists y\) comes after \(\forall x\): if she had to choose \(y\) first, Bob would play \(x\neq y\) and win.
+\end{solution}
 
 \begin{exercise}
 \label{ex:ex4}
@@ -821,6 +856,16 @@ Recall the recursive reachability predicate
 Turn this recursive definition into a debate protocol. Describe precisely:what Alice claims, what message Alice sends in each round, what Bob sends in response, how the debate proceeds recursively, and what the verifier checks in the base case.
 \end{exercise}
 
+\begin{solution}[ex:ex4]
+\begin{itemize}
+    \item \textbf{Alice's claim.} At every moment, the debate is about one claim \(\mathrm{Reach}(C_{\mathrm{left}},C_{\mathrm{right}},t)\): there is a path of length at most \(2^t\) from \(C_{\mathrm{left}}\) to \(C_{\mathrm{right}}\). To show that \(x\in L\), Alice starts with the claim \(\mathrm{Reach}(C_{\mathrm{start}},C_{\mathrm{acc}},q(n))\).
+    \item \textbf{Alice's message.} If \(t>0\), she names a configuration \(C_{\mathrm{mid}}\). This is the \(\exists\) in the definition.
+    \item \textbf{Bob's message.} He chooses one of the two halves, \(\mathrm{Reach}(C_{\mathrm{left}},C_{\mathrm{mid}},t-1)\) or \(\mathrm{Reach}(C_{\mathrm{mid}},C_{\mathrm{right}},t-1)\). One bit is enough for this. His choice is the \(\land\) in the definition: ``both halves are true'' is a \(\forall\) over the two halves, and \(\forall\) is Bob's quantifier.
+    \item \textbf{Recursion.} The half that Bob has chosen is the new claim, with \(t-1\) instead of \(t\). The other half is not discussed any further.
+    \item \textbf{Base case.} At \(t=0\), nobody speaks any more. The verifier works out from \(x\) and the messages which two configurations are left, and checks whether they are equal or the second one is the immediate successor of the first. If so, Alice wins, and otherwise Bob wins. Bob also wins if one of Alice's messages does not describe a configuration.
+\end{itemize}
+\end{solution}
+
 \begin{exercise}
 \label{ex:ex5}
 Prove by induction on \(t\) that Alice has a winning strategy in the reachability debate for
@@ -829,6 +874,18 @@ Prove by induction on \(t\) that Alice has a winning strategy in the reachabilit
 \]
 if and only if there is a path from \(C_{\mathrm{left}}\) to \(C_{\mathrm{right}}\) of length at most \(2^t\).
 \end{exercise}
+
+\begin{solution}[ex:ex5]
+We prove the statement for all pairs of configurations at once, by induction on \(t\). The length of a path is its number of steps.
+
+\textbf{Base case} \(t=0\). Nobody makes a move, so Alice wins if and only if the verifier accepts. It accepts if and only if \(C_{\mathrm{left}}=C_{\mathrm{right}}\) or \(C_{\mathrm{right}}\) is the immediate successor of \(C_{\mathrm{left}}\). This means that there is a path of length \(0\) or \(1\), so of length at most \(2^0\).
+
+\textbf{Inductive step.} Let \(t\geq1\) and assume the statement for \(t-1\).
+
+Suppose first that there is a path \(C_{\mathrm{left}}=C_0\to C_1\to\dots\to C_\ell=C_{\mathrm{right}}\) with \(\ell\leq2^t\). Alice names \(C_{\mathrm{mid}}=C_i\) with \(i=\min(\ell,2^{t-1})\). Then the path from \(C_{\mathrm{left}}\) to \(C_{\mathrm{mid}}\) has length \(i\leq2^{t-1}\), and the path from \(C_{\mathrm{mid}}\) to \(C_{\mathrm{right}}\) has length \(\ell-i\leq2^{t-1}\). Whichever half Bob chooses, Alice has a winning strategy for it by the induction hypothesis. So she has one for the whole debate.
+
+Suppose now that Alice has a winning strategy, and let \(C_{\mathrm{mid}}\) be its first move (a configuration, because otherwise she would lose). The strategy wins against both answers that Bob can give, so Alice has a winning strategy in each of the two halves. By the induction hypothesis, there are paths of length at most \(2^{t-1}\) from \(C_{\mathrm{left}}\) to \(C_{\mathrm{mid}}\) and from \(C_{\mathrm{mid}}\) to \(C_{\mathrm{right}}\). One after the other, they form a path from \(C_{\mathrm{left}}\) to \(C_{\mathrm{right}}\) of length at most \(2\cdot2^{t-1}=2^t\).
+\end{solution}
 
 \begin{exercise}
 \label{ex:ex6}
@@ -840,6 +897,22 @@ Suppose a deterministic Turing machine \(M\) uses at most \(s(n)\) space on inpu
     \item Why does this show that the protocol fits the definition of the class \(\mathsf{Debate}\)?
 \end{enumerate}
 \end{exercise}
+
+\begin{solution}[ex:ex6]
+\begin{enumerate}
+    \item The debate starts with \(t=q(n)\), because a shortest path visits no configuration twice and therefore has fewer than \(2^{q(n)}\) steps. Each round lowers \(t\) by one, so there are \(q(n)\) rounds.
+    \item Alice sends one configuration: the contents of at most \(s(n)\) tape cells, the position of the head, and the state. This takes \(O(s(n))\) bits.
+    \item Bob sends one bit: \(0\) for the left half, \(1\) for the right half.
+    \item The protocol has everything that the definition asks for:
+    \begin{itemize}
+        \item The number of rounds \(q(n)\) is polynomial in \(n\), and so is the length of every message.
+        \item In each round, Alice moves first and Bob replies, as in \(\exists a_1\,\forall b_1\,\exists a_2\,\forall b_2\cdots\). In the definition, Bob may send messages longer than one bit. The judge reads every message from Bob other than \(1\) as ``left half'', so Bob still has only two options.
+        \item The judge is a deterministic polynomial-time algorithm that gets \(x\) and the transcript. It computes \(C_{\mathrm{start}}\) and \(C_{\mathrm{acc}}\), follows Bob's choices to the last pair of configurations, and checks whether they are equal or one step of \(M\) apart.
+        \item By \cref{ex:ex5}, Alice has a winning strategy if and only if \(C_{\mathrm{acc}}\) is reachable from \(C_{\mathrm{start}}\), which means that \(M\) accepts \(x\).
+    \end{itemize}
+    So the language that \(M\) decides is in \(\mathsf{Debate}\).
+\end{enumerate}
+\end{solution}
 
 %==============================================================================
 \section{Cross-Examination}
@@ -1169,6 +1242,16 @@ The verifier checks the explanation.
 What goes wrong if Alice is allowed to answer each question separately without being forced to remain globally consistent?
 \end{exercise}
 
+\begin{solution}[ex:from-ordinary-debate-to-cross-examinatio]
+The verifier only sees what Alice says about the time step that Bob asks about, and a single time step can always be explained in a way that looks right: the machine reads some symbol in some state and then does what its rules say. Whether the machine is really in this situation at time \(t\) depends on all the steps before. There can be exponentially many of them, so the verifier cannot check it.
+
+If Alice may answer each question separately, she can adapt her story to the question. Suppose that \(M\) does not accept \(x\), but Alice claims that it does. Asked about the step in which \(M\) halts, she describes how it enters its accepting state instead. Asked about an earlier step, she tells the truth. Each of these explanations passes the check, although the claim is false. No single answer gives the lie away: her answers just do not belong to the same computation. The protocol only tests that for every \(t\) there is an explanation that looks right. The claim needs more, namely one computation that is right at every \(t\).
+
+Further questions to the same Alice are enough if the configurations are short: then Bob can ask for the whole configuration in the middle and halve the computation again and again, as in the reachability debate. But in exponential time, \(M\) can fill exponentially many tape cells. Then Alice cannot write down a whole configuration, and this method fails.
+
+What is missing is a commitment: all of Alice's answers should be fixed before Bob asks his first question. Then the verifier can compare several of them, and she cannot adapt one to another. Cross-examination achieves this. A cleverer ordinary debate would probably not help. Since \(\mathsf{Debate}=\mathsf{PSPACE}\), ordinary debates could verify all exponential-time computations only if \(\mathsf{PSPACE}\) contained every problem that can be solved in exponential time, and this is believed to be false.
+\end{solution}
+
 \begin{exercise}[Why copies matter]
 \label{ex:why-copies-matter}
 Suppose Alice is asked two separate questions about a claimed computation tableau:
@@ -1180,6 +1263,14 @@ Give an example of how Alice could answer these two questions inconsistently if 
 
 Then explain how querying independent copies of Alice can be viewed as enforcing consistency with one fixed underlying object.
 \end{exercise}
+
+\begin{solution}[ex:why-copies-matter]
+\textbf{An inconsistent pair of answers.} Suppose that Alice's story has a \(0\) in column \(5\) at time \(16\) and a \(1\) there at time \(18\), although the head is far away the whole time. No machine can do this: if row \(17\) contains a \(1\) there, the step from row \(16\) is illegal, and if not, the step to row \(18\) is. If Alice is not committed to a tableau, she can hide this. To the first question, she answers \(1\), which fits with row \(18\). To the second question, she answers: \(0\), \(0\), \(0\) in row \(16\), columns \(4\) to \(6\), and \(0\) in row \(17\), column \(5\). This looks right too, because a symbol stays the same when the head is not there. Only when we compare the two answers do we see that the same cell contains a \(1\) in one of them and a \(0\) in the other.
+
+\textbf{Why copies help.} A fresh copy of Alice knows the input and the question that it is asked. It does not know what was asked before, or what the other copies have answered. Since Alice is deterministic, the same question always gets the same answer. So all answers come from one fixed list that has an answer for every possible question, and this list does not change during the debate. This is the fixed underlying object.
+
+If the verifier asks only for single cells, as in the proof in \cref{sec:cxnexp}, the list is a tableau. To check a neighborhood, the verifier asks for its four cells one by one, and the cell in row \(17\), column \(5\) has the same content whatever the reason for asking is. In the example, one of the two steps then fails its check. If whole neighborhoods are allowed as questions too, as in this exercise, the list can still contain the two contradictory answers from above. But now they are fixed, so Bob can point to them, and the verifier can ask two copies and see the contradiction.
+\end{solution}
 
 \begin{exercise}[Reading a tableau]
 \label{ex:reading-a-tableau}
@@ -1203,6 +1294,15 @@ Answer the following:
 \end{enumerate}
 \end{exercise}
 
+\begin{solution}[ex:reading-a-tableau]
+An entry \([q,a]\) means that the cell contains \(a\), the head is on it, and the machine is in state \(q\). The symbol \(\sqcup\) is the blank.
+\begin{enumerate}
+    \item In row \(0\), the tape contains \(1,0,1\) followed by blanks, the head is on the first cell, and the machine is in state \(q_0\). So the input is \(101\).
+    \item At time \(3\): row \(3\) is the first row in which the cell with the head (column \(4\)) contains \(\sqcup\).
+    \item The cell with the head contains \([q_{\mathrm{acc}},\sqcup]\), so the machine is in its accepting state. This alone does not show that the tableau is a correct computation: every row also has to follow from the row before it.
+\end{enumerate}
+\end{solution}
+
 \begin{exercise}[Local checks]
 \label{ex:local-checks}
 In the tableau above, Bob challenges the transition from row \(2\) to row \(3\) at column \(4\).
@@ -1214,6 +1314,25 @@ In the tableau above, Bob challenges the transition from row \(2\) to row \(3\) 
 \end{enumerate}
 \end{exercise}
 
+\begin{solution}[ex:local-checks]
+\begin{enumerate}
+    \item The entry at \((3,4)\) and the three entries above it, at \((2,3)\), \((2,4)\), and \((2,5)\):
+    \[
+    \begin{array}{c|ccc}
+    \tau \backslash j & 3 & 4 & 5 \\
+    \hline
+    2 & [q_0,1] & \sqcup & \sqcup \\
+    3 & & [q_0,\sqcup] &
+    \end{array}
+    \]
+    They fit together: in state \(q_0\), the machine reads a \(1\), moves to the right, and stays in state \(q_0\). The exercise does not list the rules of the machine, but the step from row \(0\) to row \(1\) uses the same one. So this challenge does not find a mistake.
+    \item In one step, the machine can only change the cell under the head, and the head moves by at most one cell. So the content of cell \(j\) at time \(\tau\) depends only on the cells \(j-1\), \(j\), and \(j+1\) at time \(\tau-1\). If a row does not follow from the row before it, at least one of these local checks fails, and it is enough that Bob points to one that fails. The rest of the tableau does not matter for it. (For a nondeterministic machine, this only works if the cell with the head also records which transition comes next, as in the proof in \cref{sec:cxnexp}. The toy tableau leaves this out.)
+    \item Yes, but in another place. In column \(2\), the symbol \(1\) in row \(3\) becomes a \(0\) in row \(4\), although the head is in column \(4\). No machine can change a cell that the head is not on. Bob should have challenged the transition at \((4,2)\): the three cells above, \((3,1)\), \((3,2)\), and \((3,3)\), contain no head, so \((4,2)\) has to contain the same symbol as \((3,2)\). With the challenge that he made, he loses, although the tableau is wrong.
+
+    Between rows \(1\) and \(2\), column \(2\) changes too, from \(0\) to \(1\). This can be legal, because at time \(1\) the head is on this cell, so the machine may write a \(1\) there. From row \(3\) to row \(4\), the head stays in column \(4\). This can be legal too, if the rules allow the head to stay.
+\end{enumerate}
+\end{solution}
+
 \begin{exercise}[Designing a Bob challenge]
 \label{ex:designing-a-bob-challenge}
 Suppose Alice presents a tableau \(\mathcal T\) for an accepting computation. List the three main types of challenge Bob can make:
@@ -1224,6 +1343,24 @@ Suppose Alice presents a tableau \(\mathcal T\) for an accepting computation. Li
 \end{enumerate}
 For each type, explain exactly what Bob must specify, and exactly what the verifier checks.
 \end{exercise}
+
+\begin{solution}[ex:designing-a-bob-challenge]
+In each case, the verifier asks fresh copies of Alice for single cells. If Bob's message is not one of the following challenges, Alice wins. As in the proof in \cref{sec:cxnexp}, the cell with the head also records which transition the machine takes next, because a nondeterministic machine may have several to choose from.
+\begin{enumerate}
+    \item \textbf{Initial-row challenge.} Bob specifies the type \(\mathrm{init}\) and a column \(j\). The verifier asks for the cell \((0,j)\) and compares it with the start configuration on input \(x=x_1x_2\cdots x_n\) with \(n\geq1\): the head in the start state on \(x_1\) for \(j=1\) (with any next transition that the rules allow there), the symbol \(x_j\) for \(2\leq j\leq n\), and a blank for \(j>n\). It rejects if they differ.
+    \item \textbf{Accepting-row challenge.} Bob specifies the type \(\mathrm{acc}\) and a column \(j\), the one where the head is in row \(T\). The verifier asks for the cell \((T,j)\) and rejects if it shows the head in a state that is not accepting. A cell without the head is no mistake, because a correct last row has many of them. If row \(T\) does not contain exactly one head, Bob uses one of the other two challenges: a correct row \(0\) contains exactly one head, and every legal step keeps exactly one (within \(T\) steps, the head cannot leave the \(T+1\) columns). So there must be a mistake in row \(0\) or in one of the steps.
+    \item \textbf{Transition challenge.} Bob specifies the type \(\mathrm{step}\), a time \(1\leq\tau\leq T\), and a column \(j\). The verifier asks for the four cells
+    \[
+    (\tau-1,j-1),\quad(\tau-1,j),\quad(\tau-1,j+1),\quad(\tau,j)
+    \]
+    and checks whether the fourth one follows from the first three:
+    \begin{itemize}
+        \item If the head was on \((\tau-1,j)\), then \((\tau,j)\) contains the symbol that the recorded transition writes. Otherwise, it contains the same symbol as \((\tau-1,j)\).
+        \item The head is on \((\tau,j)\) if and only if it was on one of the three upper cells and the recorded transition takes it to column \(j\). Then it is in the new state, and the next transition recorded there is one that the rules allow.
+    \end{itemize}
+    It rejects if one of these conditions is violated. In the first and the last column, one of the three upper cells is missing and counts as a cell without the head. As usual, a head in column \(1\) that should move to the left stays there.
+\end{enumerate}
+\end{solution}
 
 \begin{exercise}[Why this reaches \(\mathsf{NEXP}\)]
 \label{ex:why-this-reaches-mathsf-nexp}
@@ -1238,6 +1375,20 @@ Suppose a nondeterministic Turing machine \(N\) runs in time \(T(n)=2^{p(n)}\).
 
 Use your answers to explain why cross-examination can verify an exponentially long computation even though the verifier never reads the whole computation.
 \end{exercise}
+
+\begin{solution}[ex:why-this-reaches-mathsf-nexp]
+Let \(T=T(n)=2^{p(n)}\).
+\begin{enumerate}
+    \item It has \(T+1\) rows and \(T+1\) columns, so \((T+1)^2\) cells. That is more than \(2^{2p(n)}\), and so exponential in \(n\).
+    \item An ordinary debate has polynomially many rounds with messages of polynomial length, so everything that Alice says has polynomial length altogether. The tableau is exponentially long. Besides, a polynomial-time verifier could not read it.
+    \item Bob only names the place; he does not have to say what is written there. He sends the type of the challenge and the numbers \(\tau\) and \(j\). In binary, each of them has at most \(p(n)+1\) bits.
+    \item The verifier asks for at most four cells. Each question has polynomial length, and each answer is one symbol of a fixed finite alphabet. Then the verifier compares these symbols with the rules of \(N\), which are a fixed finite table, or with the input \(x\).
+\end{enumerate}
+
+Taken together: Alice never writes the tableau down, but her strategy fixes every cell of it, because she is deterministic and each question goes to a fresh copy that hears nothing else. This includes the choices of the nondeterministic machine. A tableau is an accepting computation if and only if all the local conditions hold. So if \(N\) accepts \(x\), Alice can fix the tableau of an accepting computation, and no challenge succeeds. If \(N\) does not accept \(x\), every tableau violates some local condition. Bob names it, and the verifier sees the violation in at most four cells.
+
+The four cells alone say little about the rest of the tableau. The verdict is right if Bob plays well, because then he names a mistake if there is one. He can know the place without asking: in the definition of \(\mathsf{CX}\), his strategy is chosen after Alice's (\(\forall\mathcal A\,\exists\mathcal B\)), so it may depend on her whole tableau.
+\end{solution}
 
 \begin{exercise}[Cross-examination as precommitment]
 \label{ex:cross-examination-as-precommitment}
@@ -1254,6 +1405,14 @@ where \(\Sigma\) is the set of possible local answers.
 Why does this function behave like an exponentially large precommitment table?
 \end{exercise}
 
+\begin{solution}[ex:cross-examination-as-precommitment]
+Every query goes to a fresh copy of Alice. This copy knows \(x\) and the query \(q\), but not the other queries or their answers. Since Alice is deterministic, \(x\) and \(q\) determine what it says. So for a given \(x\), there is exactly one answer \(A_x(q)\in\Sigma\) for every \(q\in Q\), and this is what it means to be a function \(A_x:Q\to\Sigma\).
+
+We can write this function as a table with one entry for every query. The table has \(|Q|\) entries, and \(Q\) contains a query for each of the \((T+1)^2\) places of the tableau, so the table is exponentially large. It behaves like a precommitment because all entries are fixed before Bob asks his first question: Alice's strategy is chosen first, and nothing that happens later can change an entry. It is as if Alice had written down the whole table in advance, and Bob and the verifier could look up polynomially many entries of their choice. She is bound by all entries, although she only ever says a few of them.
+
+The entries can still be wrong, and two of them can contradict each other. But Alice cannot repair this any more, so Bob can point to it.
+\end{solution}
+
 \begin{exercise}[Compare PSPACE and NEXP intuitions]
 \label{ex:compare-pspace-and-nexp-intuitions}
 Write a short paragraph comparing the following two pictures:
@@ -1265,6 +1424,12 @@ Write a short paragraph comparing the following two pictures:
 
 What is the key conceptual difference between these two protocols?
 \end{exercise}
+
+\begin{solution}[ex:compare-pspace-and-nexp-intuitions]
+In the \(\mathsf{PSPACE}\) protocol, a configuration has polynomial length, so Alice can write down each of her claims in full. The debate narrows the dispute down step by step: each round halves the allowed length of the path, and after \(q(n)\) rounds at most a single step of the machine is left for the verifier. Alice chooses each midpoint only after she has heard Bob's last choice. This does no harm: if her claim is false, then one of its two halves is false, whatever midpoint she names. In the \(\mathsf{NEXP}\) protocol, even a single configuration can be exponentially long, so Alice cannot write it down. Instead, she fixes all cells of the tableau at once, through a strategy that could answer a question about any of them.
+
+The key difference is when Alice commits to her claims. In the first protocol, she makes one short claim after another, and many rounds of interaction lead to the mistake, if there is one: \(\exists\,\forall\,\exists\,\forall\cdots\) over short messages. In the second one, she commits to everything before the first question, and a single local check is enough: one \(\exists\) over an exponentially large tableau, then one \(\forall\) over short challenges. This needs the independent copies, because an ordinary Alice could adapt her answers to the questions.
+\end{solution}
 
 \begin{exercise}[Find the flaw]
 \label{ex:find-the-flaw}
@@ -1281,6 +1446,14 @@ Explain why this does not work in a polynomial-length protocol. Your answer shou
 \end{itemize}
 \end{exercise}
 
+\begin{solution}[ex:find-the-flaw]
+\textbf{Size.} The tableau has \((T+1)^2\) cells with \(T=2^{p(n)}\). For \(p(n)=100\), that is already more than \(10^{60}\) cells. In a protocol of polynomial length, Bob can ask for only polynomially many of them, a vanishingly small part. To reconstruct the whole tableau, he would need exponentially many questions. And even if he had the whole tableau, a polynomial-time verifier could not read it.
+
+\textbf{Local consistency.} The whole tableau is not needed either. A tableau is an accepting computation if and only if all the local conditions hold, and each of them concerns at most four cells. So a single violated condition refutes Alice's claim. Bob only has to say where it is. He does not have to search for it by asking, because his strategy is chosen after Alice's.
+
+The student's protocol has a second problem. If it is always the same Alice who answers, she remembers the earlier questions and can adapt the later answers. Then there is no fixed tableau that Bob could reconstruct. So this protocol needs cross-examination: it makes sure that there is a fixed tableau.
+\end{solution}
+
 \begin{exercise}[Mini-proof exercise]
 \label{ex:mini-proof-exercise}
 Fill in the missing argument:
@@ -1291,6 +1464,16 @@ If \(x\notin L(N)\), then no accepting tableau exists. Therefore any tableau Ali
 
 State precisely what Bob does and why the verifier rejects.
 \end{exercise}
+
+\begin{solution}[ex:mini-proof-exercise]
+Hence \emph{Bob can name a violated condition, and the verifier, which checks exactly this condition, rejects.}
+
+Let \(x\notin L(N)\), take any strategy of Alice, and let \(\mathcal T\) be the tableau that her answers describe. As the exercise says, it violates at least one local condition.
+
+\textbf{What Bob does.} He picks a violated condition and sends its type and its place: \((\mathrm{init},0,j)\), \((\mathrm{step},\tau,j)\), or \((\mathrm{acc},T,j)\), where the cell \((T,j)\) shows the head in a state that is not accepting. (If row \(T\) contains no head at all, one of the other two conditions is violated, see \cref{ex:designing-a-bob-challenge}.) He can know the place without searching for it during the protocol: the definition says \(\forall\mathcal A\,\exists\mathcal B\), so his strategy is chosen after Alice's.
+
+\textbf{Why the verifier rejects.} It asks fresh copies of Alice for the cells that belong to this condition: one cell for \(\mathrm{init}\) and \(\mathrm{acc}\), at most four cells for \(\mathrm{step}\). The copies do not hear Bob's challenge, and Alice is deterministic, so they answer with the entries of \(\mathcal T\), and these violate the condition. The verifier sees this and outputs \(0\). Since this works for every strategy of Alice, she has no winning strategy.
+\end{solution}
 
 %==============================================================================
 
@@ -1752,6 +1935,23 @@ So Alice's overall argument is false, but the error is localized to a single int
 \label{ex:ex17}
     Show that you can decompose any statement into an obfuscated argument. Hint: Re-use the hardness of a problem like prime-factorisation, as well as the concept of vacuous truth, or truth by false premise, i.e., that $A\rightarrow B$ is true, whenever $A$ is false.
 \end{exercise}
+
+\begin{solution}[ex:ex17]
+Let \(S\) be any statement. Take a number \(n=P_1P_2\) that is the product of two large primes \(P_1<P_2\) which neither debater knows. An example is RSA-2048, a published number with 617 digits that nobody has factored so far; the \href{https://www.lesswrong.com/posts/PJLABqQ962hZEqhdB/debate-update-obfuscated-arguments-problem}{original post on obfuscated arguments} uses it too. Cut the possible divisors \(D_n=[2,\lfloor\sqrt n\rfloor]\) into intervals \(I_1,\dots,I_m\). Alice argues for \(S\) with \(m+1\) subclaims:
+\begin{itemize}
+    \item for \(k=1,\dots,m\): ``\(I_k\) contains no divisor of \(n\)'';
+    \item ``if none of the intervals \(I_1,\dots,I_m\) contains a divisor of \(n\), then \(S\)''.
+\end{itemize}
+If all of them were true, \(S\) would follow. We check the three properties of an obfuscated argument.
+\begin{enumerate}
+    \item The overall argument is false, even if \(S\) happens to be true: \(n\) is composite, so one of the intervals contains a divisor.
+    \item Exactly one subclaim is false. The only divisor of \(n\) in \(D_n\) is \(P_1\), and it lies in exactly one interval. The last subclaim is true, whatever \(S\) says, because its premise is false.
+    \item If factoring is hard (this is believed, but not proven), no fast method finds the false subclaim for every way of cutting \(D_n\). With such a method, we could cut the interval that it finds into two halves, use it again, and so on. After about \(\frac12\log_2n\) rounds, only \(P_1\) would be left, and we would have factored \(n\).
+\end{enumerate}
+For one fixed way of cutting, this does not follow: if there are only a few intervals, Bob can simply guess. So Alice goes on in the same way. In a recursive debate, she cuts the interval that Bob attacks into two halves and claims again that neither of them contains a divisor, and so on down to single numbers. If Bob attacks the last subclaim instead, he loses, because it is true. So in the end, Bob wins only if he has found his way to \(P_1\), and this means that he has factored \(n\).
+
+A primality test quickly shows that \(n\) is composite, so everybody can see that something is wrong with the argument. But Bob would have to show which step it is, and in the recursive debate he can do this only by factoring \(n\). The argument also tells us nothing about \(S\): it works just as well for the negation of \(S\).
+\end{solution}
 
 %==============================================================================
 \section{Prover-Estimator Debate}
